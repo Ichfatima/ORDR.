@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ORDR. — Mon espace</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script src="to do list.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a href="#accueil" class="logo">ORDR.</a>
+
+      <p class="nav-title">ORGANISATION</p>
+
+      <nav>
+        <a href="#accueil">◈ Vue d'ensemble</a>
+        <a href="#taches">☷ Mes tâches</a>
+        <a href="#progression">◉ Progression</a>
+        <a href="#calendrier">▦ Calendrier</a>
+        <a href="#projets">▱ Mes projets</a>
+        <a href="#habitudes">↻ Habitudes</a>
+      </nav>
+
+      <p class="nav-title">DÉVELOPPEMENT</p>
+
+      <nav>
+        <a href="#objectifs">◎ Objectifs</a>
+        <a href="#concentration">◷ Concentration</a>
+        <a href="#notes">▤ Mes notes</a>
+        <a href="#parametres">⚙ Paramètres</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>ORDR.</strong>
+        <p>Moins de chaos.<br />Plus de maîtrise.</p>
+      </div>
+    </aside>
+
+    <main class="container" id="accueil">
+      <header>
+        <div class="header-top">
+          <span>ESPACE PERSONNEL</span>
+
+          <div class="header-actions">
+            <div class="notification-wrapper">
+              <button
+                id="notification-toggle"
+                type="button"
+                aria-label="Notifications"
+                aria-expanded="false"
+                aria-controls="notification-panel"
+              >
+                🔔
+                <span id="notification-count" hidden>0</span>
+              </button>
+
+              <div id="notification-panel" hidden>
+                <h3>Notifications.</h3>
+
+                <div id="notification-list"></div>
+
+                <button id="test-sound" type="button">Tester le son</button>
+              </div>
+            </div>
+
+            <button
+              id="theme-toggle"
+              type="button"
+              aria-label="Changer le thème"
+            >
+              🌙
+            </button>
+          </div>
+        </div>
+
+        <div id="notification-toast" role="status" hidden></div>
+
+        <h1>Mon espace.</h1>
+
+        <p>Construire. Avancer. Accomplir.</p>
+      </header>
+
+      <section id="home-overview">
+        <p id="home-date"></p>
+
+        <div class="home-summary">
+          <p>TA JOURNÉE EN UN COUP D'ŒIL</p>
+
+          <h2>Aujourd'hui.</h2>
+
+          <div class="home-summary-grid">
+            <div>
+              <strong id="home-tasks">0</strong>
+              <span>Tâches du jour restantes</span>
+            </div>
+
+            <div>
+              <strong id="home-habits">0</strong>
+              <span>Habitudes réalisées</span>
+            </div>
+
+            <div>
+              <strong id="home-projects">0</strong>
+              <span>Projets en cours</span>
+            </div>
+
+            <div>
+              <strong id="home-focus">0 min</strong>
+              <span>Concentration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-heading">
+          <h2>Priorités du jour.</h2>
+        </div>
+
+        <div id="home-priorities"></div>
+
+        <div class="home-widgets">
+          <article class="home-widget">
+            <span>Mes habitudes</span>
+
+            <strong id="home-habit-percent">0%</strong>
+
+            <div class="home-track">
+              <div id="home-habit-bar"></div>
+            </div>
+          </article>
+
+          <article class="home-widget">
+            <span>Mes objectifs</span>
+
+            <strong id="home-goal-percent">0%</strong>
+
+            <div class="home-track">
+              <div id="home-goal-bar"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <div class="stat-card">
+          <span>Total des tâches</span>
+          <strong id="stat-total">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Terminées</span>
+          <strong id="stat-completed">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>En cours</span>
+          <strong id="stat-active">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>En retard</span>
+          <strong id="stat-late">0</strong>
+        </div>
+      </section>
+
+      <section class="progress-section" id="progression">
+        <div class="progress-header">
+          <h2>Ma progression</h2>
+          <span id="progress-percent">0%</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progress-bar"></div>
+        </div>
+
+        <p id="progress-text">0 tâche terminée</p>
+
+        <p class="progress-quote">Chaque action compte.</p>
+      </section>
+
+      <section id="taches">
+        <div class="section-title">
+          <h2>Mes tâches.</h2>
+          <span id="tasks-counter"></span>
+        </div>
+
+        <form id="todo-form">
+          <input
+            type="text"
+            id="todo-input" aria-label="Intitulé de la tâche"
+            placeholder="Que souhaites-tu accomplir ?"
+            required
+          />
+
+          <div class="form-options">
+            <select id="todo-category" aria-label="Catégorie">
+              <option value="perso">Personnel</option>
+              <option value="travail">Travail</option>
+              <option value="courses">Courses</option>
+              <option value="urgent">Urgent</option>
+            </select>
+
+            <select id="todo-priority" aria-label="Priorité">
+              <option value="basse">Priorité basse</option>
+              <option value="moyenne" selected>Priorité moyenne</option>
+              <option value="haute">Priorité haute</option>
+            </select>
+
+            <input type="date" id="todo-date" aria-label="Échéance de la tâche" />
+            <select id="todo-project" aria-label="Projet associé">
+              <option value="">Aucun projet</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-add">+ Nouvelle tâche</button>
+        </form>
+
+        <div class="toolbar">
+          <input
+            type="search"
+            id="search-input" aria-label="Rechercher une tâche"
+            placeholder="Rechercher une tâche..."
+          />
+
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+
+            <button class="filter-btn" data-filter="active">En cours</button>
+
+            <button class="filter-btn" data-filter="completed">
+              Terminées
+            </button>
+          </div>
+        </div>
+
+        <ul id="todo-list"></ul>
+
+        <p id="empty-state">Tout commence par une première action.</p>
+
+        <footer>
+          <button id="clear-completed">Effacer les tâches terminées</button>
+        </footer>
+      </section>
+
+      <section id="calendrier">
+        <div class="section-title">
+          <h2>Mon calendrier.</h2>
+        </div>
+
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button id="prev-month" aria-label="Mois précédent">←</button>
+
+            <h3 id="calendar-month"></h3>
+
+            <button id="next-month" aria-label="Mois suivant">→</button>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>Lun</span>
+            <span>Mar</span>
+            <span>Mer</span>
+            <span>Jeu</span>
+            <span>Ven</span>
+            <span>Sam</span>
+            <span>Dim</span>
+          </div>
+
+          <div id="calendar-days"></div>
+        </div>
+
+        <div class="calendar-agenda">
+          <h3 id="selected-date">Programme du jour</h3>
+
+          <div id="calendar-events"></div>
+        </div>
+      </section>
+
+      <section id="projets">
+        <div class="section-title">
+          <h2>Mes projets.</h2>
+        </div>
+
+        <p class="project-intro">Donne une structure à tes ambitions.</p>
+
+        <form id="project-form">
+          <input
+            type="text"
+            id="project-name" aria-label="Nom du projet"
+            placeholder="Nom du projet"
+            required
+          />
+
+          <textarea
+            id="project-description" aria-label="Description du projet"
+            placeholder="Description du projet"
+          ></textarea>
+
+          <div class="project-options">
+            <label for="project-color">Couleur du projet</label>
+
+            <input type="color" id="project-color" value="#8399b0" />
+          </div>
+
+          <button type="submit" class="btn-add">+ Créer le projet</button>
+        </form>
+
+        <div id="project-list"></div>
+      </section>
+
+      <section id="habitudes">
+        <div class="section-title">
+          <h2>Mes habitudes.</h2>
+        </div>
+
+        <p class="habit-intro">La discipline se construit chaque jour.</p>
+
+        <div class="habit-summary">
+          <p>Régularité quotidienne</p>
+
+          <strong id="habit-percent">0%</strong>
+
+          <div class="habit-track">
+            <div id="habit-progress"></div>
+          </div>
+
+          <p id="habit-summary-text">Aucune habitude réalisée</p>
+        </div>
+
+        <form id="habit-form">
+          <input
+            type="text"
+            id="habit-name" aria-label="Nom de l’habitude"
+            placeholder="Nouvelle habitude..."
+            required
+          />
+
+          <div class="habit-options">
+            <label for="habit-color">Couleur</label>
+
+            <input type="color" id="habit-color" value="#638e76" />
+          </div>
+
+          <button type="submit" class="btn-add">+ Créer une habitude</button>
+        </form>
+
+        <div id="habit-list"></div>
+      </section>
+
+      <section id="objectifs">
+        <div class="section-title">
+          <h2>Mes objectifs.</h2>
+        </div>
+
+        <p class="goal-intro">Transformer ses ambitions en réalité.</p>
+
+        <div class="goal-dashboard">
+          <div class="goal-stat">
+            <p>Objectifs en cours</p>
+            <strong id="goal-active">0</strong>
+          </div>
+
+          <div class="goal-stat">
+            <p>Objectifs atteints</p>
+            <strong id="goal-completed">0</strong>
+          </div>
+
+          <div class="goal-stat">
+            <p>Progression globale</p>
+            <strong id="goal-average">0%</strong>
+          </div>
+        </div>
+
+        <form id="goal-form">
+          <input
+            type="text"
+            id="goal-name" aria-label="Nom de l’objectif"
+            placeholder="Quel objectif souhaites-tu atteindre ?"
+            required
+          />
+
+          <textarea
+            id="goal-description" aria-label="Description de l’objectif"
+            placeholder="Pourquoi cet objectif est-il important ?"
+          ></textarea>
+
+          <div class="form-options">
+            <select id="goal-period" aria-label="Période de l’objectif">
+              <option value="Hebdomadaire">Hebdomadaire</option>
+              <option value="Mensuel">Mensuel</option>
+              <option value="Annuel">Annuel</option>
+              <option value="Long terme">Long terme</option>
+            </select>
+
+            <input type="date" id="goal-date" aria-label="Échéance de l’objectif" />
+          </div>
+
+          <button type="submit" class="btn-add">+ Créer un objectif</button>
+        </form>
+
+        <div id="goal-list"></div>
+      </section>
+
+      <section id="concentration">
+        <div class="section-title">
+          <h2>Concentration.</h2>
+        </div>
+
+        <p class="focus-intro">Une chose à la fois. Toute ton attention.</p>
+
+        <div class="focus-modes">
+          <button class="focus-mode active" data-minutes="25">
+            Concentration — 25 min
+          </button>
+
+          <button class="focus-mode" data-minutes="50">
+            Concentration — 50 min
+          </button>
+
+          <button class="focus-mode" data-minutes="5">Pause — 5 min</button>
+        </div>
+
+        <div class="focus-card">
+          <p id="focus-status">Prêt à commencer</p>
+
+          <div class="focus-circle" id="focus-circle">
+            <div class="focus-inner">
+              <span>TEMPS RESTANT</span>
+
+              <strong id="focus-time">25:00</strong>
+            </div>
+          </div>
+
+          <div class="focus-controls">
+            <button id="focus-start">Démarrer</button>
+
+            <button id="focus-reset">Réinitialiser</button>
+          </div>
+        </div>
+
+        <div class="focus-stats">
+          <div class="stat-card">
+            <span>Sessions aujourd'hui</span>
+            <strong id="focus-sessions">0</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>Temps de concentration</span>
+            <strong id="focus-total">0 min</strong>
+          </div>
+        </div>
+
+        <h3>Historique des sessions</h3>
+
+        <div id="focus-history"></div>
+      </section>
+
+      <section id="notes">
+        <div class="section-title">
+          <h2>Mes notes.</h2>
+        </div>
+
+        <p class="notes-intro">Un espace pour tes pensées.</p>
+
+        <form id="note-form">
+          <input
+            type="text"
+            id="note-title" aria-label="Titre de la note"
+            placeholder="Titre de la note"
+            required
+          />
+
+          <textarea
+            id="note-content" aria-label="Contenu de la note"
+            placeholder="Écris tes idées ici..."
+          ></textarea>
+
+          <button type="submit" id="note-submit" class="btn-add">
+            + Enregistrer la note
+          </button>
+
+          <button type="button" id="note-cancel" hidden>
+            Annuler la modification
+          </button>
+        </form>
+
+        <input
+          type="search"
+          id="note-search" aria-label="Rechercher une note"
+          placeholder="Rechercher une note..."
+        />
+
+        <p id="notes-counter"></p>
+
+        <div id="note-list"></div>
+      </section>
+
+      <section id="parametres">
+        <form id="settings-form">
+          <div class="settings-group">
+            <h2>Mon profil.</h2>
+
+            <label for="settings-name">Prénom</label>
+
+            <input type="text" id="settings-name" placeholder="Ton prénom" />
+          </div>
+
+          <div class="settings-group">
+            <h2>Apparence.</h2>
+
+            <label for="settings-theme">Thème</label>
+
+            <select id="settings-theme">
+              <option value="light">Clair</option>
+              <option value="dark">Sombre</option>
+            </select>
+
+            <label for="settings-color"> Couleur de l'interface </label>
+
+            <select id="settings-color">
+              <option value="mono">Monochrome</option>
+              <option value="green">Vert sauge</option>
+              <option value="wine">Bordeaux</option>
+              <option value="blue">Bleu ardoise</option>
+              <option value="purple">Lavande</option>
+            </select>
+          </div>
+
+          <div class="settings-group">
+            <h2>Concentration.</h2>
+
+            <label for="settings-focus"> Durée de travail par défaut </label>
+
+            <select id="settings-focus">
+              <option value="25">25 minutes</option>
+              <option value="50">50 minutes</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-add">
+            Enregistrer mes préférences
+          </button>
+
+          <p id="settings-message"></p>
+        </form>
+
+        <div class="backup-card">
+          <h2>Mes données.</h2>
+
+          <p>Garde le contrôle de tes informations.</p>
+
+          <div class="backup-group">
+            <h3>Exporter mes données</h3>
+
+            <p>Télécharge une copie complète de ton espace personnel.</p>
+
+            <button id="export-data" type="button" class="btn-add">
+              ↓ Télécharger ma sauvegarde
+            </button>
+          </div>
+
+          <div class="backup-group">
+            <h3>Restaurer mes données</h3>
+
+            <p>Importe une sauvegarde précédente d'ORDR.</p>
+
+            <input
+              type="file"
+              id="import-file" aria-label="Fichier de sauvegarde"
+              accept=".json,application/json"
+            />
+
+            <button id="import-data" type="button" class="btn-add">
+              ↑ Restaurer mes données
+            </button>
+
+            <p class="backup-warning">
+              Attention : la restauration remplacera tes données actuelles.
+            </p>
+          </div>
+
+          <p id="backup-message" role="status"></p>
+        </div>
+
+        <div class="settings-about">
+          <h2>À propos d'ORDR.</h2>
+          <p>Version 1.0</p>
+          <p>Moins de chaos. Plus de maîtrise.</p>
+        </div>
+      </section>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <input type="checkbox" class="todo-checkbox" />
+
+        <div class="todo-content">
+          <label class="todo-text"></label>
+
+          <div class="badges">
+            <span class="category-badge"></span>
+            <span class="priority-badge"></span>
+          </div>
+
+          <time class="due-date"></time>
+        </div>
+
+        <button type="button" class="btn-edit">Modifier</button>
+
+        <button type="button" class="btn-delete">Supprimer</button>
+      </li>
+    </template>
+  </body>
+</html>
