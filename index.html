@@ -6,7 +6,19 @@
     <title>ORDR. — Mon espace</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#111111" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
     <script src="to do list.js" defer></script>
+    <script>
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(error => {
+            console.warn('ORDR. : cache hors connexion indisponible', error);
+          });
+        });
+      }
+    </script>
   </head>
   <body>
     <aside class="sidebar">
