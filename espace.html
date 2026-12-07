@@ -3,18 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ORDR. — Espace connecté (test)</title>
+    <title>ORDR. — Mon espace</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="theme-color" content="#111111" />
+    <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <style>
       [hidden] { display: none !important; }
       #auth-status { max-width: 480px; margin: 15vh auto; padding: 28px; }
       #auth-status a { color: inherit; }
-      #cloud-status { font-size: 13px; overflow-wrap: anywhere; }
-      .cloud-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
-      .cloud-controls button { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+      .cloud-line { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin:14px 0 20px; }
+      #cloud-status { display:flex; align-items:baseline; gap:7px; font-size:12px; color:var(--muted); overflow-wrap:anywhere; margin:0; flex:1 1 200px; }
+      #cloud-status::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; flex:none; align-self:center; }
+      #cloud-status[data-state="synced"] { color:#47745a; }
+      body.dark-mode #cloud-status[data-state="synced"] { color:#9cc8aa; }
+      .cloud-controls { display:flex; flex-wrap:wrap; gap:8px; margin:0; }
+      .cloud-controls button { background:transparent; color:var(--text); border:1px solid var(--border); font-size:11px; padding:8px 12px; }
+      #cloud-use-remote { font-weight:600; }
+      @media(max-width:700px) { .cloud-line { align-items:flex-start; } .cloud-controls button { min-height:40px; } }
       #account-email-display { overflow-wrap: anywhere; }
       #account-logout { width: 100%; margin-top: 10px; }
     </style>
@@ -92,8 +99,10 @@
         </div>
 
         <div id="notification-toast" role="status" hidden></div>
-        <p id="cloud-status" role="status">Connexion au cloud…</p>
-        <div class="cloud-controls"><button id="cloud-retry" type="button">Vérifier la synchronisation</button><button id="cloud-use-remote" type="button" hidden>Charger la version cloud</button></div>
+        <div class="cloud-line">
+          <p id="cloud-status" role="status">Connexion au cloud…</p>
+          <div class="cloud-controls"><button id="cloud-retry" type="button">Vérifier</button><button id="cloud-use-remote" type="button" hidden>Charger la version cloud</button></div>
+        </div>
 
         <h1>Mon espace.</h1>
 
@@ -605,11 +614,11 @@
           <h2>Mon compte.</h2>
           <p id="account-email-display"></p>
           <p>Les données se synchronisent automatiquement après modification.</p>
-          <p>Version test — sauvegarde cloud par compte.</p>
+          <p>Sauvegarde cloud par compte.</p>
           <button type="button" class="btn-add" id="account-logout">Se déconnecter</button>
           <p id="account-message" role="status"></p>
           <h2>À propos d'ORDR.</h2>
-          <p>Version 2.0 — test</p>
+          <p>Version 2.0 — bêta</p>
           <p>Moins de chaos. Plus de maîtrise.</p>
         </div>
       </section>
@@ -2698,7 +2707,10 @@ function initOrdr(ordrStorage) {
         raw = encoded;
         state = next;
       }
-      function show(message) { label.textContent = message; }
+      function show(message) {
+        label.textContent = message;
+        label.dataset.state = message === 'Synchronisé avec le cloud.' ? 'synced' : 'other';
+      }
       function setConflict() {
         conflict = true;
         show('Conflit : une version plus récente existe dans le cloud. Tes modifications locales sont conservées. Exporte-les dans Paramètres avant de charger la version cloud.');
@@ -2859,5 +2871,10 @@ function initOrdr(ordrStorage) {
     startAccount();
 
 </script>
-  </body>
+  <script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+</script>
+</body>
 </html>

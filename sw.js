@@ -1,52 +1,21 @@
-// ORDR. — Cache hors connexion
+// ORDR. 2.0 — Navigation connectée, pas de cache des pages d'authentification.
 const PREFIX = 'ordr-pwa-';
-const CACHE = PREFIX + '1.1.0';
+const CACHE = PREFIX + '2.0.0';
 const BASE = self.registration.scope;
-const ASSETS = ['./', './index.html', './style.css', './to%20do%20list.js',
-  './favicon.svg', './manifest.json', './icon-192.png', './icon-512.png'];
-const URLS = ASSETS.map(path => new URL(path, BASE).href);
-
+const ASSETS = ['style.css','favicon.svg','manifest.json','icon-192.png','icon-512.png'].map(p => new URL(p, BASE).href);
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache =>
-    cache.addAll(URLS.map(url => new Request(url, { cache: 'reload' })))
-  ));
+  event.waitUntil((async () => { const cache = await caches.open(CACHE); await cache.addAll(ASSETS.map(url => new Request(url, {cache:'reload'}))); await self.skipWaiting(); })());
 });
-
 self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE)
-      .map(key => caches.delete(key)));
-    await self.clients.claim();
-  })());
+  event.waitUntil((async () => { for (const key of await caches.keys()) if (key.startsWith(PREFIX) && key !== CACHE) await caches.delete(key); await self.clients.claim(); })());
 });
-
 self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET' || !request.url.startsWith(BASE)) return;
-  const url = new URL(request.url);
-  url.search = '';
-  url.hash = '';
-  if (!URLS.includes(url.href)) return;
-
-  // Réseau en priorité pour recevoir les futures mises à jour.
-  // En cas de coupure, utiliser la copie locale des ressources.
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    try {
-      const response = await fetch(request);
-      if (response.ok && response.type === 'basic') {
-        try { await cache.put(url.href, response.clone()); } catch (_) {}
-      }
-      if (response.status < 500) return response;
-      const saved = await cache.match(url.href);
-      return saved || response;
-    } catch (error) {
-      const saved = await cache.match(url.href);
-      if (saved) return saved;
-      return new Response('ORDR. : ressource indisponible hors connexion.', {
-        status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-      });
-    }
-  })());
+  const req = event.request;
+  if (req.method !== 'GET' || !req.url.startsWith(BASE)) return;
+  if (req.mode === 'navigate') {
+    event.respondWith(fetch(req, {cache:'no-store'}).catch(() => new Response('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ORDR. — Hors connexion</title><body style="background:#f5f5f3;color:#171717;font:16px Helvetica,Arial,sans-serif;padding:32px"><h1>ORDR.</h1><p>Une connexion Internet est nécessaire pour ouvrir ton espace connecté.</p><p>Reconnecte-toi puis actualise la page.</p></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})));
+    return;
+  }
+  if (!ASSETS.includes(req.url)) return;
+  event.respondWith((async () => { const cache = await caches.open(CACHE); try { const res = await fetch(req); if (res.ok && res.type === 'basic') { try { await cache.put(req,res.clone()); } catch (_) {} } return res; } catch (_) { return (await cache.match(req)) || new Response('',{status:503}); } })());
 });

@@ -1,380 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f5f3" />
-    <title>ORDR. — Connexion</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 32px 18px;
-        background: #f5f5f3;
-        color: #171717;
-        font-family: Helvetica, Arial, sans-serif;
-      }
-      main {
-        width: min(100%, 410px);
-      }
-      header {
-        text-align: center;
-        margin-bottom: 32px;
-      }
-      .logo {
-        font-size: 64px;
-        font-weight: 900;
-        letter-spacing: -6px;
-        line-height: 1;
-      }
-      .signature {
-        font-size: 10px;
-        letter-spacing: 1.8px;
-        text-transform: uppercase;
-        color: #666;
-      }
-      .panel {
-        padding: clamp(20px, 6vw, 36px);
-        border: 1px solid #e4e4e0;
-        border-radius: 14px;
-        background: #fff;
-      }
-      h1 {
-        margin: 0 0 12px;
-        font-size: 36px;
-        letter-spacing: -2px;
-      }
-      p {
-        line-height: 1.6;
-        font-size: 14px;
-        overflow-wrap: anywhere;
-      }
-      .muted {
-        color: #666;
-      }
-      form {
-        display: grid;
-        gap: 12px;
-        margin-top: 24px;
-      }
-      label {
-        font-size: 13px;
-        font-weight: 600;
-      }
-      input {
-        width: 100%;
-        padding: 14px;
-        border: 1px solid #d5d5d1;
-        border-radius: 7px;
-        background: white;
-        color: #171717;
-        font: inherit;
-        font-size: 16px;
-      }
-      .password {
-        display: flex;
-        gap: 6px;
-        align-items: center;
-      }
-      .password input {
-        min-width: 0;
-      }
-      button {
-        font: inherit;
-        cursor: pointer;
-        border-radius: 7px;
-        padding: 14px;
-      }
-      button:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
-      }
-      :focus-visible {
-        outline: 2px solid #555;
-        outline-offset: 3px;
-      }
-      .primary {
-        background: #171717;
-        color: white;
-        border: 1px solid #171717;
-        width: 100%;
-        font-weight: bold;
-        margin-top: 8px;
-      }
-      .text-button {
-        background: transparent;
-        border: 0;
-        color: #171717;
-        text-decoration: underline;
-        font-size: 13px;
-      }
-      .switch {
-        text-align: center;
-        border-top: 1px solid #e4e4e0;
-        padding-top: 12px;
-        margin-top: 24px;
-      }
-      #message {
-        padding: 12px;
-        border-radius: 7px;
-        background: #f5f5f3;
-        color: #171717;
-      }
-      #message[data-error='true'] {
-        background: #f9eded;
-        color: #872e2e;
-      }
-      footer {
-        text-align: center;
-        margin-top: 24px;
-        color: #666;
-        font-size: 11px;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <header>
-        <div class="logo">ORDR.</div>
-        <p class="signature">Moins de chaos. Plus de maîtrise.</p>
-      </header>
-      <section class="panel" aria-labelledby="heading">
-        <h1 id="heading">Bienvenue.</h1>
-        <p class="muted" id="intro">Retrouve ton espace personnel.</p>
-        <form id="auth-form" method="post">
-          <label for="email">Adresse e-mail</label>
-          <input
-            id="email"
-            type="email"
-            autocomplete="email"
-            placeholder="exemple@email.com"
-            required
-            disabled
-          />
-          <label for="password">Mot de passe</label>
-          <div class="password">
-            <input
-              id="password"
-              type="password"
-              autocomplete="current-password"
-              required
-              disabled
-            />
-            <button
-              type="button"
-              class="text-button"
-              id="show-password"
-              aria-pressed="false"
-              disabled
-            >
-              Afficher
-            </button>
-          </div>
-          <button type="submit" class="primary" id="submit" disabled>
-            Se connecter
-          </button>
-        </form>
-        <div class="switch" id="switch">
-          <a href="recovery.html"> Mot de passe oublié ? </a>
-          <span id="switch-label">Pas encore de compte ?</span>
-          <button type="button" class="text-button" id="switch-mode" disabled>
-            S'inscrire
-          </button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f3">
+  <title>ORDR. — Connexion</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <script>
+  const hashParams = new URLSearchParams(location.hash.slice(1));
+  const queryParams = new URLSearchParams(location.search);
+  if (hashParams.get('type') === 'recovery' || queryParams.get('type') === 'recovery') {
+    location.replace('./recovery.html' + location.search + location.hash);
+  }
+</script>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 18px; background: #f5f5f3; color: #171717; font-family: Helvetica, Arial, sans-serif; }
+    main { width: min(100%, 410px); }
+    header { text-align: center; margin-bottom: 32px; }
+    .logo { font-size: 64px; font-weight: 900; letter-spacing: -6px; line-height: 1; }
+    .signature { font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: #666; }
+    .panel { padding: clamp(20px, 6vw, 36px); border: 1px solid #e4e4e0; border-radius: 14px; background: #fff; }
+    h1 { margin: 0 0 12px; font-size: 36px; letter-spacing: -2px; }
+    p { line-height: 1.6; font-size: 14px; overflow-wrap: anywhere; }
+    .muted { color: #666; }
+    form { display: grid; gap: 12px; margin-top: 24px; }
+    label { font-size: 13px; font-weight: 600; }
+    input { width: 100%; padding: 14px; border: 1px solid #d5d5d1; border-radius: 7px; background: white; color: #171717; font: inherit; font-size: 16px; }
+    .password { display: flex; gap: 6px; align-items: center; }
+    .password input { min-width: 0; }
+    button { font: inherit; cursor: pointer; border-radius: 7px; padding: 14px; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    :focus-visible { outline: 2px solid #555; outline-offset: 3px; }
+    .primary { background: #171717; color: white; border: 1px solid #171717; width: 100%; font-weight: bold; margin-top: 8px; }
+    .text-button { background: transparent; border: 0; color: #171717; text-decoration: underline; font-size: 13px; }
+    .recovery-link { display: block; text-align: right; color: #555; font-size: 13px; padding: 6px 0; }
+    .connected-link { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 7px; box-sizing: border-box; }
+    .switch { text-align: center; border-top: 1px solid #e4e4e0; padding-top: 12px; margin-top: 24px; }
+    #message { padding: 12px; border-radius: 7px; background: #f5f5f3; color: #171717; }
+    #message[data-error="true"] { background: #f9eded; color: #872e2e; }
+    footer { text-align: center; margin-top: 24px; color: #666; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header><div class="logo">ORDR.</div><p class="signature">Moins de chaos. Plus de maîtrise.</p></header>
+    <section class="panel" aria-labelledby="heading">
+      <h1 id="heading">Bienvenue.</h1>
+      <p class="muted" id="intro">Retrouve ton espace personnel.</p>
+      <form id="auth-form" method="post">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" autocomplete="email" placeholder="exemple@email.com" required disabled>
+        <label for="password">Mot de passe</label>
+        <div class="password">
+          <input id="password" type="password" autocomplete="current-password" required disabled>
+          <button type="button" class="text-button" id="show-password" aria-pressed="false" disabled>Afficher</button>
         </div>
-        <div id="connected" hidden>
-          <a href="espace.html">Accéder à mon espace personnel →</a>
-          <p>
-            Ton compte est connecté. La synchronisation de ton espace ORDR. sera
-            ajoutée à la prochaine étape.
-          </p>
-          <p id="account-email" class="muted"></p>
-          <button class="primary" type="button" id="logout">
-            Se déconnecter
-          </button>
-        </div>
-        <p id="message" role="status" aria-live="polite" hidden></p>
-        <noscript><p>JavaScript est nécessaire pour se connecter.</p></noscript>
-      </section>
-      <footer>ORDR. © 2026 — Authentification en test</footer>
-    </main>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-      // Remplace uniquement ces deux valeurs par celles de ton projet Supabase.
-      const SUPABASE_URL = 'https://asbxkuyhwcfpkqozviyw.supabase.co'
-      const SUPABASE_KEY = 'sb_publishable_zytVwPb2tsSzXXY5_OocEw_-QpBZ50X'
-      const REDIRECT_URL = 'https://ichfatima.github.io/ORDR./login.html'
+        <a class="recovery-link" href="recovery.html">Mot de passe oublié ?</a>
+        <button type="submit" class="primary" id="submit" disabled>Se connecter</button>
+      </form>
+      <div class="switch" id="switch"><span id="switch-label">Pas encore de compte ?</span> <button type="button" class="text-button" id="switch-mode" disabled>S'inscrire</button></div>
+      <div id="connected" hidden>
+        <p>Ton compte est connecté. Ouverture de ton espace personnel…</p>
+        <p id="account-email" class="muted"></p>
+        <a class="primary connected-link" href="espace.html">Accéder à mon espace personnel →</a>
+        <button class="primary" type="button" id="logout">Se déconnecter</button>
+      </div>
+      <p id="message" role="status" aria-live="polite" hidden></p>
+      <noscript><p>JavaScript est nécessaire pour se connecter.</p></noscript>
+    </section>
+    <footer>ORDR. © 2026 — Version 2.0 — bêta</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Configuration publique du projet Supabase.
+    const SUPABASE_URL = 'https://asbxkuyhwcfpkqozviyw.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_zytVwPb2tsSzXXY5_OocEw_-QpBZ50X';
+    const REDIRECT_URL = 'https://ichfatima.github.io/ORDR./login.html';
 
-      const byId = id => document.getElementById(id)
-      const form = byId('auth-form')
-      const email = byId('email')
-      const password = byId('password')
-      const submit = byId('submit')
-      const switchMode = byId('switch-mode')
-      const reveal = byId('show-password')
-      const logout = byId('logout')
-      let mode = 'login'
-      let client
-      function message(text, isError = false) {
-        const box = byId('message')
-        box.textContent = text
-        box.dataset.error = String(isError)
-        box.hidden = !text
+    const byId = id => document.getElementById(id);
+    const form = byId('auth-form');
+    const email = byId('email');
+    const password = byId('password');
+    const submit = byId('submit');
+    const switchMode = byId('switch-mode');
+    const reveal = byId('show-password');
+    const logout = byId('logout');
+    let mode = 'login';
+    let client;
+    function message(text, isError = false) {
+      const box = byId('message');
+      box.textContent = text;
+      box.dataset.error = String(isError);
+      box.hidden = !text;
+    }
+    function busy(value) {
+      [email, password, submit, switchMode, reveal, logout].forEach(el => { el.disabled = value; });
+    }
+    function setMode(next) {
+      mode = next;
+      const signup = mode === 'signup';
+      byId('heading').textContent = signup ? 'Créer un compte.' : 'Bienvenue.';
+      byId('intro').textContent = signup ? 'Un nouveau départ, à ton rythme.' : 'Retrouve ton espace personnel.';
+      submit.textContent = signup ? "S'inscrire" : 'Se connecter';
+      byId('switch-label').textContent = signup ? 'Déjà un compte ?' : 'Pas encore de compte ?';
+      switchMode.textContent = signup ? 'Se connecter' : "S'inscrire";
+      password.autocomplete = signup ? 'new-password' : 'current-password';
+      if (signup) password.minLength = 12; else password.removeAttribute('minlength');
+      password.value = '';
+      password.type = 'password';
+      reveal.textContent = 'Afficher';
+      reveal.setAttribute('aria-pressed', 'false');
+    }
+    function render(session) {
+      const signedIn = Boolean(session?.user);
+      form.hidden = signedIn;
+      byId('switch').hidden = signedIn;
+      byId('connected').hidden = !signedIn;
+      byId('account-email').textContent = signedIn ? session.user.email || '' : '';
+      if (signedIn) {
+        byId('heading').textContent = 'Connectée.';
+        byId('intro').textContent = 'Ton authentification fonctionne.';
+        password.value = '';
+        location.replace('./espace.html');
+      } else setMode('login');
+    }
+    function friendly(error) {
+      const known = {
+        invalid_credentials: 'Adresse e-mail ou mot de passe incorrect.',
+        email_not_confirmed: 'Confirme ton adresse e-mail avant de te connecter.',
+        weak_password: 'Choisis un mot de passe plus robuste.',
+        over_email_send_rate_limit: 'Trop de demandes d’e-mails. Réessaie plus tard.',
+        over_request_rate_limit: 'Trop de tentatives. Réessaie plus tard.',
+        signup_disabled: 'Les inscriptions sont désactivées dans Supabase.'
+      };
+      return known[error?.code] || 'Opération impossible. Vérifie ta connexion et la configuration Supabase.';
+    }
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!client || submit.disabled) return;
+      const credentials = { email: email.value.trim(), password: password.value };
+      const signup = mode === 'signup';
+      busy(true);
+      message('');
+      try {
+        const result = signup
+          ? await client.auth.signUp({ ...credentials, options: { emailRedirectTo: REDIRECT_URL } })
+          : await client.auth.signInWithPassword(credentials);
+        if (result.error) throw result.error;
+        if (result.data.session) {
+          render(result.data.session);
+          message('Connexion réussie.');
+        } else {
+          setMode('login');
+          message('Si ton inscription est acceptée, un e-mail de confirmation te sera envoyé. Vérifie aussi les indésirables.');
+        }
+      } catch (error) { message(friendly(error), true); }
+      finally { busy(false); }
+    });
+    switchMode.addEventListener('click', () => { setMode(mode === 'login' ? 'signup' : 'login'); message(''); });
+    reveal.addEventListener('click', () => {
+      const visible = password.type === 'password';
+      password.type = visible ? 'text' : 'password';
+      reveal.textContent = visible ? 'Masquer' : 'Afficher';
+      reveal.setAttribute('aria-pressed', String(visible));
+    });
+    logout.addEventListener('click', async () => {
+      busy(true);
+      try {
+        const { error } = await client.auth.signOut({ scope: 'local' });
+        if (error) throw error;
+        render(null);
+        message('Tu es déconnectée.');
+      } catch (error) { message(friendly(error), true); }
+      finally { busy(false); }
+    });
+    async function init() {
+      if (location.protocol !== 'https:') { message('Ouvre cette page depuis GitHub Pages en HTTPS.', true); return; }
+      if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL) || !SUPABASE_KEY.startsWith('sb_publishable_')) {
+        message('Configure le Project URL et la Publishable key dans login.html.', true);
+        return;
       }
-      function busy(value) {
-        ;[email, password, submit, switchMode, reveal, logout].forEach(el => {
-          el.disabled = value
-        })
-      }
-      function setMode(next) {
-        mode = next
-        const signup = mode === 'signup'
-        byId('heading').textContent = signup ? 'Créer un compte.' : 'Bienvenue.'
-        byId('intro').textContent = signup
-          ? 'Un nouveau départ, à ton rythme.'
-          : 'Retrouve ton espace personnel.'
-        submit.textContent = signup ? "S'inscrire" : 'Se connecter'
-        byId('switch-label').textContent = signup
-          ? 'Déjà un compte ?'
-          : 'Pas encore de compte ?'
-        switchMode.textContent = signup ? 'Se connecter' : "S'inscrire"
-        password.autocomplete = signup ? 'new-password' : 'current-password'
-        if (signup) password.minLength = 12
-        else password.removeAttribute('minlength')
-        password.value = ''
-        password.type = 'password'
-        reveal.textContent = 'Afficher'
-        reveal.setAttribute('aria-pressed', 'false')
-      }
-      function render(session) {
-        const signedIn = Boolean(session?.user)
-        form.hidden = signedIn
-        byId('switch').hidden = signedIn
-        byId('connected').hidden = !signedIn
-        byId('account-email').textContent = signedIn
-          ? session.user.email || ''
-          : ''
-        if (signedIn) {
-          byId('heading').textContent = 'Connectée.'
-          byId('intro').textContent = 'Ton authentification fonctionne.'
-          password.value = ''
-        } else setMode('login')
-      }
-      function friendly(error) {
-        const known = {
-          invalid_credentials: 'Adresse e-mail ou mot de passe incorrect.',
-          email_not_confirmed:
-            'Confirme ton adresse e-mail avant de te connecter.',
-          weak_password: 'Choisis un mot de passe plus robuste.',
-          over_email_send_rate_limit:
-            'Trop de demandes d’e-mails. Réessaie plus tard.',
-          over_request_rate_limit: 'Trop de tentatives. Réessaie plus tard.',
-          signup_disabled: 'Les inscriptions sont désactivées dans Supabase.'
-        }
-        return (
-          known[error?.code] ||
-          'Opération impossible. Vérifie ta connexion et la configuration Supabase.'
-        )
-      }
-      form.addEventListener('submit', async event => {
-        event.preventDefault()
-        if (!client || submit.disabled) return
-        const credentials = {
-          email: email.value.trim(),
-          password: password.value
-        }
-        const signup = mode === 'signup'
-        busy(true)
-        message('')
-        try {
-          const result = signup
-            ? await client.auth.signUp({
-                ...credentials,
-                options: { emailRedirectTo: REDIRECT_URL }
-              })
-            : await client.auth.signInWithPassword(credentials)
-          if (result.error) throw result.error
-          if (result.data.session) {
-            render(result.data.session)
-            message('Connexion réussie.')
-          } else {
-            setMode('login')
-            message(
-              'Si ton inscription est acceptée, un e-mail de confirmation te sera envoyé. Vérifie aussi les indésirables.'
-            )
-          }
-        } catch (error) {
-          message(friendly(error), true)
-        } finally {
-          busy(false)
-        }
-      })
-      switchMode.addEventListener('click', () => {
-        setMode(mode === 'login' ? 'signup' : 'login')
-        message('')
-      })
-      reveal.addEventListener('click', () => {
-        const visible = password.type === 'password'
-        password.type = visible ? 'text' : 'password'
-        reveal.textContent = visible ? 'Masquer' : 'Afficher'
-        reveal.setAttribute('aria-pressed', String(visible))
-      })
-      logout.addEventListener('click', async () => {
-        busy(true)
-        try {
-          const { error } = await client.auth.signOut({ scope: 'local' })
-          if (error) throw error
-          render(null)
-          message('Tu es déconnectée.')
-        } catch (error) {
-          message(friendly(error), true)
-        } finally {
-          busy(false)
-        }
-      })
-      async function init() {
-        if (location.protocol !== 'https:') {
-          message('Ouvre cette page depuis GitHub Pages en HTTPS.', true)
-          return
-        }
-        if (
-          !/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL) ||
-          !SUPABASE_KEY.startsWith('sb_publishable_')
-        ) {
-          message(
-            'Configure le Project URL et la Publishable key dans login.html.',
-            true
-          )
-          return
-        }
-        if (!window.supabase) {
-          message('Impossible de charger Supabase. Vérifie Internet.', true)
-          return
-        }
-        try {
-          client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-          const { data, error } = await client.auth.getSession()
-          if (error) throw error
-          render(data.session)
-          client.auth.onAuthStateChange((_event, session) => {
-            // Ne pas réinitialiser le formulaire à chaque rafraîchissement du jeton.
-            if (Boolean(session?.user) !== !byId('connected').hidden)
-              render(session)
-          })
-          busy(false)
-        } catch (error) {
-          message(friendly(error), true)
-        }
-      }
-      init()
-    </script>
-  </body>
+      if (!window.supabase) { message('Impossible de charger Supabase. Vérifie Internet.', true); return; }
+      try {
+        client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data, error } = await client.auth.getSession();
+        if (error) throw error;
+        render(data.session);
+        client.auth.onAuthStateChange((_event, session) => {
+          // Ne pas réinitialiser le formulaire à chaque rafraîchissement du jeton.
+          if (Boolean(session?.user) !== !byId('connected').hidden) render(session);
+        });
+        busy(false);
+      } catch (error) { message(friendly(error), true); }
+    }
+    init();
+  </script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+</script>
+</body>
 </html>
