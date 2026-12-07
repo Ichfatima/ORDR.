@@ -24,6 +24,53 @@
       @media(max-width:700px) { .cloud-line { align-items:flex-start; } .cloud-controls button { min-height:40px; } }
       #account-email-display { overflow-wrap: anywhere; }
       #account-logout { width: 100%; margin-top: 10px; }
+      /* ORDR. — Profil et navigation mobile */
+      .sidebar-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+      .sidebar-top .logo { display:inline-block; }
+      #mobile-menu-toggle { display:none; }
+      .sidebar-profile { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); border:1px solid var(--border); border-radius:12px; padding:12px; margin:24px 0 0; min-width:0; }
+      .sidebar-profile:hover { background:var(--background); }
+      .profile-avatar { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50%; background:var(--text); color:var(--surface); font-size:15px; font-weight:700; letter-spacing:-.4px; }
+      .profile-copy { min-width:0; display:flex; flex-direction:column; gap:5px; }
+      .profile-copy strong { font-size:14px; overflow-wrap:anywhere; }
+      .profile-copy small { color:var(--muted); font-size:11px; }
+      .profile-preview { display:flex; align-items:center; gap:16px; background:var(--background); border:1px solid var(--border); border-radius:12px; padding:20px; }
+      .profile-preview .profile-avatar { width:60px; height:60px; font-size:21px; }
+      .profile-preview .profile-copy strong { font-size:20px; letter-spacing:-.5px; }
+      .profile-preview .profile-copy small { font-size:12px; }
+      .profile-email { font-size:13px; overflow-wrap:anywhere; }
+      .profile-hint { color:var(--muted); font-size:12px; margin:0; line-height:1.5; }
+      .profile-connection { font-size:11px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+      #settings-message { margin:0; }
+      .container header h1 { overflow-wrap:anywhere; }
+      @media(max-width:700px) {
+        .sidebar { padding:16px; }
+        .sidebar-top .logo { margin:0; }
+        #mobile-menu-toggle { display:inline-flex; align-items:center; gap:7px; min-height:44px; border:1px solid var(--border); background:var(--surface); color:var(--text); padding:10px 14px; }
+        .sidebar[data-menu-open="false"] .sidebar-menu { display:none; }
+        .sidebar-menu { margin-top:18px; }
+        .sidebar .nav-title { display:block; margin:16px 0 8px; }
+        .sidebar nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+        .sidebar nav a { min-height:44px; display:flex; align-items:center; padding:10px; font-size:13px; }
+        .sidebar-profile { margin-top:16px; }
+        .container { padding:24px 16px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+        .container header h1 { font-size:clamp(34px,9vw,54px); letter-spacing:-2px; }
+        .header-actions { gap:8px; }
+        .cloud-line { gap:8px; margin:14px 0 20px; }
+        #cloud-status { flex:1 1 165px; }
+        .home-summary { padding:24px 20px; }
+        .home-summary-grid { gap:20px 12px; }
+        .home-widgets { gap:10px; }
+        .home-widget { padding:14px; min-width:0; }
+        .home-widget strong { font-size:30px; }
+        .profile-preview { padding:15px; gap:12px; }
+        .profile-preview .profile-avatar { width:48px; height:48px; font-size:17px; }
+        form { padding:18px; }
+        input,select,textarea { max-width:100%; font-size:16px; }
+        #notification-panel { max-height:65dvh; }
+      }
+      @media(max-width:360px) { .home-widgets { grid-template-columns:1fr; } }
+
     </style>
   </head>
   <body>
@@ -32,9 +79,12 @@
       <p id="auth-message">Vérification de ta connexion…</p>
       <p><a href="login.html">Retour à la connexion</a></p>
     </div>
-    <aside class="sidebar" hidden>
-      <a href="#accueil" class="logo">ORDR.</a>
-
+    <aside class="sidebar" data-menu-open="false" hidden>
+      <div class="sidebar-top">
+        <a href="#accueil" class="logo">ORDR.</a>
+        <button id="mobile-menu-toggle" type="button" aria-controls="sidebar-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
+      </div>
+      <div class="sidebar-menu" id="sidebar-menu">
       <p class="nav-title">ORGANISATION</p>
 
       <nav>
@@ -55,6 +105,11 @@
         <a href="#parametres">⚙ Paramètres</a>
       </nav>
 
+      <a class="sidebar-profile" href="#parametres">
+        <span class="profile-avatar" id="sidebar-avatar" aria-hidden="true">O.</span>
+        <span class="profile-copy"><strong id="sidebar-profile-name">Mon compte</strong><small>Mes préférences →</small></span>
+      </a>
+      </div>
       <div class="sidebar-footer">
         <strong>ORDR.</strong>
         <p>Moins de chaos.<br />Plus de maîtrise.</p>
@@ -528,9 +583,17 @@
           <div class="settings-group">
             <h2>Mon profil.</h2>
 
+            <div class="profile-preview">
+              <span class="profile-avatar" id="profile-avatar" aria-hidden="true">O.</span>
+              <div class="profile-copy">
+                <small class="profile-connection">Espace personnel</small>
+                <strong id="profile-display-name">Mon profil</strong>
+                <small>ORDR. — Compte connecté</small>
+              </div>
+            </div>
             <label for="settings-name">Prénom</label>
-
-            <input type="text" id="settings-name" placeholder="Ton prénom" />
+            <input type="text" id="settings-name" placeholder="Ton prénom" autocomplete="given-name" maxlength="60" aria-describedby="profile-hint" />
+            <p class="profile-hint" id="profile-hint">Ton prénom personnalise ton accueil et se synchronise avec ton compte.</p>
           </div>
 
           <div class="settings-group">
@@ -569,7 +632,7 @@
             Enregistrer mes préférences
           </button>
 
-          <p id="settings-message"></p>
+          <p id="settings-message" role="status"></p>
         </form>
 
         <div class="backup-card">
@@ -1957,6 +2020,22 @@ function initOrdr(ordrStorage) {
 
   const pageDescription = document.querySelector('.container header > p')
 
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle')
+  const menuSidebar = document.querySelector('.sidebar')
+  function setMobileMenu(open) {
+    menuSidebar.dataset.menuOpen = String(open)
+    mobileMenuToggle.setAttribute('aria-expanded', String(open))
+  }
+  mobileMenuToggle.addEventListener('click', () => {
+    setMobileMenu(menuSidebar.dataset.menuOpen !== 'true')
+  })
+  menuSidebar.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuSidebar.dataset.menuOpen === 'true') {
+      setMobileMenu(false)
+      mobileMenuToggle.focus()
+    }
+  })
+
   const pageInformation = {
     parametres: ['Paramètres.', 'Un espace qui te ressemble.'],
     accueil: ['Mon espace.', 'Construire. Avancer. Accomplir.'],
@@ -2042,6 +2121,10 @@ function initOrdr(ordrStorage) {
       event.preventDefault()
 
       const page = link.getAttribute('href').slice(1)
+      if (window.matchMedia('(max-width: 700px)').matches) {
+        setMobileMenu(false)
+        mobileMenuToggle.focus({preventScroll:true})
+      }
 
       if (window.location.hash === '#' + page) {
         navigateTo(page)
@@ -2206,6 +2289,15 @@ function initOrdr(ordrStorage) {
     ...JSON.parse(ordrStorage.getItem('ordr_settings') || '{}')
   }
 
+  function renderProfile () {
+    const name = ordrSettings.name.trim()
+    const initials = name ? name.split(/\s+/u).slice(0,2).map(part => Array.from(part)[0]).join('').toLocaleUpperCase('fr-FR') : 'O.'
+    document.getElementById('sidebar-avatar').textContent = initials
+    document.getElementById('profile-avatar').textContent = initials
+    document.getElementById('sidebar-profile-name').textContent = name || 'Mon compte'
+    document.getElementById('profile-display-name').textContent = name || 'Mon profil'
+  }
+
   function initializeSettings () {
     const settingsForm = document.getElementById('settings-form')
 
@@ -2218,6 +2310,7 @@ function initOrdr(ordrStorage) {
     const settingsFocus = document.getElementById('settings-focus')
 
     settingsName.value = ordrSettings.name
+    renderProfile()
     settingsColor.value = ordrSettings.color
     settingsFocus.value = ordrSettings.focus
 
@@ -2259,6 +2352,7 @@ function initOrdr(ordrStorage) {
       }
 
       ordrStorage.setItem('ordr_settings', JSON.stringify(ordrSettings))
+      renderProfile()
 
       document.body.dataset.accent = ordrSettings.color
 
