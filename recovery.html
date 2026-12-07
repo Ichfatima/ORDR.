@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f3">
+<title>ORDR. — Récupération du mot de passe</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#f5f5f3;color:#171717;font-family:Helvetica,Arial,sans-serif;padding:24px} main{width:100%;max-width:420px}.logo{font-size:64px;font-weight:900;letter-spacing:-6px;text-align:center;margin:0}.tag{text-align:center;font-size:10px;letter-spacing:1.6px;color:#666;margin:8px 0 32px}.panel{background:#fff;border:1px solid #e4e4e0;border-radius:14px;padding:28px}h1{font-size:28px;letter-spacing:-1.3px;margin:0 0 12px}p{font-size:14px;line-height:1.6;color:#666}form{display:grid;gap:12px;margin:24px 0}label{font-size:13px;font-weight:600}input,button{font:inherit;border-radius:7px;padding:14px;width:100%;min-width:0}input{border:1px solid #d5d5d1;background:white;color:#171717}button{border:0;background:#171717;color:#fff;cursor:pointer}button:disabled{opacity:.5;cursor:default}a{color:#171717;font-size:13px;text-underline-offset:3px}#message{overflow-wrap:anywhere}#message[data-error="true"]{color:#a52e32}footer{text-align:center;color:#666;font-size:11px;margin:24px 0} :focus-visible{outline:2px solid #777;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<div class="logo">ORDR.</div><p class="tag">MOINS DE CHAOS. PLUS DE MAÎTRISE.</p>
+<section class="panel">
+<h1 id="heading">Mot de passe oublié ?</h1><p id="intro">Retrouve l'accès à ton espace personnel.</p>
+<form id="request" hidden>
+<label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="exemple@email.com" required>
+<button id="send" type="submit">Envoyer le lien</button>
+</form>
+<form id="reset" hidden>
+<label for="password">Nouveau mot de passe (12 caractères minimum)</label><input id="password" type="password" autocomplete="new-password" minlength="12" required>
+<label for="confirm">Confirmer le mot de passe</label><input id="confirm" type="password" autocomplete="new-password" minlength="12" required>
+<button id="save" type="submit">Enregistrer le mot de passe</button>
+</form>
+<p id="message" role="status" aria-live="polite">Chargement…</p>
+<a href="login.html">← Retour à la connexion</a>
+<noscript><p>JavaScript est nécessaire pour récupérer ton compte.</p></noscript>
+</section><footer>ORDR. © 2026</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const SUPABASE_URL = 'https://asbxkuyhwcfpkqozviyw.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_zytVwPb2tsSzXXY5_OocEw_-QpBZ50X';
+const REDIRECT_URL = 'https://ichfatima.github.io/ORDR./recovery.html';
+const $ = id => document.getElementById(id);
+let client, recovering = false, saving = false;
+const initialHash = new URLSearchParams(location.hash.slice(1));
+const initialQuery = new URLSearchParams(location.search);
+const linkError = initialHash.has('error') || initialHash.has('error_code') || initialQuery.has('error') || initialQuery.has('error_code');
+function message(text, error = false) { $('message').textContent = text; $('message').dataset.error = String(error); }
+function requestView() { recovering = false; $('heading').textContent = 'Mot de passe oublié ?'; $('intro').textContent = "Retrouve l'accès à ton espace personnel."; $('reset').hidden = true; $('request').hidden = false; }
+function resetView() { recovering = true; $('request').hidden = true; $('reset').hidden = false; $('heading').textContent = 'Nouveau mot de passe.'; $('intro').textContent = 'Choisis un mot de passe unique et robuste.'; message(''); }
+function init() {
+ if (location.protocol !== 'https:' || !window.supabase) { message('Ouvre cette page en HTTPS avec une connexion Internet.', true); return; }
+ try {
+  client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{flowType:'implicit',detectSessionInUrl:true}});
+  client.auth.onAuthStateChange((event, session) => {
+   if (event === 'PASSWORD_RECOVERY' && session?.user) { resetView(); return; }
+   if (event === 'INITIAL_SESSION' && !recovering && !saving) { requestView(); message(linkError ? 'Ce lien est invalide ou expiré. Demande un nouveau lien.' : '', linkError); }
+   if (event === 'SIGNED_OUT' && recovering && !saving) { requestView(); message('La session a expiré. Demande un nouveau lien.', true); }
+  });
+ } catch (_) { message('Impossible de charger le service de connexion.', true); }
+}
+$('request').addEventListener('submit', async e => {
+ e.preventDefault(); if (!client || $('send').disabled) return;
+ $('send').disabled = true; message('Envoi en cours…');
+ try {
+  const {error} = await client.auth.resetPasswordForEmail($('email').value.trim(), {redirectTo:REDIRECT_URL});
+  if (error) throw error;
+  message('Si un compte correspond à cette adresse, un lien de récupération te sera envoyé. Vérifie aussi les indésirables.');
+ } catch (_) { message('Envoi impossible. Vérifie Internet ou réessaie plus tard.', true); }
+ finally { $('send').disabled = false; }
+});
+$('reset').addEventListener('submit', async e => {
+ e.preventDefault(); if (!client || !recovering || saving) return;
+ const password = $('password').value;
+ if (password.length < 12 || password !== $('confirm').value) { message('Les deux mots de passe doivent correspondre et contenir au moins 12 caractères.', true); return; }
+ saving = true; $('save').disabled = true; message('Enregistrement…');
+ try {
+  const {error} = await client.auth.updateUser({password});
+  if (error) throw error;
+  $('password').value = ''; $('confirm').value = ''; recovering = false; $('reset').hidden = true;
+  $('heading').textContent = 'Mot de passe modifié.';
+  $('intro').textContent = 'Tu peux retourner à la connexion.';
+  const {error: logoutError} = await client.auth.signOut({scope:'global'});
+  message(logoutError ? 'Mot de passe modifié. La déconnexion automatique a échoué : déconnecte-toi depuis ton compte.' : 'Mot de passe enregistré. Reconnecte-toi avec ton nouveau mot de passe.', Boolean(logoutError));
+ } catch (_) { message('Modification impossible. Le lien a peut-être expiré ou le mot de passe ne respecte pas les règles. Réessaie ou demande un nouveau lien.', true); }
+ finally { saving = false; $('save').disabled = false; }
+});
+init();
+</script></body></html>
