@@ -24,6 +24,15 @@
       @media(max-width:700px) { .cloud-line { align-items:flex-start; } .cloud-controls button { min-height:40px; } }
       #account-email-display { overflow-wrap: anywhere; }
       #account-logout { width: 100%; margin-top: 10px; }
+      .privacy-zone { margin-top: 20px; }
+      .privacy-danger { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 18px; }
+      .privacy-danger h3 { margin: 10px 0; }
+      .privacy-danger .danger-label { color:#a73b3b; font-size:11px; font-weight:700; letter-spacing:1.6px; }
+      body.dark-mode .privacy-danger .danger-label { color:#ffacac; }
+      #account-delete { width:100%; min-height:44px; background:transparent; color:#a73b3b; border:1px solid currentColor; }
+      body.dark-mode #account-delete { color:#ffacac; }
+      #account-delete:disabled { opacity:.5; cursor:wait; }
+      #delete-message { overflow-wrap:anywhere; }
       /* ORDR. — Profil et navigation mobile */
       .sidebar-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
       .sidebar-top .logo { display:inline-block; }
@@ -684,6 +693,17 @@
           <p>Version 2.0 — bêta</p>
           <p>Moins de chaos. Plus de maîtrise.</p>
         </div>
+        <section class="settings-about privacy-zone" aria-labelledby="privacy-heading">
+          <h2 id="privacy-heading">Confidentialité.</h2>
+          <p>Tes données. Ton contrôle. Tu peux exporter tes informations dans « Mes données » avant de supprimer ton compte.</p>
+          <div class="privacy-danger">
+            <span class="danger-label">ZONE SENSIBLE</span>
+            <h3>Supprimer mon compte.</h3>
+            <p>Cette action irréversible supprime ton compte et ses données actives dans le cloud, ainsi que le brouillon de ce compte sur cet appareil. Les exports et copies sur d'autres appareils ne sont pas effacés à distance.</p>
+            <button type="button" id="account-delete">Supprimer définitivement mon compte</button>
+            <p id="delete-message" role="status" aria-live="polite"></p>
+          </div>
+        </section>
       </section>
     </main>
 
@@ -2760,6 +2780,7 @@ function initOrdr(ordrStorage) {
     let activeUser = null;
     let client = null;
     let leaving = false;
+    let deletingAccount = false;
     function hideApp() {
       sidebar.hidden = true;
       dashboard.hidden = true;
@@ -2907,7 +2928,14 @@ function initOrdr(ordrStorage) {
           if (!conflict) { show('Modifications enregistrées localement.'); schedule(); }
         },
         removeItem(name) { this.setItem(name,name === 'theme' ? defaults[name] : JSON.stringify(defaults[name])); },
-        async flush() { clearTimeout(timer); await sync(); return !state.dirty && !busy; }
+        async flush() { clearTimeout(timer); await sync(); return !state.dirty && !busy; },
+        pauseForDeletion() {
+          if (busy) return false;
+          check();
+          stopped = true;
+          clearTimeout(timer);
+          return true;
+        }
       };
     }
     async function startAccount() {
@@ -2921,7 +2949,7 @@ function initOrdr(ordrStorage) {
       try {
         client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         client.auth.onAuthStateChange((event, session) => {
-          if (event === 'SIGNED_OUT' || (activeUser && session?.user?.id !== activeUser)) backToLogin();
+          if (!deletingAccount && (event === 'SIGNED_OUT' || (activeUser && session?.user?.id !== activeUser))) backToLogin();
         });
         const initial = await client.auth.getSession();
         if (initial.error) throw initial.error;
@@ -2949,6 +2977,59 @@ function initOrdr(ordrStorage) {
             if (!leaving) {
               statusText.textContent = 'Déconnexion non confirmée. Réessaie après actualisation.';
             }
+          }
+        });
+        const deleteButton = document.getElementById('account-delete');
+        const deleteMessage = document.getElementById('delete-message');
+        deleteButton.addEventListener('click', async () => {
+          if (deletingAccount || leaving || activeUser !== data.user.id) return;
+          const userId = activeUser;
+          const answer = prompt('Supprimer définitivement le compte ' + (data.user.email || userId) + ' et ses données cloud ? Cette action est irréversible. Saisis SUPPRIMER pour confirmer.');
+          if (answer !== 'SUPPRIMER') { deleteMessage.textContent = 'Suppression annulée.'; return; }
+          try {
+            if (!storage.pauseForDeletion()) { deleteMessage.textContent = 'Une synchronisation est en cours. Réessaie lorsqu’elle est terminée.'; return; }
+          } catch (_) { deleteMessage.textContent = 'Actualise cet espace avant de réessayer.'; return; }
+          deletingAccount = true;
+          deleteButton.disabled = true;
+          logoutButton.disabled = true;
+          hideApp();
+          statusText.textContent = 'Vérification et suppression du compte…';
+          let deleted = false;
+          try {
+            const currentSession = await client.auth.getSession();
+            const session = currentSession.data?.session;
+            if (currentSession.error || !session || session.user.id !== userId) throw new Error('Session modifiée');
+            // Utiliser le jeton précis du compte confirmé, même en cas de changement de session dans un autre onglet.
+            const verified = await client.auth.getUser(session.access_token);
+            if (verified.error || verified.data?.user?.id !== userId) throw new Error('Compte non vérifié');
+            const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/delete_my_account', {
+              method: 'POST',
+              headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+              body: '{}', cache: 'no-store'
+            });
+            if (!response.ok) throw new Error('Suppression non confirmée');
+            deleted = true;
+          } catch (_) {
+            statusText.textContent = 'La suppression n’a pas pu être confirmée. Tes copies locales sont conservées. Vérifie ton compte dans Supabase ou reconnecte-toi avant de réessayer.';
+            return;
+          }
+          if (deleted) {
+            let cleanupOk = true;
+            try {
+              const draftKey = 'ordr:v2:' + userId + ':cloud-draft';
+              window.localStorage.removeItem(draftKey);
+              window.localStorage.removeItem(draftKey + ':secours');
+            } catch (_) { cleanupOk = false; }
+            activeUser = null;
+            try {
+              const currentSession = await client.auth.getSession();
+              if (currentSession.data?.session?.user?.id === userId) {
+                const signedOut = await client.auth.signOut({scope:'local'});
+                if (signedOut.error) cleanupOk = false;
+              } else if (currentSession.error) cleanupOk = false;
+            } catch (_) { cleanupOk = false; }
+            statusText.textContent = cleanupOk ? 'Compte supprimé. Tu peux retourner à la connexion.' : 'Compte supprimé dans le cloud. Le nettoyage local ou la déconnexion n’a pas été entièrement confirmé : ferme ORDR. et efface les données de ce site si nécessaire.';
+            if (cleanupOk) backToLogin();
           }
         });
         initOrdr(storage);
