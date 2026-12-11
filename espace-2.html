@@ -106,6 +106,34 @@
       #journal-search {width:100%;margin-top:12px;}
       #journal-message {margin:0;min-height:1.5em;}
       @media(max-width:450px) {.journal-pair{grid-template-columns:1fr;} .journal-card{padding:16px;}}
+      /* ORDR. — Vision Board */
+      .vision-hero {background:#171717;color:#fff;border-radius:16px;padding:clamp(22px,4vw,36px);margin-bottom:24px;}
+      .vision-hero h2 {font-size:clamp(30px,5vw,46px);letter-spacing:-2px;margin:12px 0;}
+      .vision-hero p {color:#b9b9b9;line-height:1.55;}
+      #vision-form {display:grid;gap:12px;}
+      #vision-form label {font-size:13px;font-weight:600;}
+      #vision-form textarea {width:100%;min-height:90px;padding:14px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;resize:vertical;}
+      .vision-form-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+      .vision-form-row > div {display:grid;gap:8px;min-width:0;}
+      .vision-toolbar {display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0;}
+      .vision-toolbar > * {flex:1;min-width:120px;}
+      .vision-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px;align-items:start;}
+      .vision-card {background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;min-width:0;overflow-wrap:anywhere;}
+      .vision-image {display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--background);}
+      .vision-copy {padding:20px;}
+      .vision-category {font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+      .vision-copy h3 {font-size:24px;letter-spacing:-.7px;margin:14px 0;}
+      .vision-copy p {white-space:pre-wrap;line-height:1.6;font-size:14px;}
+      .vision-card.quote .vision-copy {padding:28px 20px;}
+      .vision-card.quote h3 {font-size:30px;line-height:1.15;letter-spacing:-1px;}
+      .vision-actions {display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+      .vision-actions button {background:var(--background);color:var(--text);border:1px solid var(--border);min-height:44px;font-size:12px;}
+      .vision-actions .vision-delete {color:#a73b3b;}
+      body.dark-mode .vision-actions .vision-delete {color:#ffacac;}
+      .vision-hint,#vision-message {color:var(--muted);font-size:12px;line-height:1.6;}
+      #vision-message {min-height:1.5em;margin:0;}
+      #vision-preview {width:110px;max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;}
+      @media(max-width:450px) {.vision-form-row {grid-template-columns:1fr;} .vision-grid{grid-template-columns:1fr 1fr;gap:10px;} .vision-copy,.vision-card.quote .vision-copy{padding:12px;} .vision-copy h3,.vision-card.quote h3{font-size:20px;} .vision-actions button{width:100%;padding:8px;}}
     </style>
   </head>
   <body>
@@ -138,6 +166,7 @@
         <a href="#concentration">◷ Concentration</a>
         <a href="#notes">▤ Mes notes</a>
         <a href="#journal">◇ Mon journal</a>
+        <a href="#vision">▧ Vision Board</a>
         <a href="#parametres">⚙ Paramètres</a>
       </nav>
 
@@ -614,6 +643,26 @@
         <div id="note-list"></div>
       </section>
 
+      <section id="vision" hidden>
+        <div class="vision-hero"><span class="vision-category" style="color:#b9b9b9">THE LIFE I AM BUILDING</span><h2>Imaginer. Construire.</h2><p>Un tableau pour garder tes ambitions, tes inspirations et tes intentions à portée de regard.</p><strong id="vision-count">0 / 12 inspirations</strong></div>
+        <form id="vision-form">
+          <h2 id="vision-heading">Nouvelle inspiration.</h2>
+          <div class="vision-form-row">
+            <div><label for="vision-type">Type</label><select id="vision-type"><option value="ambition">Ambition</option><option value="citation">Citation</option><option value="image">Image</option></select></div>
+            <div><label for="vision-category">Univers</label><select id="vision-category"><option>Personnel</option><option>Carrière</option><option>Finances</option><option>Bien-être</option><option>Voyages</option><option>Lifestyle</option></select></div>
+          </div>
+          <label for="vision-title">Titre ou citation</label><input id="vision-title" maxlength="180" required placeholder="La vie que je construis…" />
+          <label for="vision-description">Intention ou description</label><textarea id="vision-description" maxlength="1000" placeholder="Pourquoi cette inspiration compte pour moi…"></textarea>
+          <label for="vision-file">Photo (facultative, JPEG, PNG ou WebP)</label><input id="vision-file" type="file" accept="image/jpeg,image/png,image/webp" />
+          <img id="vision-preview" alt="Aperçu de ton inspiration" hidden />
+          <div class="vision-actions"><button type="button" id="vision-remove-image" hidden>Retirer la photo</button></div>
+          <p class="vision-hint">12 cartes maximum. Les photos sont redimensionnées sur ton appareil et enregistrées avec tes données cloud, sans lien externe. Évite les images privées ou sensibles. Elles ne sont pas chiffrées de bout en bout.</p>
+          <div class="journal-actions"><button class="btn-add" type="submit" id="vision-submit">Ajouter au tableau</button><button type="button" id="vision-cancel" hidden>Annuler</button></div>
+          <p id="vision-message" role="status" aria-live="polite"></p>
+        </form>
+        <div class="vision-toolbar"><input id="vision-search" type="search" aria-label="Rechercher dans le Vision Board" placeholder="Rechercher une inspiration…"/><select id="vision-filter" aria-label="Filtrer par univers"><option value="all">Tous les univers</option><option>Personnel</option><option>Carrière</option><option>Finances</option><option>Bien-être</option><option>Voyages</option><option>Lifestyle</option></select></div>
+        <div id="vision-list" class="vision-grid"></div>
+      </section>
       <section id="journal" hidden>
         <div class="journal-hero">
           <span class="journal-kicker">LE TEMPS POUR SOI</span>
@@ -747,7 +796,7 @@
           <button type="button" class="btn-add" id="account-logout">Se déconnecter</button>
           <p id="account-message" role="status"></p>
           <h2>À propos d'ORDR.</h2>
-          <p>Version 3.0 — bêta · Journal personnel</p>
+          <p>Version 3.0 — bêta · Journal et Vision Board</p>
           <p>Moins de chaos. Plus de maîtrise.</p>
         </div>
         <section class="settings-about privacy-zone" aria-labelledby="privacy-heading">
@@ -795,6 +844,7 @@
     ordr_focus: [],
     ordr_notes: [],
     ordr_journal: [],
+    ordr_vision: [],
     ordr_settings: {
       name: '',
       color: 'mono',
@@ -804,6 +854,12 @@
   }
 
 
+  const visionCategories = ['Personnel','Carrière','Finances','Bien-être','Voyages','Lifestyle']
+  const visionTypes = ['ambition','citation','image']
+  const optionalBackupKeys = ['ordr_journal','ordr_vision']
+  function validVisionImage(value) {
+    return typeof value === 'string' && (value === '' || (value.length <= 110000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)))
+  }
   function validateBackup (backup) {
     if (!backup || backup.application !== 'ORDR' || backup.version !== 1 ||
         !backup.data || typeof backup.data !== 'object') return false
@@ -824,7 +880,7 @@
     const priorities = ['basse', 'moyenne', 'haute']
 
     return Object.keys(backupDefaults).every(key => {
-      const value = key === 'ordr_journal' && !Object.hasOwn(data, key) ? [] : data[key]
+      const value = optionalBackupKeys.includes(key) && !Object.hasOwn(data, key) ? [] : data[key]
       if (key === 'theme') return ['light', 'dark'].includes(value)
       if (key === 'ordr_settings') {
         return !!value && isText(value.name) &&
@@ -832,6 +888,7 @@
           ['25', '50'].includes(value.focus)
       }
       if (!Array.isArray(value)) return false
+      if (key === 'ordr_vision' && value.length > 12) return false
       if (!value.every(item => item && typeof item === 'object' && !Array.isArray(item))) return false
       if (key !== 'ordr_focus' && !uniqueIds(value)) return false
       return value.every(item => {
@@ -853,6 +910,11 @@
               Number.isFinite(item.progress) && item.progress >= 0 && item.progress <= 100
           case 'ordr_focus':
             return isDate(item.date) && [25, 50].includes(item.minutes) && isText(item.time)
+          case 'ordr_vision':
+            return visionTypes.includes(item.type) && visionCategories.includes(item.category) &&
+              isText(item.title) && item.title.trim().length > 0 && item.title.length <= 180 &&
+              isText(item.description) && item.description.length <= 1000 && validVisionImage(item.image) &&
+              (item.type !== 'image' || item.image !== '') && Number.isFinite(item.updatedAt) && Number.isFinite(new Date(item.updatedAt).getTime())
           case 'ordr_journal':
             return isDate(item.date) && item.id === item.date &&
               ['radieuse','sereine','neutre','fatiguee','difficile'].includes(item.mood) &&
@@ -1903,6 +1965,89 @@ function initOrdr(ordrStorage) {
     })
   }
 
+  // ORDR. — Vision Board
+  const v = name => document.getElementById('vision-' + name)
+  let visionCards = JSON.parse(ordrStorage.getItem('ordr_vision')) || []
+  let visionEditing = null, visionImage = '', visionLoading = false, visionToken = 0
+  function visionMessage(text) { v('message').textContent = text }
+  function visionPreview() {
+    v('preview').hidden = !visionImage
+    if (visionImage) v('preview').src = visionImage
+    else v('preview').removeAttribute('src')
+    v('remove-image').hidden = !visionImage
+  }
+  function resetVision() {
+    visionToken++; visionLoading = false; visionEditing = null; visionImage = ''
+    v('form').reset(); visionPreview(); v('cancel').hidden = true
+    v('heading').textContent = 'Nouvelle inspiration.'; v('submit').textContent = 'Ajouter au tableau'; v('submit').disabled = false
+  }
+  async function compressVision(file) {
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 15*1024*1024) throw Error('Choisis une photo JPEG, PNG ou WebP de moins de 15 Mo.')
+    const url = URL.createObjectURL(file)
+    try {
+      const img = new Image(); img.src = url; await img.decode()
+      if (!img.naturalWidth || !img.naturalHeight || img.naturalWidth*img.naturalHeight > 40000000) throw Error('Photo trop grande ou invalide.')
+      const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d')
+      for (const size of [800,640,480,320,240]) {
+        const scale = Math.min(1,size/Math.max(img.naturalWidth,img.naturalHeight))
+        canvas.width = Math.max(1,Math.round(img.naturalWidth*scale)); canvas.height = Math.max(1,Math.round(img.naturalHeight*scale))
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.drawImage(img,0,0,canvas.width,canvas.height)
+        for (const quality of [.82,.65,.45]) {
+          const encoded = canvas.toDataURL('image/jpeg',quality)
+          if (validVisionImage(encoded) && encoded) return encoded
+        }
+      }
+      throw Error('Photo trop volumineuse après compression.')
+    } finally { URL.revokeObjectURL(url) }
+  }
+  v('file').addEventListener('change',async () => {
+    const file = v('file').files[0]; if (!file) return
+    const token = ++visionToken; visionLoading = true; v('submit').disabled = true; visionMessage('Préparation de la photo…')
+    try { const image = await compressVision(file); if (token !== visionToken) return; visionImage = image; visionPreview(); visionMessage('Photo prête.') }
+    catch (error) { if (token === visionToken) visionMessage(error.message || 'Impossible de lire la photo.') }
+    finally { if (token === visionToken) { visionLoading = false; v('submit').disabled = false; v('file').value = '' } }
+  })
+  v('remove-image').addEventListener('click',() => { visionToken++; visionLoading = false; visionImage = ''; v('submit').disabled = false; visionPreview(); visionMessage('Photo retirée du formulaire.') })
+  v('cancel').addEventListener('click',() => { resetVision(); visionMessage('Modification annulée.') })
+  function saveVision(next) {
+    try { ordrStorage.setItem('ordr_vision',JSON.stringify(next)); visionCards = next; renderVision(); return true }
+    catch (_) { visionMessage('Enregistrement impossible. Tes modifications précédentes restent conservées. Vérifie le stockage et le statut du cloud.'); return false }
+  }
+  function renderVision() {
+    v('count').textContent = visionCards.length + ' / 12 inspirations'
+    const query = v('search').value.trim().toLocaleLowerCase('fr'), category = v('filter').value
+    const list = v('list'); list.replaceChildren()
+    const visible = visionCards.filter(item => (category === 'all' || item.category === category) && [item.title,item.description,item.category].some(t => t.toLocaleLowerCase('fr').includes(query)))
+    if (!visible.length) { const p = document.createElement('p'); p.className = 'vision-hint'; p.textContent = visionCards.length ? 'Aucune inspiration ne correspond à ta recherche.' : 'Ton tableau est vide. Ajoute ta première inspiration.'; list.append(p) }
+    for (const item of visible) {
+      const article = document.createElement('article'); article.className = 'vision-card' + (item.type === 'citation' ? ' quote' : '')
+      if (item.image && validVisionImage(item.image)) { const img = document.createElement('img'); img.className = 'vision-image'; img.src = item.image; img.alt = item.title; img.loading = 'lazy'; article.append(img) }
+      const copy = document.createElement('div'); copy.className = 'vision-copy'
+      const label = document.createElement('span'); label.className = 'vision-category'; label.textContent = item.category + ' · ' + item.type
+      const heading = document.createElement('h3'); heading.textContent = item.type === 'citation' ? '« ' + item.title + ' »' : item.title
+      const desc = document.createElement('p'); desc.textContent = item.description
+      const actions = document.createElement('div'); actions.className = 'vision-actions'
+      const edit = document.createElement('button'); edit.type = 'button'; edit.textContent = 'Modifier'; edit.addEventListener('click',() => {
+        resetVision(); visionEditing = item.id; visionImage = item.image; visionPreview(); v('title').value = item.title; v('description').value = item.description; v('category').value = item.category; v('type').value = item.type; v('cancel').hidden = false; v('heading').textContent = 'Modifier une inspiration.'; v('submit').textContent = 'Enregistrer'; visionMessage(''); v('form').scrollIntoView({block:'start'}); v('title').focus({preventScroll:true})
+      })
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'vision-delete'; del.textContent = 'Supprimer'; del.addEventListener('click',() => { if (!confirm('Supprimer cette inspiration ?')) return; if (saveVision(visionCards.filter(card => card.id !== item.id))) { if (visionEditing === item.id) resetVision(); visionMessage('Inspiration supprimée. Consulte le statut du cloud.') } })
+      actions.append(edit,del); copy.append(label,heading,desc,actions); article.append(copy); list.append(article)
+    }
+  }
+  v('form').addEventListener('submit',event => {
+    event.preventDefault(); if (visionLoading) return
+    const title = v('title').value.trim(), type = v('type').value
+    if (!title) { visionMessage('Ajoute un titre ou une citation.'); return }
+    if (type === 'image' && !visionImage) { visionMessage('Choisis une photo pour ce type de carte.'); return }
+    if (!visionEditing && visionCards.length >= 12) { visionMessage('Limite de 12 inspirations atteinte. Supprime une carte avant d’en ajouter une.'); return }
+    const card = {id:visionEditing || crypto.randomUUID(),type,category:v('category').value,title,description:v('description').value.trim(),image:visionImage,updatedAt:Date.now()}
+    const next = visionEditing ? visionCards.map(item => item.id === visionEditing ? card : item) : [card,...visionCards]
+    if (saveVision(next)) { resetVision(); visionMessage('Inspiration enregistrée sur cet appareil. Consulte le statut du cloud.') }
+  })
+  v('search').addEventListener('input',renderVision)
+  v('filter').addEventListener('change',renderVision)
+  resetVision()
+
   // ORDR. — Journal personnel
   const journalForm = document.getElementById('journal-form')
   const journalDate = document.getElementById('journal-date')
@@ -2259,7 +2404,8 @@ function initOrdr(ordrStorage) {
     concentration: ['Concentration.', 'Une chose à la fois.'],
 
     notes: ['Mes notes.', 'Un espace pour tes pensées.'],
-    journal: ['Mon journal.', 'Écrire. Comprendre. Évoluer.']
+    journal: ['Mon journal.', 'Écrire. Comprendre. Évoluer.'],
+    vision: ['Vision Board.', 'Donne une image à tes ambitions.']
   }
 
   function navigateTo (page) {
@@ -2304,6 +2450,7 @@ function initOrdr(ordrStorage) {
     document.title = 'ORDR. — ' + pageInformation[page][0]
     updateStats()
     if (page === 'journal') renderJournal()
+    if (page === 'vision') renderVision()
     if (page === 'habitudes') renderHabits()
     if (page === 'concentration') renderFocusHistory()
     if (page === 'calendrier') renderCalendar()
@@ -2640,7 +2787,7 @@ function initOrdr(ordrStorage) {
       }
 
       const confirmed = confirm(
-        'Remplacer toutes tes données actuelles par cette sauvegarde ? ' + (!Object.hasOwn(backup.data,'ordr_journal') ? 'Cette ancienne sauvegarde ne contient pas de journal : tes entrées actuelles seront effacées.' : '')
+        'Remplacer toutes tes données actuelles par cette sauvegarde ? ' + (optionalBackupKeys.some(key => !Object.hasOwn(backup.data,key)) ? 'Cette ancienne sauvegarde peut ne pas contenir le journal ou le Vision Board : les rubriques absentes seront vidées.' : '')
       )
 
       if (!confirmed) return
@@ -2653,7 +2800,7 @@ function initOrdr(ordrStorage) {
 
       try {
         Object.keys(backupDefaults).forEach(key => {
-          const value = key === 'ordr_journal' && !Object.hasOwn(backup.data,key) ? [] : backup.data[key]
+          const value = optionalBackupKeys.includes(key) && !Object.hasOwn(backup.data,key) ? [] : backup.data[key]
 
           ordrStorage.setItem(
             key,
@@ -2939,6 +3086,7 @@ function initOrdr(ordrStorage) {
   renderFocusHistory()
   renderNotes()
   renderJournal()
+  renderVision()
   initializeSettings()
   readCurrentPage()
   let lastRefreshDate = getDateKey(new Date())
