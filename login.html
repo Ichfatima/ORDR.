@@ -43,6 +43,8 @@
     #message { padding: 12px; border-radius: 7px; background: #f5f5f3; color: #171717; }
     #message[data-error="true"] { background: #f9eded; color: #872e2e; }
     footer { text-align: center; margin-top: 24px; color: #666; font-size: 11px; }
+    .legal-links { font-size: 12px; line-height: 1.8; }
+    .legal-links a { color: inherit; text-underline-offset: 3px; }
   </style>
 </head>
 <body>
@@ -72,7 +74,10 @@
       <p id="message" role="status" aria-live="polite" hidden></p>
       <noscript><p>JavaScript est nécessaire pour se connecter.</p></noscript>
     </section>
-    <footer>ORDR. © 2026 — Version 2.0 — bêta</footer>
+    <footer>
+      <p class="legal-links"><a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">CGU et mentions légales</a></p>
+      ORDR. © 2026 — Version 2.0 — bêta
+    </footer>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
