@@ -134,6 +134,81 @@
       #vision-message {min-height:1.5em;margin:0;}
       #vision-preview {width:110px;max-width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;}
       @media(max-width:450px) {.vision-form-row {grid-template-columns:1fr;} .vision-grid{grid-template-columns:1fr 1fr;gap:10px;} .vision-copy,.vision-card.quote .vision-copy{padding:12px;} .vision-copy h3,.vision-card.quote h3{font-size:20px;} .vision-actions button{width:100%;padding:8px;}}
+      /* ORDR. — Planning intelligent */
+      .plan-hero {background:#171717;color:#fff;border-radius:16px;padding:clamp(22px,4vw,36px);margin-bottom:24px;}
+      .plan-hero h2 {font-size:clamp(30px,5vw,46px);letter-spacing:-2px;margin:12px 0;}
+      .plan-hero p {color:#b9b9b9;line-height:1.55;}
+      .plan-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;}
+      .plan-metrics strong {display:block;font-size:clamp(20px,4vw,32px);letter-spacing:-1px;}
+      .plan-metrics span {font-size:12px;color:#b9b9b9;}
+      .plan-nav {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;}
+      .plan-nav input {flex:1;min-width:145px;}
+      .plan-nav button,.plan-actions button {background:var(--surface);color:var(--text);border:1px solid var(--border);min-height:44px;}
+      #plan-form {display:grid;gap:12px;}
+      #plan-form label {font-size:13px;font-weight:600;}
+      .plan-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+      .plan-pair > div {display:grid;gap:8px;min-width:0;}
+      #plan-form textarea {width:100%;min-height:75px;padding:14px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;resize:vertical;}
+      .plan-card {display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;border:1px solid var(--border);border-left:4px solid var(--accent);background:var(--surface);border-radius:12px;padding:18px;margin:12px 0;overflow-wrap:anywhere;}
+      .plan-card.done {opacity:.72;}.plan-card.done h3 {text-decoration:line-through;}
+      .plan-time {font-variant-numeric:tabular-nums;font-weight:700;line-height:1.6;}
+      .plan-meta,#plan-message,.plan-hint {font-size:12px;color:var(--muted);line-height:1.6;}
+      .plan-card h3 {margin:8px 0;font-size:20px;letter-spacing:-.4px;}
+      .plan-card p {white-space:pre-wrap;line-height:1.5;}
+      .plan-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+      .plan-actions button {font-size:12px;}
+      .plan-actions .plan-delete {color:#a73b3b;}
+      body.dark-mode .plan-actions .plan-delete {color:#ffacac;}
+      #plan-message {min-height:1.5em;margin:0;}
+      #plan-task-list {padding-left:20px;line-height:1.7;overflow-wrap:anywhere;}
+      @media(max-width:450px) {.plan-card{grid-template-columns:1fr;gap:5px;padding:15px;} .plan-time{display:flex;gap:8px;} .plan-pair{gap:8px;} .plan-metrics{gap:8px;}}
+      /* ORDR. — Rituels quotidiens */
+      .routine-hero {background:#171717;color:#fff;padding:30px;border-radius:16px;margin-bottom:20px;}
+      .routine-hero h2 {font-size:clamp(25px,5vw,39px);letter-spacing:-1.5px;margin:12px 0;}
+      .routine-hero p {color:#bcbcbc;font-size:14px;}
+      .routine-nav {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;}
+      .routine-nav input {flex:1;min-width:135px;}
+      .routine-nav button,.routine-actions button {background:var(--surface);color:var(--text);border:1px solid var(--border);}
+      .routine-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px;}
+      .routine-panel {background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;min-width:0;}
+      .routine-panel h2 {margin-top:10px;overflow-wrap:anywhere;}
+      .routine-panel p {color:var(--muted);font-size:13px;}
+      .routine-panel progress {width:100%;height:8px;accent-color:var(--accent);margin-bottom:14px;}
+      .routine-row {border-top:1px solid var(--border);padding:14px 0;display:grid;gap:8px;}
+      .routine-check {display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;min-width:0;}
+      .routine-check input {width:19px;height:19px;flex-shrink:0;accent-color:var(--accent);padding:0;}
+      .routine-row.done .routine-name {text-decoration:line-through;color:var(--muted);}
+      .routine-actions {display:flex;gap:6px;flex-wrap:wrap;}
+      .routine-actions button {font-size:11px;padding:8px 10px;}
+      .routine-actions .routine-delete {color:#c26464;}
+      #routine-form {display:grid;gap:12px;} #routine-form label {font-size:13px;font-weight:600;}
+      #routine-message {color:var(--muted);font-size:13px;margin:0;}
+      @media(max-width:700px){.routine-panels{grid-template-columns:1fr;}.routine-hero,.routine-panel{padding:18px;}.routine-nav button{padding:10px;}}
+
+      /* ORDR. — Finance */
+      .finance-hero {background:#171717;color:white;border-radius:16px;padding:30px;margin-bottom:20px;}
+      .finance-hero h2 {font-size:clamp(28px,5vw,42px);letter-spacing:-2px;margin:12px 0 20px;}
+      .finance-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;}
+      .finance-metrics strong {display:block;font-size:clamp(16px,2.4vw,27px);overflow-wrap:anywhere;letter-spacing:-.6px;}
+      .finance-metrics span {display:block;color:#bcbcbc;font-size:12px;margin-top:8px;}
+      .finance-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+      .finance-card {background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px;min-width:0;}
+      .finance-card p {font-size:13px;color:var(--muted);overflow-wrap:anywhere;}
+      .finance-card progress {width:100%;height:8px;accent-color:var(--accent);}
+      .finance-card form,#finance-entry-form,#finance-goal-form {display:grid;gap:12px;}
+      .finance-card form {padding:0;border:0;margin:16px 0 0;}
+      #finance label {font-size:13px;font-weight:600;}
+      #finance input,#finance select {width:100%;min-width:0;}
+      #finance-month {flex:1;min-width:145px;width:auto;}
+      .finance-row {border-top:1px solid var(--border);padding:14px 0;display:grid;gap:8px;overflow-wrap:anywhere;}
+      .finance-row-head {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+      .finance-row small {color:var(--muted);font-size:12px;}
+      .finance-row .finance-income {color:var(--text);font-weight:bold;}
+      .finance-row .finance-expense {color:var(--text);font-weight:bold;}
+      .finance-row button,.finance-secondary {background:var(--surface);color:var(--text);border:1px solid var(--border);font-size:12px;}
+      .finance-row .finance-remove {color:#b94b4b;}
+      #finance-message {font-size:13px;color:var(--muted);min-height:1em;overflow-wrap:anywhere;}
+      @media(max-width:700px){.finance-grid{grid-template-columns:1fr;}.finance-hero,.finance-card{padding:18px;}.finance-metrics{grid-template-columns:1fr 1fr;}.finance-metrics>div:last-child{grid-column:1/-1;}}
     </style>
   </head>
   <body>
@@ -167,6 +242,9 @@
         <a href="#notes">▤ Mes notes</a>
         <a href="#journal">◇ Mon journal</a>
         <a href="#vision">▧ Vision Board</a>
+        <a href="#planning">◷ Mon planning</a>
+        <a href="#routines">☼ Mes routines</a>
+        <a href="#finance">€ Mon budget</a>
         <a href="#parametres">⚙ Paramètres</a>
       </nav>
 
@@ -642,7 +720,39 @@
 
         <div id="note-list"></div>
       </section>
-
+      <section id="finance" hidden>
+        <div class="finance-hero"><span class="journal-kicker">ORDR. — FINANCE</span><h2>Mon argent, mes choix.</h2><div class="finance-metrics"><div><strong id="finance-income">0 €</strong><span>Revenus du mois</span></div><div><strong id="finance-expense">0 €</strong><span>Dépenses du mois</span></div><div><strong id="finance-balance">0 €</strong><span>Solde mensuel</span></div></div></div>
+        <div class="routine-nav"><button type="button" class="finance-secondary" id="finance-prev" aria-label="Mois précédent">←</button><input id="finance-month" type="month" aria-label="Mois du budget" required/><button type="button" class="finance-secondary" id="finance-next" aria-label="Mois suivant">→</button><button type="button" class="finance-secondary" id="finance-today">Ce mois-ci</button></div>
+        <div class="finance-grid">
+          <article class="finance-card"><h2>Mon budget mensuel.</h2><p id="finance-budget-summary">Aucun plafond défini.</p><progress id="finance-budget-progress" max="100" value="0" aria-label="Part du budget dépensée"></progress><p id="finance-budget-remaining"></p><form id="finance-budget-form"><label for="finance-budget-amount">Plafond de dépenses (€)</label><input id="finance-budget-amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="800,00"/><button type="submit" class="btn-add">Enregistrer le budget</button><button type="button" class="finance-secondary" id="finance-budget-clear">Retirer le plafond</button></form></article>
+          <article class="finance-card"><h2>Répartition des dépenses.</h2><div id="finance-breakdown"></div></article>
+        </div>
+        <form id="finance-entry-form"><h2 id="finance-entry-heading">Nouvelle opération.</h2><label for="finance-entry-type">Type</label><select id="finance-entry-type"><option value="expense">Dépense</option><option value="income">Revenu</option></select><label for="finance-entry-title">Libellé</label><input id="finance-entry-title" maxlength="120" required placeholder="Ex. Courses"/><div class="plan-pair"><div><label for="finance-entry-amount">Montant (€)</label><input type="number" min="0.01" max="100000000" step="0.01" id="finance-entry-amount" required/></div><div><label for="finance-entry-date">Date</label><input type="date" id="finance-entry-date" required/></div></div><label for="finance-entry-category">Catégorie</label><select id="finance-entry-category"></select><div class="journal-actions"><button type="submit" id="finance-entry-submit" class="btn-add">Ajouter l’opération</button><button type="button" id="finance-entry-cancel" hidden>Annuler</button></div></form>
+        <article class="finance-card"><h2>Mes opérations.</h2><div class="plan-pair"><div><label for="finance-filter">Afficher</label><select id="finance-filter"><option value="all">Toutes</option><option value="expense">Dépenses</option><option value="income">Revenus</option></select></div><div><label for="finance-search">Rechercher</label><input id="finance-search" type="search" placeholder="Un libellé, une catégorie…"/></div></div><div id="finance-list"></div></article>
+        <article class="finance-card"><h2>Mes objectifs d’épargne.</h2><p>Le montant déjà épargné est saisi manuellement. Il ne modifie pas le solde de tes opérations.</p><div id="finance-goals"></div></article>
+        <form id="finance-goal-form"><h2 id="finance-goal-heading">Nouvel objectif d’épargne.</h2><label for="finance-goal-title">Objectif</label><input id="finance-goal-title" required maxlength="120" placeholder="Ex. Fonds de sécurité"/><div class="plan-pair"><div><label for="finance-goal-target">Montant cible (€)</label><input id="finance-goal-target" type="number" min="0.01" max="100000000" step="0.01" required/></div><div><label for="finance-goal-saved">Déjà épargné (€)</label><input id="finance-goal-saved" type="number" min="0" max="100000000" step="0.01" value="0" required/></div></div><label for="finance-goal-date">Échéance facultative</label><input id="finance-goal-date" type="date"/><div class="journal-actions"><button type="submit" id="finance-goal-submit" class="btn-add">Créer l’objectif</button><button type="button" id="finance-goal-cancel" hidden>Annuler</button></div></form>
+        <p id="finance-message" role="status" aria-live="polite"></p><p class="plan-hint">Saisie manuelle en euros. Le solde est la différence entre les revenus et dépenses enregistrés pour le mois, pas le solde bancaire réel. Aucun compte bancaire n’est connecté. Évite les identifiants bancaires dans les libellés.</p>
+      </section>
+      <section id="routines" hidden>
+        <div class="routine-hero"><span class="journal-kicker">DAILY RITUALS</span><h2>Les petits gestes comptent.</h2><p>Crée tes rituels du matin et du soir, puis coche chaque étape à ton rythme.</p><div class="plan-metrics"><div><strong id="routine-morning-count">0/0</strong><span>Matin</span></div><div><strong id="routine-evening-count">0/0</strong><span>Soir</span></div><div><strong id="routine-week-rate">—</strong><span>7 derniers jours</span></div></div></div>
+        <div class="routine-nav"><button type="button" id="routine-prev" aria-label="Jour précédent">←</button><input id="routine-date" type="date" aria-label="Date des routines" required/><button type="button" id="routine-next" aria-label="Jour suivant">→</button><button type="button" id="routine-today">Aujourd’hui</button></div>
+        <div class="routine-panels">
+          <article class="routine-panel"><span class="journal-kicker">01 / MATIN</span><h2>Morning routine.</h2><p>Commence avec intention.</p><progress id="routine-morning-progress" max="100" value="0" aria-label="Progression du matin"></progress><div id="routine-morning-list"></div></article>
+          <article class="routine-panel"><span class="journal-kicker">02 / SOIR</span><h2>Night routine.</h2><p>Termine avec sérénité.</p><progress id="routine-evening-progress" max="100" value="0" aria-label="Progression du soir"></progress><div id="routine-evening-list"></div></article>
+        </div>
+        <form id="routine-form"><h2 id="routine-heading">Nouveau rituel.</h2><label for="routine-type">Moment de la journée</label><select id="routine-type"><option value="morning">Matin</option><option value="evening">Soir</option></select><label for="routine-title">Rituel</label><input id="routine-title" required maxlength="100" placeholder="Ex. Lire 10 pages"/><label for="routine-minutes">Durée estimée (minutes, facultatif)</label><input id="routine-minutes" type="number" min="1" max="180" step="1" placeholder="10"/><div class="journal-actions"><button type="submit" id="routine-submit" class="btn-add">Ajouter le rituel</button><button type="button" id="routine-cancel" hidden>Annuler</button></div><p id="routine-message" role="status" aria-live="polite"></p></form>
+        <p class="plan-hint">Les rituels sont indépendants des habitudes et du planning. La régularité des 7 derniers jours (aujourd’hui inclus) est calculée sur tes rituels actuels depuis leur création. Supprimer un rituel efface aussi son historique.</p>
+      </section>
+      <section id="planning" hidden>
+        <div class="plan-hero"><span class="journal-kicker">TIME BLOCKING</span><h2>Chaque heure compte.</h2><p>Structure ta journée sans oublier les moments de repos.</p><div class="plan-metrics"><div><strong id="plan-count">0</strong><span>Créneaux</span></div><div><strong id="plan-duration">0 min</strong><span>Temps planifié</span></div><div><strong id="plan-completed">0/0</strong><span>Réalisés</span></div></div></div>
+        <div class="plan-nav"><button type="button" id="plan-prev" aria-label="Jour précédent">←</button><input type="date" id="plan-date" aria-label="Date du planning" required /><button type="button" id="plan-next" aria-label="Jour suivant">→</button><button type="button" id="plan-today">Aujourd’hui</button></div>
+        <h2 id="plan-day-heading">Ma journée.</h2><div id="plan-list"></div>
+        <div class="journal-card"><h2>Tâches à échéance ce jour.</h2><ul id="plan-task-list"></ul><p class="plan-hint">Les tâches restent gérées dans Mes tâches. Les créneaux sont indépendants.</p></div>
+        <form id="plan-form"><h2 id="plan-form-heading">Nouveau créneau.</h2><label for="plan-title">Activité</label><input id="plan-title" required maxlength="120" placeholder="Ex. Apprendre JavaScript" />
+        <div class="plan-pair"><div><label for="plan-start">Début</label><input id="plan-start" type="time" required value="09:00" /></div><div><label for="plan-end">Fin</label><input id="plan-end" type="time" required value="10:00" /></div></div>
+        <label for="plan-category">Catégorie</label><select id="plan-category"><option>Travail</option><option>Études</option><option>Personnel</option><option>Sport</option><option>Rendez-vous</option><option>Repos</option></select>
+        <label for="plan-note">Note facultative</label><textarea id="plan-note" maxlength="600" placeholder="Un détail à retenir…"></textarea><p class="plan-hint">Un créneau ne peut pas chevaucher un autre. Pour une activité après minuit, crée un deuxième créneau le lendemain.</p><div class="journal-actions"><button class="btn-add" type="submit" id="plan-submit">Ajouter au planning</button><button type="button" id="plan-cancel" hidden>Annuler</button></div><p id="plan-message" role="status" aria-live="polite"></p></form>
+      </section>
       <section id="vision" hidden>
         <div class="vision-hero"><span class="vision-category" style="color:#b9b9b9">THE LIFE I AM BUILDING</span><h2>Imaginer. Construire.</h2><p>Un tableau pour garder tes ambitions, tes inspirations et tes intentions à portée de regard.</p><strong id="vision-count">0 / 12 inspirations</strong></div>
         <form id="vision-form">
@@ -796,7 +906,7 @@
           <button type="button" class="btn-add" id="account-logout">Se déconnecter</button>
           <p id="account-message" role="status"></p>
           <h2>À propos d'ORDR.</h2>
-          <p>Version 3.0 — bêta · Journal et Vision Board</p>
+          <p>Version 3.0 — bêta · Journal, Vision Board et Planning</p>
           <p>Moins de chaos. Plus de maîtrise.</p>
         </div>
         <section class="settings-about privacy-zone" aria-labelledby="privacy-heading">
@@ -845,6 +955,9 @@
     ordr_notes: [],
     ordr_journal: [],
     ordr_vision: [],
+    ordr_planning: [],
+    ordr_routines: [],
+    ordr_finance: [],
     ordr_settings: {
       name: '',
       color: 'mono',
@@ -856,7 +969,13 @@
 
   const visionCategories = ['Personnel','Carrière','Finances','Bien-être','Voyages','Lifestyle']
   const visionTypes = ['ambition','citation','image']
-  const optionalBackupKeys = ['ordr_journal','ordr_vision']
+  const planCategories = ['Travail','Études','Personnel','Sport','Rendez-vous','Repos']
+  const validPlanTime = value => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
+  const planMinutes = value => Number(value.slice(0,2))*60 + Number(value.slice(3))
+  const financeCategories = {expense:['Logement','Courses','Transport','Santé','Loisirs','Shopping','Factures','Autre'],income:['Salaire','Activité indépendante','Aides','Autre']}
+  const validFinanceMonth = v => typeof v === 'string' && /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(v)
+  const validFinanceAmount = (v, zero=false) => Number.isSafeInteger(v) && v >= (zero?0:1) && v <= 10000000000
+  const optionalBackupKeys = ['ordr_journal','ordr_vision','ordr_planning','ordr_routines','ordr_finance']
   function validVisionImage(value) {
     return typeof value === 'string' && (value === '' || (value.length <= 110000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)))
   }
@@ -888,7 +1007,10 @@
           ['25', '50'].includes(value.focus)
       }
       if (!Array.isArray(value)) return false
+      if (key === 'ordr_finance' && value.length > 2500) return false
       if (key === 'ordr_vision' && value.length > 12) return false
+      if (key === 'ordr_planning' && value.length > 1000) return false
+      if (key === 'ordr_routines' && (value.length > 40 || ['morning','evening'].some(type => value.filter(item => item?.type === type).length > 20))) return false
       if (!value.every(item => item && typeof item === 'object' && !Array.isArray(item))) return false
       if (key !== 'ordr_focus' && !uniqueIds(value)) return false
       return value.every(item => {
@@ -910,6 +1032,24 @@
               Number.isFinite(item.progress) && item.progress >= 0 && item.progress <= 100
           case 'ordr_focus':
             return isDate(item.date) && [25, 50].includes(item.minutes) && isText(item.time)
+          case 'ordr_finance': {
+            const title = isText(item.title) && item.title.trim().length > 0 && item.title.length <= 120
+            if (item.kind === 'budget') return validFinanceMonth(item.month) && item.id === 'budget:'+item.month && validFinanceAmount(item.amount)
+            if (item.kind === 'transaction') return title && isDate(item.date) && validFinanceAmount(item.amount) &&
+              ['income','expense'].includes(item.type) && financeCategories[item.type].includes(item.category)
+            if (item.kind === 'goal') return title && validFinanceAmount(item.target) && validFinanceAmount(item.saved,true) && optionalDate(item.date)
+            return false
+          }
+          case 'ordr_routines':
+            return ['morning','evening'].includes(item.type) && isText(item.title) && item.title.trim().length > 0 && item.title.length <= 100 &&
+              (item.minutes === null || (Number.isInteger(item.minutes) && item.minutes >= 1 && item.minutes <= 180)) &&
+              isDate(item.created) && Array.isArray(item.completedDates) && item.completedDates.length <= 3660 &&
+              item.completedDates.every(d => isDate(d) && d >= item.created) && new Set(item.completedDates).size === item.completedDates.length
+          case 'ordr_planning':
+            return isDate(item.date) && validPlanTime(item.start) && validPlanTime(item.end) && item.start < item.end &&
+              planCategories.includes(item.category) && isText(item.title) && item.title.trim().length > 0 && item.title.length <= 120 &&
+              isText(item.note) && item.note.length <= 600 && typeof item.done === 'boolean' &&
+              !value.some(other => other !== item && other.date === item.date && item.start < other.end && other.start < item.end)
           case 'ordr_vision':
             return visionTypes.includes(item.type) && visionCategories.includes(item.category) &&
               isText(item.title) && item.title.trim().length > 0 && item.title.length <= 180 &&
@@ -1965,6 +2105,177 @@ function initOrdr(ordrStorage) {
     })
   }
 
+  // ORDR. — Finance (montants en centimes entiers)
+  const f = name => document.getElementById('finance-' + name)
+  let financeItems = JSON.parse(ordrStorage.getItem('ordr_finance')) || []
+  let financeEntryEditing=null, financeGoalEditing=null
+  const financeEuro = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'})
+  const money = cents => financeEuro.format(cents/100)
+  function readCents(value,zero=false) {
+    if (!/^\d+(?:[.,]\d{1,2})?$/.test(value)) return null
+    const [whole, fraction=''] = value.replace(',','.').split('.')
+    const result = Number(whole)*100+Number(fraction.padEnd(2,'0'))
+    return validFinanceAmount(result,zero)?result:null
+  }
+  const currentFinanceMonth = () => getDateKey(new Date()).slice(0,7)
+  const financeMessage = text => { f('message').textContent=text }
+  function financeEl(parent,tag,text='',cls='') {const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;parent.append(node);return node}
+  function financeButton(parent,text,action,cls=''){const b=financeEl(parent,'button',text,cls);b.type='button';b.addEventListener('click',action);return b}
+  function saveFinance(next){
+    if(next.length>2500){financeMessage('Limite de 2 500 éléments financiers atteinte.');return false}
+    try{ordrStorage.setItem('ordr_finance',JSON.stringify(next));financeItems=next;renderFinance();return true}
+    catch(_){financeMessage('Enregistrement impossible. Vérifie le stockage et le statut du cloud.');return false}
+  }
+  function financeFillCategories(){const old=f('entry-category').value;f('entry-category').replaceChildren();for(const category of financeCategories[f('entry-type').value]||[]){const o=financeEl(f('entry-category'),'option',category);o.value=category}if([...f('entry-category').options].some(o=>o.value===old))f('entry-category').value=old}
+  function resetFinanceEntry(){financeEntryEditing=null;f('entry-form').reset();financeFillCategories();const month=f('month').value;f('entry-date').value=month===currentFinanceMonth()?getDateKey(new Date()):month+'-01';f('entry-heading').textContent='Nouvelle opération.';f('entry-submit').textContent='Ajouter l’opération';f('entry-cancel').hidden=true}
+  function resetFinanceGoal(){financeGoalEditing=null;f('goal-form').reset();f('goal-heading').textContent='Nouvel objectif d’épargne.';f('goal-submit').textContent='Créer l’objectif';f('goal-cancel').hidden=true}
+  function renderFinance(){
+    const month=f('month').value;if(!validFinanceMonth(month))return
+    const entries=financeItems.filter(x=>x.kind==='transaction'&&x.date.slice(0,7)===month)
+    const income=entries.filter(x=>x.type==='income').reduce((n,x)=>n+x.amount,0),expense=entries.filter(x=>x.type==='expense').reduce((n,x)=>n+x.amount,0)
+    f('income').textContent=money(income);f('expense').textContent=money(expense);f('balance').textContent=money(income-expense)
+    const budget=financeItems.find(x=>x.kind==='budget'&&x.month===month)
+    f('budget-summary').textContent=budget?money(expense)+' sur '+money(budget.amount):'Aucun plafond défini.'
+    f('budget-progress').value=budget?Math.min(100,expense/budget.amount*100):0
+    f('budget-remaining').textContent=budget?(expense>budget.amount?'Dépassement : '+money(expense-budget.amount):'Budget restant : '+money(budget.amount-expense)):''
+    f('budget-clear').disabled=!budget
+    const breakdown=f('breakdown');breakdown.replaceChildren();if(!expense)financeEl(breakdown,'p','Aucune dépense enregistrée ce mois-ci.')
+    for(const category of financeCategories.expense){const amount=entries.filter(x=>x.type==='expense'&&x.category===category).reduce((n,x)=>n+x.amount,0);if(!amount)continue;const row=financeEl(breakdown,'div','','finance-row');const head=financeEl(row,'div','','finance-row-head');financeEl(head,'strong',category);financeEl(head,'span',money(amount));const bar=financeEl(row,'progress');bar.max=100;bar.value=amount/expense*100;bar.setAttribute('aria-label',category+' : '+Math.round(bar.value)+' % des dépenses')}
+    const list=f('list');list.replaceChildren();const query=f('search').value.trim().toLocaleLowerCase('fr');const filter=f('filter').value
+    const visible=entries.filter(x=>(filter==='all'||x.type===filter)&&[x.title,x.category].some(v=>v.toLocaleLowerCase('fr').includes(query))).sort((a,b)=>b.date.localeCompare(a.date))
+    if(!visible.length)financeEl(list,'p','Aucune opération à afficher.')
+    for(const item of visible){const row=financeEl(list,'div','','finance-row'),head=financeEl(row,'div','','finance-row-head');financeEl(head,'strong',item.title);financeEl(head,'span',(item.type==='income'?'+ ':'− ')+money(item.amount),'finance-'+item.type);financeEl(row,'small',formatDate(item.date)+' · '+item.category);const actions=financeEl(row,'div','','routine-actions');financeButton(actions,'Modifier',()=>{resetFinanceEntry();financeEntryEditing=item.id;f('entry-type').value=item.type;financeFillCategories();f('entry-title').value=item.title;f('entry-amount').value=item.amount/100;f('entry-date').value=item.date;f('entry-category').value=item.category;f('entry-heading').textContent='Modifier l’opération.';f('entry-submit').textContent='Enregistrer';f('entry-cancel').hidden=false;f('entry-form').scrollIntoView({block:'start'});f('entry-title').focus({preventScroll:true})});financeButton(actions,'Supprimer',()=>{if(confirm('Supprimer cette opération ?')&&saveFinance(financeItems.filter(x=>x.id!==item.id))){if(financeEntryEditing===item.id)resetFinanceEntry();financeMessage('Opération supprimée.')}},'finance-remove')}
+    const goals=f('goals');goals.replaceChildren();const items=financeItems.filter(x=>x.kind==='goal');if(!items.length)financeEl(goals,'p','Aucun objectif d’épargne pour le moment.')
+    for(const item of items){const row=financeEl(goals,'div','','finance-row'),head=financeEl(row,'div','','finance-row-head');financeEl(head,'strong',item.title);financeEl(head,'span',money(item.saved)+' / '+money(item.target));const progress=financeEl(row,'progress');progress.max=100;progress.value=Math.min(100,item.saved/item.target*100);progress.setAttribute('aria-label','Progression : '+Math.round(progress.value)+' %');financeEl(row,'small',(item.saved>=item.target?'Objectif atteint':money(item.target-item.saved)+' restant à épargner')+(item.date?' · '+formatDate(item.date):''));const actions=financeEl(row,'div','','routine-actions');financeButton(actions,'Modifier / actualiser',()=>{resetFinanceGoal();financeGoalEditing=item.id;f('goal-title').value=item.title;f('goal-target').value=item.target/100;f('goal-saved').value=item.saved/100;f('goal-date').value=item.date;f('goal-heading').textContent='Modifier l’objectif.';f('goal-submit').textContent='Enregistrer';f('goal-cancel').hidden=false;f('goal-form').scrollIntoView({block:'start'});f('goal-title').focus({preventScroll:true})});financeButton(actions,'Supprimer',()=>{if(confirm('Supprimer cet objectif ?')&&saveFinance(financeItems.filter(x=>x.id!==item.id))){if(financeGoalEditing===item.id)resetFinanceGoal();financeMessage('Objectif supprimé.')}},'finance-remove')}
+  }
+  function setFinanceMonth(month){if(!validFinanceMonth(month))month=currentFinanceMonth();f('month').value=month;resetFinanceEntry();f('budget-amount').value=financeItems.find(x=>x.kind==='budget'&&x.month===month)?.amount/100||'';renderFinance()}
+  function shiftFinanceMonth(step){const [year,month]=f('month').value.split('-').map(Number);const n=year*12+month-1+step;if(n<12||n>9999*12+11)return;setFinanceMonth(String(Math.floor(n/12)).padStart(4,'0')+'-'+String(n%12+1).padStart(2,'0'))}
+  f('month').addEventListener('change',()=>setFinanceMonth(f('month').value));f('prev').addEventListener('click',()=>shiftFinanceMonth(-1));f('next').addEventListener('click',()=>shiftFinanceMonth(1));f('today').addEventListener('click',()=>setFinanceMonth(currentFinanceMonth()))
+  f('entry-type').addEventListener('change',financeFillCategories);f('filter').addEventListener('change',renderFinance);f('search').addEventListener('input',renderFinance);f('entry-cancel').addEventListener('click',resetFinanceEntry);f('goal-cancel').addEventListener('click',resetFinanceGoal)
+  f('budget-form').addEventListener('submit',e=>{e.preventDefault();const month=f('month').value,amount=readCents(f('budget-amount').value);if(amount===null||!validFinanceMonth(month)){financeMessage('Vérifie le montant et le mois.');return}const id='budget:'+month;if(saveFinance([...financeItems.filter(x=>x.id!==id),{id,kind:'budget',month,amount}]))financeMessage('Budget enregistré. Consulte le statut du cloud.')})
+  f('budget-clear').addEventListener('click',()=>{if(confirm('Retirer le plafond de ce mois ?')&&saveFinance(financeItems.filter(x=>x.id!=='budget:'+f('month').value))){f('budget-amount').value='';financeMessage('Plafond retiré.')}})
+  f('entry-form').addEventListener('submit',e=>{e.preventDefault();const title=f('entry-title').value.trim(),amount=readCents(f('entry-amount').value),date=f('entry-date').value,type=f('entry-type').value,category=f('entry-category').value;if(!title||amount===null||!date||!financeCategories[type]?.includes(category)){financeMessage('Vérifie le libellé, le montant et la date.');return}const item={id:financeEntryEditing||crypto.randomUUID(),kind:'transaction',title,amount,date,type,category};const next=[...financeItems.filter(x=>x.id!==item.id),item];if(saveFinance(next)){setFinanceMonth(date.slice(0,7));financeMessage('Opération enregistrée sur cet appareil. Consulte le statut du cloud.')}})
+  f('goal-form').addEventListener('submit',e=>{e.preventDefault();const title=f('goal-title').value.trim(),target=readCents(f('goal-target').value),saved=readCents(f('goal-saved').value,true),date=f('goal-date').value;if(!title||target===null||saved===null){financeMessage('Vérifie le nom et les montants.');return}const item={id:financeGoalEditing||crypto.randomUUID(),kind:'goal',title,target,saved,date};if(saveFinance([...financeItems.filter(x=>x.id!==item.id),item])){resetFinanceGoal();financeMessage('Objectif enregistré. Consulte le statut du cloud.')}})
+  setFinanceMonth(currentFinanceMonth())
+
+  // ORDR. — Routines du matin et du soir
+  const r = name => document.getElementById('routine-' + name)
+  let routineItems = JSON.parse(ordrStorage.getItem('ordr_routines')) || []
+  let routineEditing = null, routineFollowToday = true
+  function routineMessage(text) { r('message').textContent = text }
+  function resetRoutine() { routineEditing = null; r('form').reset(); r('heading').textContent = 'Nouveau rituel.'; r('submit').textContent = 'Ajouter le rituel'; r('cancel').hidden = true }
+  function saveRoutines(next) {
+    try { ordrStorage.setItem('ordr_routines', JSON.stringify(next)); routineItems = next; renderRoutines(); return true }
+    catch (_) { routineMessage('Enregistrement impossible. Vérifie le stockage et le statut du cloud.'); return false }
+  }
+  function renderRoutines() {
+    const today = getDateKey(new Date()), date = r('date').value || today
+    r('date').max = today; r('next').disabled = date >= today
+    let possible = 0, completed = 0
+    for (let i=0;i<7;i++) {
+      const day=new Date(today+'T12:00:00'); day.setDate(day.getDate()-i); const key=getDateKey(day)
+      for (const item of routineItems) if (key >= item.created) { possible++; if(item.completedDates.includes(key)) completed++ }
+    }
+    r('week-rate').textContent = possible ? Math.round(completed/possible*100)+'%' : '—'
+    function el(parent,tag,text,cls) { const node=document.createElement(tag); if(text) node.textContent=text; if(cls) node.className=cls; parent.append(node); return node }
+    for (const type of ['morning','evening']) {
+      const all = routineItems.filter(item=>item.type===type), items=all.filter(item=>item.created<=date)
+      const done=items.filter(item=>item.completedDates.includes(date)).length
+      r(type+'-count').textContent=done+'/'+items.length
+      r(type+'-progress').value=items.length?Math.round(done/items.length*100):0
+      const list=r(type+'-list'); list.replaceChildren()
+      if(!items.length) el(list,'p',all.length?'Aucun rituel créé à cette date.':'Ajoute ton premier rituel.','plan-hint')
+      for(const item of items) {
+        const checked=item.completedDates.includes(date), card=el(list,'div','','routine-row'+(checked?' done':''))
+        const label=el(card,'label','','routine-check'), input=el(label,'input'); input.type='checkbox'; input.checked=checked; input.disabled=date>today
+        el(label,'span',item.title,'routine-name'); if(item.minutes!==null) el(card,'span',item.minutes+' min','plan-meta')
+        input.addEventListener('change',()=>{
+          if(date>getDateKey(new Date()) || date<item.created) { input.checked=checked; return }
+          if(input.checked && item.completedDates.length>=3660) {input.checked=checked;routineMessage('Limite d’historique atteinte pour ce rituel.');return}
+          const dates=input.checked?[...new Set([...item.completedDates,date])].sort():item.completedDates.filter(d=>d!==date)
+          if(saveRoutines(routineItems.map(x=>x.id===item.id?{...x,completedDates:dates}:x))) routineMessage('Rituel mis à jour. Consulte le statut du cloud.'); else input.checked=checked
+        })
+        const actions=el(card,'div','','routine-actions')
+        function button(text,fn,cls){const b=el(actions,'button',text,cls);b.type='button';b.addEventListener('click',fn);return b}
+        button('Modifier',()=>{resetRoutine();routineEditing=item.id;r('type').value=item.type;r('title').value=item.title;r('minutes').value=item.minutes??'';r('heading').textContent='Modifier le rituel.';r('submit').textContent='Enregistrer';r('cancel').hidden=false;routineMessage('');r('form').scrollIntoView({block:'start'});r('title').focus({preventScroll:true})})
+        function move(step){const ordered=routineItems.filter(x=>x.type===type), other=ordered[ordered.findIndex(x=>x.id===item.id)+step];if(!other)return;const next=[...routineItems],a=next.findIndex(x=>x.id===item.id),b=next.findIndex(x=>x.id===other.id);[next[a],next[b]]=[next[b],next[a]];if(saveRoutines(next))routineMessage('Ordre mis à jour.')}
+        const up=button('↑',()=>move(-1));up.setAttribute('aria-label','Monter '+item.title);up.disabled=all[0]===item
+        const down=button('↓',()=>move(1));down.setAttribute('aria-label','Descendre '+item.title);down.disabled=all[all.length-1]===item
+        button('Supprimer',()=>{if(confirm('Supprimer ce rituel et tout son historique ?')&&saveRoutines(routineItems.filter(x=>x.id!==item.id))){if(routineEditing===item.id)resetRoutine();routineMessage('Rituel supprimé.')}},'routine-delete')
+      }
+    }
+  }
+  function selectRoutineDate(value) {const today=getDateKey(new Date());r('date').value=value&&value<=today?value:today;routineFollowToday=r('date').value===today;renderRoutines()}
+  function shiftRoutineDate(days){const d=new Date(r('date').value+'T12:00:00');d.setDate(d.getDate()+days);selectRoutineDate(getDateKey(d))}
+  r('date').addEventListener('change',()=>selectRoutineDate(r('date').value))
+  r('prev').addEventListener('click',()=>shiftRoutineDate(-1));r('next').addEventListener('click',()=>shiftRoutineDate(1));r('today').addEventListener('click',()=>selectRoutineDate(getDateKey(new Date())))
+  r('cancel').addEventListener('click',()=>{resetRoutine();routineMessage('Modification annulée.')})
+  r('form').addEventListener('submit',event=>{
+    event.preventDefault(); const title=r('title').value.trim(), type=r('type').value, minutes=r('minutes').value===''?null:Number(r('minutes').value)
+    if(!title || !['morning','evening'].includes(type) || (minutes!==null&&(!Number.isInteger(minutes)||minutes<1||minutes>180))){routineMessage('Vérifie le nom et la durée du rituel.');return}
+    if(routineItems.filter(x=>x.id!==routineEditing&&x.type===type).length>=20){routineMessage('Limite de 20 rituels pour ce moment de la journée.');return}
+    const old=routineItems.find(x=>x.id===routineEditing), item={id:old?.id||crypto.randomUUID(),title,type,minutes,created:old?.created||getDateKey(new Date()),completedDates:old?.completedDates||[]}
+    const next=old?routineItems.map(x=>x.id===old.id?item:x):[...routineItems,item]
+    if(saveRoutines(next)){resetRoutine();selectRoutineDate(getDateKey(new Date()));routineMessage('Rituel enregistré sur cet appareil. Consulte le statut du cloud.')}
+  })
+  selectRoutineDate(getDateKey(new Date()))
+
+  // ORDR. — Planning intelligent
+  const p = name => document.getElementById('plan-' + name)
+  let planItems = JSON.parse(ordrStorage.getItem('ordr_planning')) || []
+  let planEditing = null
+  const planFormat = n => n < 60 ? n + ' min' : Math.floor(n/60) + ' h' + (n%60 ? ' ' + String(n%60).padStart(2,'0') : '')
+  function planMessage(text) { p('message').textContent = text }
+  function resetPlan() {
+    planEditing = null; p('form').reset(); p('cancel').hidden = true; p('submit').textContent = 'Ajouter au planning'; p('form-heading').textContent = 'Nouveau créneau.'
+  }
+  function savePlan(next) {
+    try { ordrStorage.setItem('ordr_planning',JSON.stringify(next)); planItems = next; renderPlan(); return true }
+    catch (_) { planMessage('Enregistrement impossible. Vérifie le stockage et le statut du cloud.'); return false }
+  }
+  function renderPlan() {
+    const date = p('date').value
+    if (!date) return
+    const visible = planItems.filter(item => item.date === date).sort((a,b) => a.start.localeCompare(b.start))
+    p('day-heading').textContent = new Date(date+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+    p('count').textContent = visible.length
+    p('duration').textContent = planFormat(visible.reduce((sum,item) => sum + planMinutes(item.end)-planMinutes(item.start),0))
+    p('completed').textContent = visible.filter(item=>item.done).length + '/' + visible.length
+    const list = p('list'); list.replaceChildren()
+    function addText(parent,tag,text,cls) { const el=document.createElement(tag); el.textContent=text; if(cls) el.className=cls; parent.append(el); return el }
+    if (!visible.length) addText(list,'p','Aucun créneau pour cette journée. Ajoute une activité ci-dessous.','plan-hint')
+    for (const item of visible) {
+      const card = document.createElement('article'); card.className = 'plan-card' + (item.done ? ' done' : '')
+      const time = document.createElement('div'); time.className = 'plan-time'; addText(time,'div',item.start); addText(time,'div',item.end,'plan-meta'); card.append(time)
+      const body = document.createElement('div'); addText(body,'span',item.category + ' · ' + planFormat(planMinutes(item.end)-planMinutes(item.start)),'plan-meta'); addText(body,'h3',item.title); if(item.note) addText(body,'p',item.note)
+      const actions=document.createElement('div'); actions.className='plan-actions'
+      function action(label,fn,cls) { const b=addText(actions,'button',label,cls); b.type='button'; b.addEventListener('click',fn); return b }
+      const done=action(item.done?'Rouvrir':'Terminer',()=>{if(savePlan(planItems.map(x=>x.id===item.id?{...x,done:!x.done}:x))) planMessage('Créneau mis à jour.')}); done.setAttribute('aria-pressed',String(item.done))
+      action('Modifier',()=>{resetPlan(); planEditing=item.id; p('title').value=item.title; p('start').value=item.start; p('end').value=item.end; p('category').value=item.category; p('note').value=item.note; p('cancel').hidden=false; p('form-heading').textContent='Modifier le créneau.'; p('submit').textContent='Enregistrer'; planMessage(''); p('form').scrollIntoView({block:'start'}); p('title').focus({preventScroll:true})})
+      action('Supprimer',()=>{if(confirm('Supprimer ce créneau ?') && savePlan(planItems.filter(x=>x.id!==item.id))) {if(planEditing===item.id) resetPlan(); planMessage('Créneau supprimé.')}},'plan-delete')
+      body.append(actions); card.append(body); list.append(card)
+    }
+    const taskList=p('task-list'); taskList.replaceChildren()
+    const due=tasks.filter(t=>t.dueDate===date && !t.completed)
+    if(!due.length) addText(taskList,'li','Aucune tâche à échéance restante.')
+    for(const task of due) addText(taskList,'li',task.text)
+  }
+  function selectPlanDate(value) { p('date').value=value; resetPlan(); planMessage(''); renderPlan() }
+  function shiftPlanDate(days) {const date=new Date((p('date').value || getDateKey(new Date()))+'T12:00:00');date.setDate(date.getDate()+days);selectPlanDate(getDateKey(date))}
+  p('date').addEventListener('change',()=>selectPlanDate(p('date').value || getDateKey(new Date())))
+  p('prev').addEventListener('click',()=>shiftPlanDate(-1)); p('next').addEventListener('click',()=>shiftPlanDate(1)); p('today').addEventListener('click',()=>selectPlanDate(getDateKey(new Date())))
+  p('cancel').addEventListener('click',()=>{resetPlan();planMessage('Modification annulée.')})
+  p('form').addEventListener('submit',event=>{
+    event.preventDefault(); const date=p('date').value, title=p('title').value.trim(), start=p('start').value, end=p('end').value
+    if(!date || !title || !validPlanTime(start) || !validPlanTime(end) || start>=end) {planMessage('Renseigne une activité et une heure de fin après le début.');return}
+    if(planItems.some(x=>x.id!==planEditing && x.date===date && start<x.end && x.start<end)){planMessage('Ce créneau chevauche une autre activité. Choisis une autre heure.');return}
+    if(!planEditing && planItems.length>=1000){planMessage('Limite de 1 000 créneaux atteinte. Supprime les anciens créneaux.');return}
+    const old=planItems.find(x=>x.id===planEditing); const item={id:planEditing||crypto.randomUUID(),date,title,start,end,category:p('category').value,note:p('note').value.trim(),done:old?.done||false}
+    const next=planEditing?planItems.map(x=>x.id===planEditing?item:x):[...planItems,item]
+    if(savePlan(next)){resetPlan();planMessage('Créneau enregistré sur cet appareil. Consulte le statut du cloud.')}
+  })
+  selectPlanDate(getDateKey(new Date()))
+
   // ORDR. — Vision Board
   const v = name => document.getElementById('vision-' + name)
   let visionCards = JSON.parse(ordrStorage.getItem('ordr_vision')) || []
@@ -2405,7 +2716,10 @@ function initOrdr(ordrStorage) {
 
     notes: ['Mes notes.', 'Un espace pour tes pensées.'],
     journal: ['Mon journal.', 'Écrire. Comprendre. Évoluer.'],
-    vision: ['Vision Board.', 'Donne une image à tes ambitions.']
+    vision: ['Vision Board.', 'Donne une image à tes ambitions.'],
+    planning: ['Mon planning.', 'Organise ton temps, protège tes priorités.'],
+    routines: ['Mes routines.', 'Des rituels pour mieux vivre chaque journée.'],
+    finance: ['Mon budget.', 'Comprendre. Planifier. Épargner.']
   }
 
   function navigateTo (page) {
@@ -2451,6 +2765,9 @@ function initOrdr(ordrStorage) {
     updateStats()
     if (page === 'journal') renderJournal()
     if (page === 'vision') renderVision()
+    if (page === 'planning') renderPlan()
+    if (page === 'routines') renderRoutines()
+    if (page === 'finance') renderFinance()
     if (page === 'habitudes') renderHabits()
     if (page === 'concentration') renderFocusHistory()
     if (page === 'calendrier') renderCalendar()
@@ -2787,7 +3104,7 @@ function initOrdr(ordrStorage) {
       }
 
       const confirmed = confirm(
-        'Remplacer toutes tes données actuelles par cette sauvegarde ? ' + (optionalBackupKeys.some(key => !Object.hasOwn(backup.data,key)) ? 'Cette ancienne sauvegarde peut ne pas contenir le journal ou le Vision Board : les rubriques absentes seront vidées.' : '')
+        'Remplacer toutes tes données actuelles par cette sauvegarde ? ' + (optionalBackupKeys.some(key => !Object.hasOwn(backup.data,key)) ? 'Cette ancienne sauvegarde peut ne pas contenir le journal, le Vision Board, le planning, les routines ou le budget : les rubriques absentes seront vidées.' : '')
       )
 
       if (!confirmed) return
@@ -3098,6 +3415,8 @@ function initOrdr(ordrStorage) {
       renderHabits()
       renderCalendar()
       renderFocusHistory()
+      if (routineFollowToday) selectRoutineDate(today)
+      else renderRoutines()
     }
     if (!document.getElementById('home-overview').hidden) renderHome()
     renderNotifications()
