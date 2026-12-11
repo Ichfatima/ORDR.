@@ -209,6 +209,20 @@
       .finance-row .finance-remove {color:#b94b4b;}
       #finance-message {font-size:13px;color:var(--muted);min-height:1em;overflow-wrap:anywhere;}
       @media(max-width:700px){.finance-grid{grid-template-columns:1fr;}.finance-hero,.finance-card{padding:18px;}.finance-metrics{grid-template-columns:1fr 1fr;}.finance-metrics>div:last-child{grid-column:1/-1;}}
+      /* ORDR. — Challenges personnels */
+      #challenges label {font-size:13px;font-weight:600;}
+      #challenge-form {display:grid;gap:12px;}
+      #challenge-form input,#challenge-form select {width:100%;min-width:0;}
+      .challenge-days {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:12px 0;}
+      .challenge-days button {min-width:0;min-height:36px;padding:4px 0;border-radius:6px;border:1px solid var(--border);background:var(--background);color:var(--text);font-size:12px;}
+      .challenge-days button[aria-pressed="true"] {background:var(--text);color:var(--surface);}
+      .challenge-days button[aria-current="date"] {outline:2px solid #638e76;outline-offset:1px;}
+      .challenge-days button:disabled {opacity:.38;cursor:default;}
+      .challenge-card h3 {margin:0;overflow-wrap:anywhere;}
+      .challenge-card .challenge-meta {margin:8px 0;}
+      .challenge-card progress {display:block;margin:10px 0;}
+      #challenge-message {font-size:13px;color:var(--muted);min-height:1em;overflow-wrap:anywhere;}
+      @media(max-width:700px){.challenge-days {grid-template-columns:repeat(7,minmax(0,1fr));}.challenge-days button {min-height:44px;}}
     </style>
   </head>
   <body>
@@ -245,6 +259,7 @@
         <a href="#planning">◷ Mon planning</a>
         <a href="#routines">☼ Mes routines</a>
         <a href="#finance">€ Mon budget</a>
+        <a href="#challenges">◇ Mes challenges</a>
         <a href="#parametres">⚙ Paramètres</a>
       </nav>
 
@@ -720,6 +735,12 @@
 
         <div id="note-list"></div>
       </section>
+      <section id="challenges" hidden>
+        <div class="finance-hero"><span class="journal-kicker">ORDR. — PERSONAL CHALLENGES</span><h2>Deviens ta propre priorité.</h2><p>Un jour à la fois. Choisis ton défi, puis valide les jours où tu l’as réalisé.</p><div class="finance-metrics"><div><strong id="challenge-active">0</strong><span>En cours</span></div><div><strong id="challenge-complete">0</strong><span>Réussis à 100 %</span></div><div><strong id="challenge-days-total">0</strong><span>Jours validés (cumul)</span></div></div></div>
+        <form id="challenge-form"><h2 id="challenge-heading">Nouveau challenge.</h2><label for="challenge-title">Nom du défi</label><input id="challenge-title" maxlength="120" required placeholder="Ex. 30 jours de lecture"/><label for="challenge-category">Univers</label><select id="challenge-category"><option>Personnel</option><option>Sport</option><option>Bien-être</option><option>Études</option><option>Travail</option><option>Finances</option></select><div class="plan-pair"><div><label for="challenge-start">Date de départ</label><input type="date" id="challenge-start" min="1900-01-01" max="9998-12-31" required/></div><div><label for="challenge-duration">Durée</label><select id="challenge-duration"><option value="30">30 jours</option><option value="60">60 jours</option><option value="90">90 jours</option></select></div></div><div class="journal-actions"><button type="submit" id="challenge-submit" class="btn-add">Créer mon challenge</button><button type="button" id="challenge-cancel" hidden>Annuler</button></div><p class="plan-hint">La date et la durée restent fixes après la création. Les jours futurs ne peuvent pas être cochés.</p></form>
+        <article class="finance-card"><h2>Mes défis.</h2><div class="plan-pair"><div><label for="challenge-filter">Afficher</label><select id="challenge-filter"><option value="all">Tous</option><option value="active">En cours</option><option value="upcoming">À venir</option><option value="ended">Terminés</option><option value="complete">Réussis à 100 %</option></select></div><div><label for="challenge-search">Rechercher</label><input id="challenge-search" type="search" placeholder="Un défi, un univers…"/></div></div></article>
+        <p id="challenge-message" role="status" aria-live="polite"></p><div id="challenge-list"></div>
+      </section>
       <section id="finance" hidden>
         <div class="finance-hero"><span class="journal-kicker">ORDR. — FINANCE</span><h2>Mon argent, mes choix.</h2><div class="finance-metrics"><div><strong id="finance-income">0 €</strong><span>Revenus du mois</span></div><div><strong id="finance-expense">0 €</strong><span>Dépenses du mois</span></div><div><strong id="finance-balance">0 €</strong><span>Solde mensuel</span></div></div></div>
         <div class="routine-nav"><button type="button" class="finance-secondary" id="finance-prev" aria-label="Mois précédent">←</button><input id="finance-month" type="month" aria-label="Mois du budget" required/><button type="button" class="finance-secondary" id="finance-next" aria-label="Mois suivant">→</button><button type="button" class="finance-secondary" id="finance-today">Ce mois-ci</button></div>
@@ -958,6 +979,7 @@
     ordr_planning: [],
     ordr_routines: [],
     ordr_finance: [],
+    ordr_challenges: [],
     ordr_settings: {
       name: '',
       color: 'mono',
@@ -975,7 +997,11 @@
   const financeCategories = {expense:['Logement','Courses','Transport','Santé','Loisirs','Shopping','Factures','Autre'],income:['Salaire','Activité indépendante','Aides','Autre']}
   const validFinanceMonth = v => typeof v === 'string' && /^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(v)
   const validFinanceAmount = (v, zero=false) => Number.isSafeInteger(v) && v >= (zero?0:1) && v <= 10000000000
-  const optionalBackupKeys = ['ordr_journal','ordr_vision','ordr_planning','ordr_routines','ordr_finance']
+  const challengeCategories = ['Personnel','Sport','Bien-être','Études','Travail','Finances']
+  const challengeDurations = [30,60,90]
+  const challengeDayIndex = date => Date.parse(date+'T00:00:00Z')/86400000
+  const challengeDateAt = (start,offset) => new Date((challengeDayIndex(start)+offset)*86400000).toISOString().slice(0,10)
+  const optionalBackupKeys = ['ordr_journal','ordr_vision','ordr_planning','ordr_routines','ordr_finance','ordr_challenges']
   function validVisionImage(value) {
     return typeof value === 'string' && (value === '' || (value.length <= 110000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)))
   }
@@ -1008,6 +1034,7 @@
       }
       if (!Array.isArray(value)) return false
       if (key === 'ordr_finance' && value.length > 2500) return false
+      if (key === 'ordr_challenges' && value.length > 100) return false
       if (key === 'ordr_vision' && value.length > 12) return false
       if (key === 'ordr_planning' && value.length > 1000) return false
       if (key === 'ordr_routines' && (value.length > 40 || ['morning','evening'].some(type => value.filter(item => item?.type === type).length > 20))) return false
@@ -1032,6 +1059,13 @@
               Number.isFinite(item.progress) && item.progress >= 0 && item.progress <= 100
           case 'ordr_focus':
             return isDate(item.date) && [25, 50].includes(item.minutes) && isText(item.time)
+          case 'ordr_challenges':
+            return isText(item.title) && item.title.trim().length > 0 && item.title.length <= 120 &&
+              challengeCategories.includes(item.category) && challengeDurations.includes(item.duration) &&
+              isDate(item.start) && item.start >= '1900-01-01' && item.start <= '9998-12-31' &&
+              Array.isArray(item.completedDates) && item.completedDates.length <= item.duration &&
+              new Set(item.completedDates).size === item.completedDates.length &&
+              item.completedDates.every(d => isDate(d) && d >= item.start && d <= challengeDateAt(item.start,item.duration-1))
           case 'ordr_finance': {
             const title = isText(item.title) && item.title.trim().length > 0 && item.title.length <= 120
             if (item.kind === 'budget') return validFinanceMonth(item.month) && item.id === 'budget:'+item.month && validFinanceAmount(item.amount)
@@ -2105,6 +2139,68 @@ function initOrdr(ordrStorage) {
     })
   }
 
+  // ORDR. — Challenges personnels
+  const ch = name => document.getElementById('challenge-'+name)
+  let challengeItems = JSON.parse(ordrStorage.getItem('ordr_challenges')) || []
+  let challengeEditing = null
+  const challengeToday = () => getDateKey(new Date())
+  const challengeMessage = text => { ch('message').textContent=text }
+  function challengeEl(parent,tag,text='',cls='') { const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;parent.append(node);return node }
+  function challengeButton(parent,text,action,cls='') {const b=challengeEl(parent,'button',text,cls);b.type='button';b.addEventListener('click',action);return b}
+  function challengeState(item,today) {
+    if(item.completedDates.length===item.duration) return 'complete'
+    if(today<item.start) return 'upcoming'
+    if(today>challengeDateAt(item.start,item.duration-1)) return 'ended'
+    return 'active'
+  }
+  function saveChallenges(next) {
+    try {ordrStorage.setItem('ordr_challenges',JSON.stringify(next));challengeItems=next;renderChallenges();return true}
+    catch (_) {challengeMessage('Enregistrement impossible. Vérifie le stockage et le statut du cloud.');return false}
+  }
+  function resetChallenge(){challengeEditing=null;ch('form').reset();ch('start').disabled=false;ch('duration').disabled=false;ch('start').value=challengeToday();ch('heading').textContent='Nouveau challenge.';ch('submit').textContent='Créer mon challenge';ch('cancel').hidden=true}
+  function renderChallenges(){
+    const today=challengeToday(), search=ch('search').value.trim().toLocaleLowerCase('fr'),filter=ch('filter').value,list=ch('list')
+    ch('active').textContent=challengeItems.filter(x=>challengeState(x,today)==='active').length
+    ch('complete').textContent=challengeItems.filter(x=>challengeState(x,today)==='complete').length
+    ch('days-total').textContent=challengeItems.reduce((sum,x)=>sum+x.completedDates.length,0)
+    list.replaceChildren()
+    const visible=challengeItems.filter(x=>(filter==='all'||challengeState(x,today)===filter)&&(!search||(x.title+' '+x.category).toLocaleLowerCase('fr').includes(search)))
+    if(!visible.length)challengeEl(list,'p','Aucun défi à afficher. Crée ton premier challenge !')
+    for(const item of visible){
+      const status=challengeState(item,today), end=challengeDateAt(item.start,item.duration-1), elapsed=challengeDayIndex(today)-challengeDayIndex(item.start), percent=Math.round(item.completedDates.length/item.duration*100)
+      const card=challengeEl(list,'article','','finance-card challenge-card'),head=challengeEl(card,'div','','finance-row-head')
+      challengeEl(head,'h3',item.title);challengeEl(head,'strong',percent+' %')
+      challengeEl(card,'p',item.category+' · '+item.duration+' jours · '+formatDate(item.start)+' — '+formatDate(end),'challenge-meta')
+      const label=status==='complete'?'Challenge réussi !':status==='ended'?'Période terminée':status==='upcoming'?'Départ dans '+(-elapsed)+' jour(s)':'Jour '+(elapsed+1)+' / '+item.duration+' · '+(item.duration-elapsed)+' jour(s) restant(s), aujourd’hui inclus'
+      challengeEl(card,'p',label);challengeEl(card,'strong',item.completedDates.length+' / '+item.duration+' jours validés')
+      const progress=challengeEl(card,'progress');progress.max=item.duration;progress.value=item.completedDates.length;progress.setAttribute('aria-label','Progression : '+percent+' %')
+      const days=challengeEl(card,'div','','challenge-days');days.setAttribute('aria-label','Calendrier du défi '+item.title)
+      for(let i=0;i<item.duration;i++){
+        const date=challengeDateAt(item.start,i),checked=item.completedDates.includes(date)
+        const b=challengeButton(days,String(i+1),()=>{
+          if(date>challengeToday())return
+          const current=challengeItems.find(x=>x.id===item.id);if(!current)return
+          const dates=current.completedDates.includes(date)?current.completedDates.filter(d=>d!==date):[...current.completedDates,date].sort()
+          if(saveChallenges(challengeItems.map(x=>x.id===item.id?{...x,completedDates:dates}:x))){challengeMessage('Journée mise à jour. Consulte le statut du cloud.');document.getElementById(b.id)?.focus({preventScroll:true})}
+        })
+        b.id='challenge-day-'+item.id+'-'+i;b.disabled=date>today;b.title=formatDate(date);b.setAttribute('aria-label','Jour '+(i+1)+' — '+formatDate(date));b.setAttribute('aria-pressed',String(checked));if(date===today)b.setAttribute('aria-current','date')
+      }
+      const actions=challengeEl(card,'div','','routine-actions')
+      challengeButton(actions,'Modifier',()=>{resetChallenge();challengeEditing=item.id;ch('title').value=item.title;ch('category').value=item.category;ch('start').value=item.start;ch('duration').value=String(item.duration);ch('start').disabled=true;ch('duration').disabled=true;ch('heading').textContent='Modifier le challenge.';ch('submit').textContent='Enregistrer';ch('cancel').hidden=false;ch('form').scrollIntoView({block:'start'});ch('title').focus({preventScroll:true})},'finance-secondary')
+      challengeButton(actions,'Supprimer',()=>{if(confirm('Supprimer ce challenge et son historique ?')&&saveChallenges(challengeItems.filter(x=>x.id!==item.id))){if(challengeEditing===item.id)resetChallenge();challengeMessage('Challenge supprimé.')}},'finance-secondary')
+    }
+  }
+  ch('filter').addEventListener('change',renderChallenges);ch('search').addEventListener('input',renderChallenges)
+  ch('cancel').addEventListener('click',()=>{resetChallenge();challengeMessage('Modification annulée.')})
+  ch('form').addEventListener('submit',e=>{
+    e.preventDefault();const title=ch('title').value.trim(),category=ch('category').value,old=challengeItems.find(x=>x.id===challengeEditing),start=old?.start||ch('start').value,duration=old?.duration||Number(ch('duration').value)
+    if(!title||title.length>120||!challengeCategories.includes(category)||!challengeDurations.includes(duration)||!start||start<'1900-01-01'||start>'9998-12-31'||!Number.isFinite(challengeDayIndex(start))){challengeMessage('Vérifie le nom, la date et la durée.');return}
+    if(!old&&challengeItems.length>=100){challengeMessage('Limite de 100 challenges atteinte.');return}
+    const item={id:old?.id||crypto.randomUUID(),title,category,start,duration,completedDates:old?.completedDates||[]}
+    if(saveChallenges(old?challengeItems.map(x=>x.id===old.id?item:x):[...challengeItems,item])){resetChallenge();ch('filter').value='all';ch('search').value='';renderChallenges();challengeMessage('Challenge enregistré. Consulte le statut du cloud.')}
+  })
+  resetChallenge();renderChallenges()
+
   // ORDR. — Finance (montants en centimes entiers)
   const f = name => document.getElementById('finance-' + name)
   let financeItems = JSON.parse(ordrStorage.getItem('ordr_finance')) || []
@@ -2719,7 +2815,8 @@ function initOrdr(ordrStorage) {
     vision: ['Vision Board.', 'Donne une image à tes ambitions.'],
     planning: ['Mon planning.', 'Organise ton temps, protège tes priorités.'],
     routines: ['Mes routines.', 'Des rituels pour mieux vivre chaque journée.'],
-    finance: ['Mon budget.', 'Comprendre. Planifier. Épargner.']
+    finance: ['Mon budget.', 'Comprendre. Planifier. Épargner.'],
+    challenges: ['Mes challenges.', 'Un jour à la fois. Deviens ta propre priorité.']
   }
 
   function navigateTo (page) {
@@ -2768,6 +2865,7 @@ function initOrdr(ordrStorage) {
     if (page === 'planning') renderPlan()
     if (page === 'routines') renderRoutines()
     if (page === 'finance') renderFinance()
+    if (page === 'challenges') renderChallenges()
     if (page === 'habitudes') renderHabits()
     if (page === 'concentration') renderFocusHistory()
     if (page === 'calendrier') renderCalendar()
@@ -3104,7 +3202,7 @@ function initOrdr(ordrStorage) {
       }
 
       const confirmed = confirm(
-        'Remplacer toutes tes données actuelles par cette sauvegarde ? ' + (optionalBackupKeys.some(key => !Object.hasOwn(backup.data,key)) ? 'Cette ancienne sauvegarde peut ne pas contenir le journal, le Vision Board, le planning, les routines ou le budget : les rubriques absentes seront vidées.' : '')
+        'Remplacer toutes tes données actuelles par cette sauvegarde ? ' + (optionalBackupKeys.some(key => !Object.hasOwn(backup.data,key)) ? 'Cette ancienne sauvegarde peut ne pas contenir le journal, le Vision Board, le planning, les routines, le budget ou les challenges : les rubriques absentes seront vidées.' : '')
       )
 
       if (!confirmed) return
@@ -3417,6 +3515,7 @@ function initOrdr(ordrStorage) {
       renderFocusHistory()
       if (routineFollowToday) selectRoutineDate(today)
       else renderRoutines()
+      renderChallenges()
     }
     if (!document.getElementById('home-overview').hidden) renderHome()
     renderNotifications()
