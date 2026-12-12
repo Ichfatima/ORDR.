@@ -260,6 +260,7 @@
         <a href="#routines">☼ Mes routines</a>
         <a href="#finance">€ Mon budget</a>
         <a href="#challenges">◇ Mes challenges</a>
+        <a href="#bilan">▥ Mon bilan mensuel</a>
         <a href="#parametres">⚙ Paramètres</a>
       </nav>
 
@@ -734,6 +735,18 @@
         <p id="notes-counter"></p>
 
         <div id="note-list"></div>
+      </section>
+      <section id="bilan" hidden>
+        <div class="finance-hero"><span class="journal-kicker">ORDR. — MONTHLY REVIEW</span><h2>Le chemin parcouru.</h2><p>Observe tes actions, pas seulement tes intentions.</p><div class="finance-metrics"><div><strong id="review-task-hero">0/0</strong><span>Tâches à échéance terminées</span></div><div><strong id="review-focus-hero">0 min</strong><span>Concentration</span></div><div><strong id="review-journal-hero">0</strong><span>Jours de journal</span></div></div></div>
+        <div class="routine-nav"><button type="button" class="finance-secondary" id="review-prev" aria-label="Mois précédent">←</button><input id="review-month" type="month" aria-label="Mois du bilan" min="1900-01" max="9998-12" required/><button type="button" class="finance-secondary" id="review-next" aria-label="Mois suivant">→</button><button type="button" class="finance-secondary" id="review-today">Ce mois-ci</button></div>
+        <div class="finance-grid">
+          <article class="finance-card"><span class="journal-kicker">01 / PRODUCTIVITÉ</span><h2>Mes actions.</h2><div id="review-productivity"></div><a href="#taches">Voir mes tâches →</a></article>
+          <article class="finance-card"><span class="journal-kicker">02 / DISCIPLINE</span><h2>Ma régularité.</h2><div id="review-discipline"></div><a href="#routines">Voir mes routines →</a></article>
+          <article class="finance-card"><span class="journal-kicker">03 / BIEN-ÊTRE</span><h2>Mon journal.</h2><div id="review-moods"></div><a href="#journal">Voir mon journal →</a></article>
+          <article class="finance-card"><span class="journal-kicker">04 / FINANCES</span><h2>Mon argent.</h2><div id="review-finance"></div><a href="#finance">Voir mon budget →</a></article>
+        </div>
+        <article class="finance-card"><span class="journal-kicker">05 / CONCENTRATION</span><h2>Mon rythme, semaine après semaine.</h2><div id="review-weeks"></div><a href="#concentration">Voir mes sessions →</a></article>
+        <p class="plan-hint">Bilan recalculé à partir des données actuellement enregistrées. Les tâches sont classées par échéance, pas par date de réalisation (non enregistrée). Les routines et défis comptent les jours jusqu’à aujourd’hui ; les opérations financières et créneaux incluent tout le mois. Les éléments supprimés ne figurent plus dans le bilan. Aucun historique figé ni nouvelle donnée stockée.</p>
       </section>
       <section id="challenges" hidden>
         <div class="finance-hero"><span class="journal-kicker">ORDR. — PERSONAL CHALLENGES</span><h2>Deviens ta propre priorité.</h2><p>Un jour à la fois. Choisis ton défi, puis valide les jours où tu l’as réalisé.</p><div class="finance-metrics"><div><strong id="challenge-active">0</strong><span>En cours</span></div><div><strong id="challenge-complete">0</strong><span>Réussis à 100 %</span></div><div><strong id="challenge-days-total">0</strong><span>Jours validés (cumul)</span></div></div></div>
@@ -2792,6 +2805,54 @@ function initOrdr(ordrStorage) {
     }
   })
 
+  // ORDR. — Bilan mensuel (lecture seule)
+  const review = name => document.getElementById('review-'+name)
+  function reviewStats(month,today) {
+    const inMonth = date => typeof date==='string' && date.slice(0,7)===month;
+    const due=tasks.filter(x=>inMonth(x.dueDate)), plans=planItems.filter(x=>inMonth(x.date)), sessions=focusHistory.filter(x=>inMonth(x.date)), entries=journalEntries.filter(x=>inMonth(x.date));
+    const transactions=financeItems.filter(x=>x.kind==='transaction'&&inMonth(x.date));
+    const income=transactions.filter(x=>x.type==='income').reduce((n,x)=>n+x.amount,0), expense=transactions.filter(x=>x.type==='expense').reduce((n,x)=>n+x.amount,0);
+    const budget=financeItems.find(x=>x.kind==='budget'&&x.month===month);
+    const [year,m]=month.split('-').map(Number), length=new Date(year,m,0).getDate();
+    let routineDone=0,routinePossible=0,challengeDone=0,challengePossible=0;
+    for(let i=1;i<=length;i++) {
+      const day=month+'-'+String(i).padStart(2,'0'); if(day>today) break;
+      for(const item of routineItems) if(item.created<=day){routinePossible++;if(item.completedDates.includes(day))routineDone++;}
+      for(const item of challengeItems) if(item.start<=day&&day<=challengeDateAt(item.start,item.duration-1)){challengePossible++;if(item.completedDates.includes(day))challengeDone++;}
+    }
+    const weeks=Array.from({length:Math.ceil(length/7)},(_,i)=>({from:i*7+1,to:Math.min(length,(i+1)*7),minutes:0}));
+    for(const session of sessions){const day=Number(session.date.slice(8,10));if(day>=1&&day<=length)weeks[Math.floor((day-1)/7)].minutes+=session.minutes;}
+    return {due:due.length,done:due.filter(x=>x.completed).length,plans:plans.length,plansDone:plans.filter(x=>x.done).length,planned:plans.reduce((n,x)=>n+planMinutes(x.end)-planMinutes(x.start),0),sessions:sessions.length,focus:sessions.reduce((n,x)=>n+x.minutes,0),entries,moods:Object.entries(moodNames).map(([key,label])=>({label,count:entries.filter(x=>x.mood===key).length})),income,expense,budget:budget?.amount??null,routineDone,routinePossible,challengeDone,challengePossible,weeks};
+  }
+  function reviewRow(parent,label,value,count,total){
+    const row=financeEl(parent,'div','','finance-row'),head=financeEl(row,'div','','finance-row-head');
+    financeEl(head,'span',label);financeEl(head,'strong',String(value));
+    if(total>0){const bar=financeEl(row,'progress');bar.max=100;bar.value=Math.min(100,count/total*100);bar.setAttribute('aria-label',label+' : '+Math.round(count/total*100)+' %');}
+  }
+  function renderReview(){
+    const month=review('month').value;if(!validFinanceMonth(month)||month<'1900-01'||month>'9998-12')return;
+    const v=reviewStats(month,getDateKey(new Date())), ratio=(a,b)=>b?Math.round(a/b*100)+' % ('+a+'/'+b+')':'— (aucune donnée)';
+    review('task-hero').textContent=v.done+'/'+v.due;review('focus-hero').textContent=planFormat(v.focus);review('journal-hero').textContent=v.entries.length;
+    const productivity=review('productivity'),discipline=review('discipline'),moods=review('moods'),finance=review('finance'),weeks=review('weeks');
+    [productivity,discipline,moods,finance,weeks].forEach(el=>el.replaceChildren());
+    reviewRow(productivity,'Tâches à échéance dans le mois',ratio(v.done,v.due),v.done,v.due);
+    reviewRow(productivity,'Créneaux validés',ratio(v.plansDone,v.plans),v.plansDone,v.plans);
+    reviewRow(productivity,'Temps planifié',planFormat(v.planned));reviewRow(productivity,'Sessions de concentration',v.sessions);
+    reviewRow(discipline,'Rituels réalisés',ratio(v.routineDone,v.routinePossible),v.routineDone,v.routinePossible);
+    reviewRow(discipline,'Jours-défis validés (cumul)',ratio(v.challengeDone,v.challengePossible),v.challengeDone,v.challengePossible);
+    if(!v.entries.length)financeEl(moods,'p','Aucune page de journal ce mois-ci.');
+    else for(const mood of v.moods)reviewRow(moods,mood.label,mood.count,mood.count,v.entries.length);
+    reviewRow(finance,'Revenus enregistrés',money(v.income));reviewRow(finance,'Dépenses enregistrées',money(v.expense));reviewRow(finance,'Solde mensuel',money(v.income-v.expense));
+    if(v.budget!==null)reviewRow(finance,'Plafond de dépenses',money(v.budget),v.expense,v.budget);else reviewRow(finance,'Plafond de dépenses','Non défini');
+    const peak=Math.max(0,...v.weeks.map(x=>x.minutes));
+    for(const week of v.weeks)reviewRow(weeks,'Du '+week.from+' au '+week.to,planFormat(week.minutes),week.minutes,peak);
+    review('prev').disabled=month==='1900-01';review('next').disabled=month==='9998-12';
+  }
+  function selectReviewMonth(month){review('month').value=validFinanceMonth(month)&&month>='1900-01'&&month<='9998-12'?month:currentFinanceMonth();renderReview();}
+  function shiftReviewMonth(step){const [year,month]=review('month').value.split('-').map(Number), n=year*12+month-1+step;if(n>=1900*12&&n<9999*12)selectReviewMonth(String(Math.floor(n/12))+'-'+String(n%12+1).padStart(2,'0'));}
+  review('month').addEventListener('change',()=>selectReviewMonth(review('month').value));review('prev').addEventListener('click',()=>shiftReviewMonth(-1));review('next').addEventListener('click',()=>shiftReviewMonth(1));review('today').addEventListener('click',()=>selectReviewMonth(currentFinanceMonth()));
+  selectReviewMonth(currentFinanceMonth());
+
   const pageInformation = {
     parametres: ['Paramètres.', 'Un espace qui te ressemble.'],
     accueil: ['Mon espace.', 'Construire. Avancer. Accomplir.'],
@@ -2816,7 +2877,8 @@ function initOrdr(ordrStorage) {
     planning: ['Mon planning.', 'Organise ton temps, protège tes priorités.'],
     routines: ['Mes routines.', 'Des rituels pour mieux vivre chaque journée.'],
     finance: ['Mon budget.', 'Comprendre. Planifier. Épargner.'],
-    challenges: ['Mes challenges.', 'Un jour à la fois. Deviens ta propre priorité.']
+    challenges: ['Mes challenges.', 'Un jour à la fois. Deviens ta propre priorité.'],
+    bilan: ['Mon bilan mensuel.', 'Observer. Comprendre. Continuer.']
   }
 
   function navigateTo (page) {
@@ -2866,6 +2928,7 @@ function initOrdr(ordrStorage) {
     if (page === 'routines') renderRoutines()
     if (page === 'finance') renderFinance()
     if (page === 'challenges') renderChallenges()
+    if (page === 'bilan') renderReview()
     if (page === 'habitudes') renderHabits()
     if (page === 'concentration') renderFocusHistory()
     if (page === 'calendrier') renderCalendar()
