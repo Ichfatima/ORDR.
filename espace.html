@@ -223,6 +223,27 @@
       .challenge-card progress {display:block;margin:10px 0;}
       #challenge-message {font-size:13px;color:var(--muted);min-height:1em;overflow-wrap:anywhere;}
       @media(max-width:700px){.challenge-days {grid-template-columns:repeat(7,minmax(0,1fr));}.challenge-days button {min-height:44px;}}
+      /* ORDR. — Manifestation */
+      #manifestation label {font-size:13px;font-weight:600;}
+      #manifestation form {display:grid;gap:12px;}
+      #manifestation textarea {width:100%;min-height:84px;resize:vertical;padding:14px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;}
+      #manifestation input,#manifestation select {width:100%;min-width:0;}
+      #manifest-spotlight {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;font-size:clamp(23px,4vw,36px);margin:18px 0;letter-spacing:-.7px;}
+      #manifest-message {font-size:13px;color:var(--muted);min-height:1em;overflow-wrap:anywhere;}
+      .manifest-list .journal-card {margin:12px 0;}
+      .manifest-list h3 {white-space:pre-wrap;}
+      #manifestation .finance-hero p {color:#bcbcbc;}
+      #manifestation .finance-metrics span {color:#bcbcbc;}
+      /* ORDR. — Life Reset */
+      #life-reset form {display:grid;gap:12px;}
+      #life-reset label {font-size:13px;font-weight:600;}
+      #life-reset input,#life-reset textarea {width:100%;min-width:0;}
+      #life-reset textarea {min-height:70px;resize:vertical;padding:12px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;}
+      #life-reset .finance-hero p,#life-reset .finance-metrics span {color:#bcbcbc;}
+      #reset-weeks {display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));}
+      #reset-weeks .journal-card {margin:0;}
+      #reset-message {min-height:1em;font-size:13px;color:var(--muted);}
+      #life-reset progress {width:100%;}
     </style>
   </head>
   <body>
@@ -261,6 +282,8 @@
         <a href="#finance">€ Mon budget</a>
         <a href="#challenges">◇ Mes challenges</a>
         <a href="#bilan">▥ Mon bilan mensuel</a>
+        <a href="#manifestation">✦ Manifestation</a>
+        <a href="#life-reset">◎ Life Reset — 90 jours</a>
         <a href="#parametres">⚙ Paramètres</a>
       </nav>
 
@@ -736,6 +759,28 @@
 
         <div id="note-list"></div>
       </section>
+      <section id="life-reset" hidden>
+        <div class="finance-hero"><span class="journal-kicker">ORDR. — LIFE RESET / 90 DAYS</span><h2>90 jours pour me retrouver.</h2><p id="reset-status">Construis ton programme, un pas à la fois.</p><div class="finance-metrics"><div><strong id="reset-day">—</strong><span>Jour du programme</span></div><div><strong id="reset-left">—</strong><span>Jours restants (après aujourd’hui)</span></div><div><strong id="reset-score">0/90</strong><span>Jours validés</span></div></div></div>
+        <p id="reset-message" role="status" aria-live="polite"></p>
+        <article class="finance-card"><span class="journal-kicker">01 / MA DIRECTION</span><h2>Mes objectifs pour les 90 prochains jours.</h2>
+          <form id="reset-form"><label for="reset-start">Date de départ</label><input id="reset-start" type="date" min="1900-01-01" max="9998-12-31" required/>
+          <div class="finance-grid" id="reset-goal-fields"></div><p class="plan-hint">Une ambition suffit pour commencer. La date de départ reste fixe après création.</p><div class="journal-actions"><button type="submit" id="reset-submit" class="btn-add">Créer mon programme</button><button type="button" class="finance-secondary" id="reset-delete" hidden>Supprimer mon programme</button></div></form>
+        </article>
+        <article class="finance-card" id="reset-check-card" hidden><span class="journal-kicker">02 / MA DISCIPLINE</span><h2>Un jour à la fois.</h2><p id="reset-check-label"></p><progress id="reset-progress" max="90" value="0" aria-label="Jours validés sur 90"></progress><div class="journal-actions"><button type="button" id="reset-today" class="btn-add">Valider aujourd’hui</button></div><p class="plan-hint">Valide les jours où tu as avancé vers tes objectifs, même par une petite action. Les jours futurs restent verrouillés.</p><div id="reset-days" class="challenge-days" aria-label="Calendrier des 90 jours"></div></article>
+        <article class="finance-card" id="reset-week-card" hidden><span class="journal-kicker">03 / MON PLAN D’ACTION</span><h2>13 semaines pour avancer.</h2><p id="reset-week-summary"></p><div id="reset-weeks"></div><p class="plan-hint">12 semaines de 7 jours et une dernière de 6 jours. Enregistre chaque action, puis coche-la quand elle est réalisée.</p></article>
+        <p class="plan-hint">Programme personnel indépendant des challenges et des objectifs existants. Tes données utilisent la sauvegarde habituelle d’ORDR. et ne sont pas chiffrées de bout en bout.</p>
+      </section>
+      <section id="manifestation" hidden>
+        <div class="finance-hero"><span class="journal-kicker">ORDR. — MANIFESTATION</span><h2>La vie que je construis.</h2><p>Clarifie tes ambitions, cultive des pensées utiles et transforme tes intentions en actions.</p><span class="journal-kicker">AFFIRMATION DU JOUR</span><p id="manifest-spotlight">Crée ta première affirmation.</p><div class="finance-metrics"><div><strong id="manifest-count">0</strong><span>Affirmations</span></div><div><strong id="manifest-favorites">0</strong><span>Favorites</span></div><div><strong id="manifest-page-count">0</strong><span>Pages écrites</span></div></div></div>
+        <p id="manifest-message" role="status" aria-live="polite"></p>
+        <div class="finance-grid">
+          <article class="finance-card"><span class="journal-kicker">01 / AFFIRMATIONS</span><h2 id="manifest-affirm-heading">Mes affirmations.</h2><form id="manifest-affirm-form"><label for="manifest-affirm-text">Une phrase qui me donne de l’élan</label><textarea id="manifest-affirm-text" maxlength="500" required placeholder="Je construis une vie qui me ressemble, un pas à la fois."></textarea><label for="manifest-category">Univers</label><select id="manifest-category"><option>Personnel</option><option>Confiance</option><option>Carrière</option><option>Finances</option><option>Bien-être</option><option>Relations</option></select><div class="journal-actions"><button type="submit" class="btn-add" id="manifest-affirm-submit">Ajouter mon affirmation</button><button type="button" class="finance-secondary" id="manifest-affirm-cancel" hidden>Annuler</button></div></form></article>
+          <article class="finance-card"><span class="journal-kicker">02 / SCRIPTING</span><h2 id="manifest-page-heading">Mon futur, sur le papier.</h2><form id="manifest-page-form"><label for="manifest-date">Date</label><input id="manifest-date" type="date" min="1900-01-01" max="9998-12-31" required/><label for="manifest-intention">Mon intention du jour</label><textarea id="manifest-intention" maxlength="1000" placeholder="Aujourd’hui, je choisis de…"></textarea><label for="manifest-script">Ma vie idéale — exercice d’écriture</label><textarea id="manifest-script" maxlength="4000" placeholder="Imagine une journée dans la vie que tu souhaites construire…"></textarea><label for="manifest-action">Une action concrète à réaliser</label><textarea id="manifest-action" maxlength="1000" placeholder="Quel petit pas puis-je faire aujourd’hui ?"></textarea><div class="journal-actions"><button type="submit" class="btn-add" id="manifest-page-submit">Enregistrer ma page</button><button type="button" class="finance-secondary" id="manifest-page-cancel" hidden>Annuler</button></div><p class="plan-hint">Une page par date. L’écriture et la visualisation ne garantissent pas un résultat : elles servent à préciser tes objectifs.</p></form></article>
+        </div>
+        <article class="finance-card"><h2>Ma bibliothèque.</h2><div class="plan-pair"><div><label for="manifest-filter">Afficher</label><select id="manifest-filter"><option value="all">Toutes les affirmations</option><option value="favorites">Favorites</option></select></div><div><label for="manifest-search">Rechercher</label><input id="manifest-search" type="search" placeholder="Une phrase, un univers…"/></div></div><div id="manifest-affirm-list" class="manifest-list"></div></article>
+        <article class="finance-card"><h2>Mon historique.</h2><label for="manifest-page-search">Rechercher dans mes pages</label><input id="manifest-page-search" type="search" placeholder="Une intention, une date…"/><div id="manifest-page-list" class="manifest-list"></div></article>
+        <p class="plan-hint">Tes textes utilisent le stockage et la synchronisation habituels d’ORDR. Ils ne sont pas chiffrés de bout en bout.</p>
+      </section>
       <section id="bilan" hidden>
         <div class="finance-hero"><span class="journal-kicker">ORDR. — MONTHLY REVIEW</span><h2>Le chemin parcouru.</h2><p>Observe tes actions, pas seulement tes intentions.</p><div class="finance-metrics"><div><strong id="review-task-hero">0/0</strong><span>Tâches à échéance terminées</span></div><div><strong id="review-focus-hero">0 min</strong><span>Concentration</span></div><div><strong id="review-journal-hero">0</strong><span>Jours de journal</span></div></div></div>
         <div class="routine-nav"><button type="button" class="finance-secondary" id="review-prev" aria-label="Mois précédent">←</button><input id="review-month" type="month" aria-label="Mois du bilan" min="1900-01" max="9998-12" required/><button type="button" class="finance-secondary" id="review-next" aria-label="Mois suivant">→</button><button type="button" class="finance-secondary" id="review-today">Ce mois-ci</button></div>
@@ -993,6 +1038,8 @@
     ordr_routines: [],
     ordr_finance: [],
     ordr_challenges: [],
+    ordr_manifestation: [],
+    ordr_life_reset: [],
     ordr_settings: {
       name: '',
       color: 'mono',
@@ -1014,7 +1061,9 @@
   const challengeDurations = [30,60,90]
   const challengeDayIndex = date => Date.parse(date+'T00:00:00Z')/86400000
   const challengeDateAt = (start,offset) => new Date((challengeDayIndex(start)+offset)*86400000).toISOString().slice(0,10)
-  const optionalBackupKeys = ['ordr_journal','ordr_vision','ordr_planning','ordr_routines','ordr_finance','ordr_challenges']
+  const manifestCategories = ['Personnel','Confiance','Carrière','Finances','Bien-être','Relations']
+  const resetAreas = ['Santé et bien-être','Carrière et études','Finances','Relations','Développement personnel','Lifestyle'];
+  const optionalBackupKeys = ['ordr_journal','ordr_vision','ordr_planning','ordr_routines','ordr_finance','ordr_challenges','ordr_manifestation','ordr_life_reset']
   function validVisionImage(value) {
     return typeof value === 'string' && (value === '' || (value.length <= 110000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)))
   }
@@ -1047,7 +1096,9 @@
       }
       if (!Array.isArray(value)) return false
       if (key === 'ordr_finance' && value.length > 2500) return false
+      if (key === 'ordr_life_reset' && value.length > 1) return false
       if (key === 'ordr_challenges' && value.length > 100) return false
+      if (key === 'ordr_manifestation' && (value.length > 600 || value.filter(x => x?.kind === 'affirmation').length > 100 || value.filter(x => x?.kind === 'page').length > 500)) return false
       if (key === 'ordr_vision' && value.length > 12) return false
       if (key === 'ordr_planning' && value.length > 1000) return false
       if (key === 'ordr_routines' && (value.length > 40 || ['morning','evening'].some(type => value.filter(item => item?.type === type).length > 20))) return false
@@ -1072,6 +1123,15 @@
               Number.isFinite(item.progress) && item.progress >= 0 && item.progress <= 100
           case 'ordr_focus':
             return isDate(item.date) && [25, 50].includes(item.minutes) && isText(item.time)
+          case 'ordr_life_reset':
+            return item.id === 'life-reset' && isDate(item.start) && item.start >= '1900-01-01' && item.start <= '9998-12-31' &&
+              Array.isArray(item.goals) && item.goals.length === resetAreas.length && item.goals.every(g => isText(g) && g.length <= 500) && item.goals.some(g => g.trim()) &&
+              Array.isArray(item.weeks) && item.weeks.length === 13 && item.weeks.every(w => w && isText(w.action) && w.action.length <= 500 && typeof w.done === 'boolean' && (!w.done || !!w.action.trim())) &&
+              Array.isArray(item.days) && item.days.length <= 90 && new Set(item.days).size === item.days.length && item.days.every(d => Number.isInteger(d) && d >= 0 && d < 90);
+          case 'ordr_manifestation':
+            if (item.kind === 'affirmation') return typeof item.id === 'string' && item.id.startsWith('affirm:') && isText(item.text) && item.text.trim().length > 0 && item.text.length <= 500 && manifestCategories.includes(item.category) && typeof item.favorite === 'boolean';
+            if (item.kind === 'page') return isDate(item.date) && item.date >= '1900-01-01' && item.date <= '9998-12-31' && item.id === 'page:'+item.date && isText(item.intention) && item.intention.length <= 1000 && isText(item.script) && item.script.length <= 4000 && isText(item.action) && item.action.length <= 1000 && !!(item.intention.trim() || item.script.trim() || item.action.trim());
+            return false;
           case 'ordr_challenges':
             return isText(item.title) && item.title.trim().length > 0 && item.title.length <= 120 &&
               challengeCategories.includes(item.category) && challengeDurations.includes(item.duration) &&
@@ -2586,6 +2646,150 @@ function initOrdr(ordrStorage) {
   journalSearch.addEventListener('input',renderJournal)
   resetJournalForm()
 
+  // ORDR. — Manifestation
+  const m = name => document.getElementById('manifest-'+name)
+  let manifestItems = JSON.parse(ordrStorage.getItem('ordr_manifestation')) || []
+  let manifestAffirmEditing = null, manifestPageEditing = null
+  const manifestMessage = text => {m('message').textContent=text}
+  const manifestMatch = (text,query) => text.toLocaleLowerCase('fr').includes(query.trim().toLocaleLowerCase('fr'))
+  function resetManifestAffirm(){manifestAffirmEditing=null;m('affirm-form').reset();m('affirm-heading').textContent='Mes affirmations.';m('affirm-submit').textContent='Ajouter mon affirmation';m('affirm-cancel').hidden=true}
+  function resetManifestPage(){manifestPageEditing=null;m('page-form').reset();m('date').readOnly=false;m('date').value=getDateKey(new Date());m('page-heading').textContent='Mon futur, sur le papier.';m('page-submit').textContent='Enregistrer ma page';m('page-cancel').hidden=true}
+  function saveManifest(next){
+    try {ordrStorage.setItem('ordr_manifestation',JSON.stringify(next));manifestItems=next;renderManifest();return true}
+    catch (_) {manifestMessage('Enregistrement impossible. Conserve ton texte et vérifie le stockage et le statut du cloud.');return false}
+  }
+  function removeManifest(item){
+    if(!confirm('Supprimer définitivement cet élément de manifestation ?'))return;
+    if(saveManifest(manifestItems.filter(x=>x.id!==item.id))){if(manifestAffirmEditing===item.id)resetManifestAffirm();if(manifestPageEditing===item.id)resetManifestPage();manifestMessage('Élément supprimé. Consulte le statut du cloud.')}
+  }
+  function renderManifest(){
+    const affirm=manifestItems.filter(x=>x.kind==='affirmation'), pages=manifestItems.filter(x=>x.kind==='page'), favorites=affirm.filter(x=>x.favorite);
+    m('count').textContent=affirm.length;m('favorites').textContent=favorites.length;m('page-count').textContent=pages.length;
+    const pool=(favorites.length?favorites:affirm).slice().sort((a,b)=>a.id.localeCompare(b.id));
+    const day=Math.floor(Date.parse(getDateKey(new Date())+'T00:00:00Z')/86400000);
+    m('spotlight').textContent=pool.length?pool[((day%pool.length)+pool.length)%pool.length].text:'Crée ta première affirmation.';
+    const list=m('affirm-list');list.replaceChildren();
+    const visible=affirm.filter(x=>(m('filter').value!=='favorites'||x.favorite)&&manifestMatch(x.text+' '+x.category,m('search').value));
+    if(!visible.length)challengeEl(list,'p','Aucune affirmation à afficher.');
+    visible.slice().sort((a,b)=>Number(b.favorite)-Number(a.favorite)).forEach(item=>{
+      const card=challengeEl(list,'article','','journal-card');challengeEl(card,'span',item.category.toUpperCase()+(item.favorite?' · FAVORITE':''),'journal-meta');challengeEl(card,'h3',item.text);
+      const actions=challengeEl(card,'div','','journal-actions');
+      const favorite=challengeButton(actions,item.favorite?'Retirer des favorites':'Mettre en favorite',()=>{if(saveManifest(manifestItems.map(x=>x.id===item.id?{...x,favorite:!x.favorite}:x)))manifestMessage('Favoris mis à jour.')},'finance-secondary');favorite.setAttribute('aria-pressed',String(item.favorite));
+      challengeButton(actions,'Modifier',()=>{if(!confirm('Ouvrir cette affirmation ? Le brouillon non enregistré sera remplacé.'))return;resetManifestAffirm();manifestAffirmEditing=item.id;m('affirm-text').value=item.text;m('category').value=item.category;m('affirm-heading').textContent='Modifier mon affirmation.';m('affirm-submit').textContent='Enregistrer';m('affirm-cancel').hidden=false;m('affirm-text').focus()},'finance-secondary');
+      challengeButton(actions,'Supprimer',()=>removeManifest(item),'finance-secondary');
+    });
+    const history=m('page-list');history.replaceChildren();
+    const visiblePages=pages.filter(x=>manifestMatch([x.date,formatDate(x.date),x.intention,x.script,x.action].join(' '),m('page-search').value)).sort((a,b)=>b.date.localeCompare(a.date));
+    if(!visiblePages.length)challengeEl(history,'p','Aucune page à afficher.');
+    visiblePages.forEach(item=>{
+      const card=challengeEl(history,'article','','journal-card');challengeEl(card,'span','SCRIPTING · '+formatDate(item.date),'journal-meta');
+      for(const [label,value] of [['Mon intention',item.intention],['Ma vie idéale',item.script],['Mon action concrète',item.action]]){if(value){challengeEl(card,'h4',label);challengeEl(card,'p',value)}}
+      const actions=challengeEl(card,'div','','journal-actions');
+      challengeButton(actions,'Modifier',()=>{if(!confirm('Ouvrir cette page ? Le brouillon non enregistré sera remplacé.'))return;resetManifestPage();manifestPageEditing=item.id;m('date').value=item.date;m('date').readOnly=true;m('intention').value=item.intention;m('script').value=item.script;m('action').value=item.action;m('page-heading').textContent='Modifier ma page.';m('page-submit').textContent='Enregistrer';m('page-cancel').hidden=false;m('intention').focus()},'finance-secondary');
+      challengeButton(actions,'Supprimer',()=>removeManifest(item),'finance-secondary');
+    });
+  }
+  m('affirm-form').addEventListener('submit',e=>{
+    e.preventDefault();const text=m('affirm-text').value.trim(),category=m('category').value,old=manifestItems.find(x=>x.id===manifestAffirmEditing);
+    if(!text||text.length>500||!manifestCategories.includes(category)){manifestMessage('Vérifie le texte et l’univers.');return}
+    if(!old&&manifestItems.filter(x=>x.kind==='affirmation').length>=100){manifestMessage('Limite de 100 affirmations atteinte.');return}
+    const item={id:old?.id||'affirm:'+crypto.randomUUID(),kind:'affirmation',text,category,favorite:old?.favorite||false};
+    if(saveManifest([...manifestItems.filter(x=>x.id!==item.id),item])){resetManifestAffirm();m('filter').value='all';m('search').value='';renderManifest();manifestMessage('Affirmation enregistrée. Consulte le statut du cloud.')}
+  });
+  m('page-form').addEventListener('submit',e=>{
+    e.preventDefault();const date=m('date').value,intention=m('intention').value.trim(),script=m('script').value.trim(),action=m('action').value.trim(),id='page:'+date;
+    if(!date||date<'1900-01-01'||date>'9998-12-31'||!(intention||script||action)||intention.length>1000||script.length>4000||action.length>1000){manifestMessage('Choisis une date et renseigne au moins un champ.');return}
+    if(manifestPageEditing&&manifestPageEditing!==id){manifestMessage('La date d’une page existante reste fixe.');return}
+    if(!manifestPageEditing&&manifestItems.some(x=>x.id===id)){manifestMessage('Une page existe déjà pour cette date. Ouvre-la via Modifier dans ton historique.');return}
+    if(!manifestPageEditing&&manifestItems.filter(x=>x.kind==='page').length>=500){manifestMessage('Limite de 500 pages atteinte.');return}
+    const item={id,kind:'page',date,intention,script,action};
+    if(saveManifest([...manifestItems.filter(x=>x.id!==id),item])){resetManifestPage();m('page-search').value='';renderManifest();manifestMessage('Page enregistrée. Consulte le statut du cloud.')}
+  });
+  m('affirm-cancel').addEventListener('click',()=>{resetManifestAffirm();manifestMessage('Modification annulée.')});
+  m('page-cancel').addEventListener('click',()=>{resetManifestPage();manifestMessage('Modification annulée.')});
+  m('filter').addEventListener('change',renderManifest);m('search').addEventListener('input',renderManifest);m('page-search').addEventListener('input',renderManifest);
+  resetManifestAffirm();resetManifestPage();
+
+  // ORDR. — Life Reset
+  const lr = name => document.getElementById('reset-'+name);
+  let resetProgram = (JSON.parse(ordrStorage.getItem('ordr_life_reset')) || [])[0] || null;
+  const resetMessage = text => {lr('message').textContent=text};
+  const resetElapsed = () => resetProgram ? challengeDayIndex(getDateKey(new Date())) - challengeDayIndex(resetProgram.start) : -1;
+  function saveLifeReset(next) {
+    try {ordrStorage.setItem('ordr_life_reset',JSON.stringify(next ? [next] : []));resetProgram=next;return true}
+    catch (_) {resetMessage('Enregistrement impossible. Vérifie le stockage et le statut du cloud.');return false}
+  }
+  resetAreas.forEach((area,i)=>{
+    const field=challengeEl(lr('goal-fields'),'div');const label=challengeEl(field,'label',area);label.htmlFor='reset-goal-'+i;
+    const input=challengeEl(field,'textarea');input.id=label.htmlFor;input.maxLength=500;input.placeholder='Ce que je souhaite construire…';
+  });
+  function fillResetGoals(){
+    lr('start').value=resetProgram?.start || getDateKey(new Date());lr('start').readOnly=!!resetProgram;
+    resetAreas.forEach((_,i)=>lr('goal-'+i).value=resetProgram?.goals[i] || '');
+  }
+  function renderLifeResetStats(){
+    const elapsed=resetElapsed(),active=!!resetProgram;
+    lr('check-card').hidden=!active;lr('week-card').hidden=!active;lr('delete').hidden=!active;
+    lr('submit').textContent=active?'Enregistrer mes objectifs':'Créer mon programme';
+    lr('status').textContent=!active?'Construis ton programme, un pas à la fois.':elapsed<0?'Départ le '+formatDate(resetProgram.start):elapsed>=90?'Programme terminé. Prends le temps de faire ton bilan.':'Programme du '+formatDate(resetProgram.start)+' au '+formatDate(challengeDateAt(resetProgram.start,89));
+    lr('day').textContent=active?Math.max(0,Math.min(90,elapsed+1))+' / 90':'—';
+    lr('left').textContent=active?Math.max(0,Math.min(90,89-elapsed)):'—';
+    lr('score').textContent=(resetProgram?.days.length||0)+'/90';
+    if(!active)return;
+    lr('progress').value=resetProgram.days.length;
+    lr('check-label').textContent=resetProgram.days.length+' jours validés · '+Math.round(resetProgram.days.length/90*100)+' % du programme';
+    lr('today').disabled=elapsed<0||elapsed>=90;lr('today').textContent=resetProgram.days.includes(elapsed)?'Annuler la validation du jour':'Valider aujourd’hui';
+    lr('week-summary').textContent=resetProgram.weeks.filter(w=>w.done).length+' / 13 actions hebdomadaires réalisées';
+    const days=lr('days');days.replaceChildren();
+    for(let i=0;i<90;i++){
+      const button=challengeButton(days,String(i+1),()=>toggleResetDay(i));
+      button.setAttribute('aria-pressed',String(resetProgram.days.includes(i)));button.disabled=i>elapsed;
+      button.setAttribute('aria-label','Jour '+(i+1)+' — '+formatDate(challengeDateAt(resetProgram.start,i)));
+      if(i===elapsed)button.setAttribute('aria-current','date');
+    }
+  }
+  function toggleResetDay(i){
+    if(!resetProgram||i<0||i>=90||i>resetElapsed())return;
+    const days=resetProgram.days.includes(i)?resetProgram.days.filter(d=>d!==i):[...resetProgram.days,i].sort((a,b)=>a-b);
+    if(saveLifeReset({...resetProgram,days})){renderLifeResetStats();resetMessage('Progression enregistrée. Consulte le statut du cloud.');}
+  }
+  function renderResetWeeks(){
+    const grid=lr('weeks');grid.replaceChildren();if(!resetProgram)return;
+    resetProgram.weeks.forEach((week,i)=>{
+      const card=challengeEl(grid,'article','','journal-card');challengeEl(card,'span','SEMAINE '+(i+1),'journal-meta');
+      challengeEl(card,'h3',formatDate(challengeDateAt(resetProgram.start,i*7))+' — '+formatDate(challengeDateAt(resetProgram.start,Math.min(89,i*7+6))));
+      const label=challengeEl(card,'label','Mon action prioritaire');label.htmlFor='reset-week-action-'+i;
+      const input=challengeEl(card,'textarea');input.id=label.htmlFor;input.maxLength=500;input.value=week.action;input.placeholder='Une action concrète…';
+      const actions=challengeEl(card,'div','','journal-actions');
+      const done=challengeButton(actions,week.done?'Annuler la validation':'Marquer comme réalisée',()=>{
+        const current=resetProgram.weeks[i];if(input.value.trim()!==current.action){resetMessage('Enregistre cette action avant de la valider.');return;}
+        if(!current.action.trim()||i*7>resetElapsed()){resetMessage('Renseigne une action et attends le début de la semaine.');return;}
+        const weeks=resetProgram.weeks.map((w,j)=>j===i?{...w,done:!w.done}:w);
+        if(saveLifeReset({...resetProgram,weeks})){updateWeek();renderLifeResetStats();resetMessage('Action mise à jour.');}
+      },'finance-secondary');
+      function updateWeek(){const current=resetProgram.weeks[i];done.textContent=current.done?'Annuler la validation':'Marquer comme réalisée';done.setAttribute('aria-pressed',String(current.done));done.disabled=!current.action.trim()||i*7>resetElapsed();}
+      challengeButton(actions,'Enregistrer l’action',()=>{
+        const action=input.value.trim(),current=resetProgram.weeks[i];
+        if(action.length>500)return;
+        if(current.done&&action!==current.action&&!confirm('Modifier cette action annulera sa validation. Continuer ?'))return;
+        const weeks=resetProgram.weeks.map((w,j)=>j===i?{action,done:action===current.action&&current.done}:w);
+        if(saveLifeReset({...resetProgram,weeks})){input.value=action;updateWeek();renderLifeResetStats();resetMessage('Action enregistrée.');}
+      },'finance-secondary');
+      updateWeek();
+    });
+  }
+  function renderLifeReset(){renderLifeResetStats();}
+  lr('form').addEventListener('submit',e=>{
+    e.preventDefault();const start=lr('start').value,goals=resetAreas.map((_,i)=>lr('goal-'+i).value.trim());
+    if(!start||start<'1900-01-01'||start>'9998-12-31'||!goals.some(Boolean)||goals.some(g=>g.length>500)){resetMessage('Choisis une date et renseigne au moins un objectif.');return;}
+    if(resetProgram&&start!==resetProgram.start){resetMessage('La date de départ reste fixe.');return;}
+    const creating=!resetProgram,next=resetProgram?{...resetProgram,goals}:{id:'life-reset',start,goals,weeks:Array.from({length:13},()=>({action:'',done:false})),days:[]};
+    if(saveLifeReset(next)){fillResetGoals();renderLifeReset();if(creating)renderResetWeeks();resetMessage('Programme enregistré. Consulte le statut du cloud.');}
+  });
+  lr('delete').addEventListener('click',()=>{if(resetProgram&&confirm('Supprimer ce programme, ses objectifs, ses actions et ses validations ? Les autres rubriques ne seront pas modifiées.')&&saveLifeReset(null)){fillResetGoals();renderResetWeeks();renderLifeReset();resetMessage('Programme supprimé.');}});
+  lr('today').addEventListener('click',()=>toggleResetDay(resetElapsed()));
+  fillResetGoals();renderResetWeeks();renderLifeReset();
+
   // ORDR. — Gestion des notes
 
   let notes = JSON.parse(ordrStorage.getItem('ordr_notes')) || []
@@ -2878,7 +3082,9 @@ function initOrdr(ordrStorage) {
     routines: ['Mes routines.', 'Des rituels pour mieux vivre chaque journée.'],
     finance: ['Mon budget.', 'Comprendre. Planifier. Épargner.'],
     challenges: ['Mes challenges.', 'Un jour à la fois. Deviens ta propre priorité.'],
-    bilan: ['Mon bilan mensuel.', 'Observer. Comprendre. Continuer.']
+    bilan: ['Mon bilan mensuel.', 'Observer. Comprendre. Continuer.'],
+    manifestation: ['Manifestation.', 'Imaginer. Écrire. Agir.'],
+    'life-reset': ['Life Reset — 90 jours.', 'Construis ta prochaine version.']
   }
 
   function navigateTo (page) {
@@ -2929,6 +3135,8 @@ function initOrdr(ordrStorage) {
     if (page === 'finance') renderFinance()
     if (page === 'challenges') renderChallenges()
     if (page === 'bilan') renderReview()
+    if (page === 'manifestation') renderManifest()
+    if (page === 'life-reset') renderLifeReset()
     if (page === 'habitudes') renderHabits()
     if (page === 'concentration') renderFocusHistory()
     if (page === 'calendrier') renderCalendar()
@@ -3265,7 +3473,7 @@ function initOrdr(ordrStorage) {
       }
 
       const confirmed = confirm(
-        'Remplacer toutes tes données actuelles par cette sauvegarde ? ' + (optionalBackupKeys.some(key => !Object.hasOwn(backup.data,key)) ? 'Cette ancienne sauvegarde peut ne pas contenir le journal, le Vision Board, le planning, les routines, le budget ou les challenges : les rubriques absentes seront vidées.' : '')
+        'Remplacer toutes tes données actuelles par cette sauvegarde ? ' + (optionalBackupKeys.some(key => !Object.hasOwn(backup.data,key)) ? 'Cette ancienne sauvegarde peut ne pas contenir le journal, le Vision Board, le planning, les routines, le budget, les challenges, la manifestation ou le Life Reset : les rubriques absentes seront vidées.' : '')
       )
 
       if (!confirmed) return
@@ -3579,6 +3787,9 @@ function initOrdr(ordrStorage) {
       if (routineFollowToday) selectRoutineDate(today)
       else renderRoutines()
       renderChallenges()
+      renderManifest()
+      renderLifeReset()
+      if(resetProgram)lr('weeks').querySelectorAll('button[aria-pressed]').forEach((b,i)=>{b.disabled=!resetProgram.weeks[i].action.trim()||i*7>resetElapsed();});
     }
     if (!document.getElementById('home-overview').hidden) renderHome()
     renderNotifications()
