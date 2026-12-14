@@ -244,6 +244,82 @@
       #reset-weeks .journal-card {margin:0;}
       #reset-message {min-height:1em;font-size:13px;color:var(--muted);}
       #life-reset progress {width:100%;}
+
+      /* ORDR. — Studio edition : mise en page, sans modification des données */
+      body {font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; -webkit-font-smoothing:antialiased;}
+      .sidebar {width:248px;padding:24px 18px;gap:0;scrollbar-width:thin;}
+      .sidebar-top {padding:8px 8px 20px;border-bottom:1px solid var(--border);}
+      .sidebar-top .logo {font-size:43px;letter-spacing:-4px;margin:0;}
+      .edition-label {display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin:9px 0 0;text-transform:uppercase;}
+      .sidebar .nav-title {font-size:10px;letter-spacing:1.55px;font-weight:650;margin:20px 10px 7px;}
+      .sidebar nav {gap:3px;}
+      .sidebar nav a {display:flex;align-items:center;gap:10px;padding:9px 10px;min-height:38px;border-radius:7px;line-height:1.3;font-size:13px;}
+      .nav-symbol {flex:0 0 19px;text-align:center;font-size:15px;line-height:1;color:inherit;}
+      .sidebar nav a:first-child:not(.active) {background:transparent;color:var(--text);}
+      .sidebar nav a:hover:not(.active) {background:var(--background);}
+      .sidebar nav a.active {background:var(--accent);color:var(--button-text);}
+      .sidebar-profile {margin:20px 0 0;border-radius:9px;}
+      .sidebar-footer {padding:24px 8px 8px;}
+      .container {margin-left:248px;max-width:1510px;padding:clamp(28px,4vw,65px);}
+      .container header {margin-bottom:28px;}
+      .header-top {padding-bottom:16px;border-bottom:1px solid var(--border);}
+      .container header h1 {font-size:clamp(40px,5.4vw,78px);font-weight:750;letter-spacing:-.06em;line-height:1.05;}
+      .container header > p {line-height:1.55;margin-top:8px;}
+      .cloud-line {margin:12px 0 25px;}
+      #home-date {font-size:10px;letter-spacing:1.7px;margin:0 0 14px;}
+      .home-summary {border-radius:12px;padding:clamp(24px,4vw,42px);margin-bottom:28px;position:relative;}
+      .home-summary > p {margin:0;color:#c4c4c4;}
+      .home-summary h2 {font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(36px,5.5vw,64px);letter-spacing:-.055em;line-height:1;margin:18px 0 30px;}
+      .home-summary-grid {gap:18px;}
+      .home-summary-grid > div {border-top:1px solid #494949;padding-top:15px;min-width:0;}
+      .home-summary-grid strong {font-variant-numeric:tabular-nums;font-size:clamp(24px,3vw,40px);overflow-wrap:anywhere;}
+      .home-summary-grid span {line-height:1.45;display:block;}
+      .studio-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;}
+      .studio-heading h2 {font-weight:650;letter-spacing:-.6px;font-size:23px;}
+      .studio-heading small {color:var(--muted);font-size:10px;letter-spacing:1.4px;}
+      .studio-shortcuts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:32px;}
+      .studio-shortcut {display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:120px;padding:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:9px;text-decoration:none;gap:18px;}
+      .studio-shortcut:hover {border-color:var(--muted);}
+      .studio-shortcut-top {display:flex;align-items:center;justify-content:space-between;font-size:18px;}
+      .studio-shortcut-top small {font-size:14px;color:var(--muted);}
+      .studio-shortcut strong {display:block;font-size:14px;line-height:1.3;}
+      .studio-shortcut .studio-caption {display:block;font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;}
+      .home-heading h2 {font-size:23px;font-weight:650;}
+      .home-widget,.stat-card {border-radius:9px;}
+      .stat-card {padding:18px;min-width:0;}
+      .stat-card span {line-height:1.4;}
+      .home-priority {border-radius:8px;}
+      .progress-section {border-radius:12px;}
+      :where(a,button,input,select,textarea):focus-visible {outline:2px solid var(--text);outline-offset:3px;}
+      .home-summary :focus-visible,.progress-section :focus-visible {outline-color:#fff;}
+      @media(min-width:701px) and (max-width:1000px) {
+        .sidebar {width:215px;padding:20px 12px;}.container {margin-left:215px;padding:28px;}
+        .studio-shortcuts,.home-summary-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+      }
+      @media(max-width:700px) {
+        .sidebar {position:relative;width:100%;padding:12px 16px;overflow:visible;}
+        .sidebar-top {border:0;padding:4px 0;}.sidebar-top .logo {font-size:35px;letter-spacing:-3px;}
+        .edition-label {font-size:8px;margin-top:5px;}
+        #mobile-menu-toggle {border-radius:8px;min-height:44px;}
+        .sidebar-menu {margin-top:10px;padding:0 0 6px;max-height:65vh;max-height:65dvh;overflow-y:auto;overscroll-behavior:contain;}
+        .sidebar .nav-title {margin:17px 4px 6px;}
+        .sidebar nav {grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}
+        .sidebar nav a {font-size:13px;min-height:44px;padding:9px 8px;gap:7px;}
+        .container {margin:0;padding:22px 16px max(30px,env(safe-area-inset-bottom));min-width:0;}
+        .container header h1 {font-size:clamp(36px,9vw,54px);letter-spacing:-.055em;}
+        .header-top {padding-bottom:12px;}.header-top > span {letter-spacing:1.5px;font-size:10px;}
+        .home-summary {padding:23px 18px;margin-bottom:24px;}.home-summary h2 {margin:15px 0 24px;}
+        .home-summary-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;}
+        .studio-shortcuts {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:26px;}
+        .studio-shortcut {min-height:112px;padding:13px;gap:12px;}
+        .studio-heading h2,.home-heading h2 {font-size:21px;}
+        .studio-heading small {font-size:9px;}
+        .stat-card {padding:15px;}.stat-card strong {font-size:30px;}
+        .container input:not([type=checkbox]):not([type=radio]):not([type=range]),.container select,.container textarea {font-size:16px;min-width:0;max-width:100%;}
+        .container > section {min-width:0;}
+      }
+      @media(max-width:350px) {.studio-shortcuts {grid-template-columns:1fr;}.studio-shortcut {min-height:85px;}}
+      @media(prefers-reduced-motion:reduce) {.studio-shortcut,.stat-card {transition:none;}}
     </style>
   </head>
   <body>
@@ -254,37 +330,47 @@
     </div>
     <aside class="sidebar" data-menu-open="false" hidden>
       <div class="sidebar-top">
-        <a href="#accueil" class="logo">ORDR.</a>
+        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">Studio edition / 3.1</span></div>
         <button id="mobile-menu-toggle" type="button" aria-controls="sidebar-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
       </div>
       <div class="sidebar-menu" id="sidebar-menu">
-      <p class="nav-title">ORGANISATION</p>
-
-      <nav>
-        <a href="#accueil">◈ Vue d'ensemble</a>
-        <a href="#taches">☷ Mes tâches</a>
-        <a href="#progression">◉ Progression</a>
-        <a href="#calendrier">▦ Calendrier</a>
-        <a href="#projets">▱ Mes projets</a>
-        <a href="#habitudes">↻ Habitudes</a>
+      <p class="nav-title">01 / ORGANISATION</p>
+      <nav aria-label="01 / ORGANISATION">
+        <a href="#accueil"><span class="nav-symbol" aria-hidden="true">◈</span><span>Vue d'ensemble</span></a>
+        <a href="#taches"><span class="nav-symbol" aria-hidden="true">☷</span><span>Mes tâches</span></a>
+        <a href="#planning"><span class="nav-symbol" aria-hidden="true">◷</span><span>Mon planning</span></a>
+        <a href="#calendrier"><span class="nav-symbol" aria-hidden="true">▦</span><span>Calendrier</span></a>
+        <a href="#projets"><span class="nav-symbol" aria-hidden="true">▱</span><span>Mes projets</span></a>
+        <a href="#concentration"><span class="nav-symbol" aria-hidden="true">◷</span><span>Concentration</span></a>
+        <a href="#notes"><span class="nav-symbol" aria-hidden="true">▤</span><span>Mes notes</span></a>
       </nav>
 
-      <p class="nav-title">DÉVELOPPEMENT</p>
+      <p class="nav-title">02 / DISCIPLINE</p>
+      <nav aria-label="02 / DISCIPLINE">
+        <a href="#habitudes"><span class="nav-symbol" aria-hidden="true">↻</span><span>Habitudes</span></a>
+        <a href="#routines"><span class="nav-symbol" aria-hidden="true">☼</span><span>Mes routines</span></a>
+        <a href="#objectifs"><span class="nav-symbol" aria-hidden="true">◎</span><span>Objectifs</span></a>
+        <a href="#challenges"><span class="nav-symbol" aria-hidden="true">◇</span><span>Mes challenges</span></a>
+        <a href="#life-reset"><span class="nav-symbol" aria-hidden="true">◎</span><span>Life Reset — 90 jours</span></a>
+      </nav>
 
-      <nav>
-        <a href="#objectifs">◎ Objectifs</a>
-        <a href="#concentration">◷ Concentration</a>
-        <a href="#notes">▤ Mes notes</a>
-        <a href="#journal">◇ Mon journal</a>
-        <a href="#vision">▧ Vision Board</a>
-        <a href="#planning">◷ Mon planning</a>
-        <a href="#routines">☼ Mes routines</a>
-        <a href="#finance">€ Mon budget</a>
-        <a href="#challenges">◇ Mes challenges</a>
-        <a href="#bilan">▥ Mon bilan mensuel</a>
-        <a href="#manifestation">✦ Manifestation</a>
-        <a href="#life-reset">◎ Life Reset — 90 jours</a>
-        <a href="#parametres">⚙ Paramètres</a>
+      <p class="nav-title">03 / INTROSPECTION</p>
+      <nav aria-label="03 / INTROSPECTION">
+        <a href="#journal"><span class="nav-symbol" aria-hidden="true">◇</span><span>Mon journal</span></a>
+        <a href="#vision"><span class="nav-symbol" aria-hidden="true">▧</span><span>Vision Board</span></a>
+        <a href="#manifestation"><span class="nav-symbol" aria-hidden="true">✦</span><span>Manifestation</span></a>
+      </nav>
+
+      <p class="nav-title">04 / BILANS & FINANCES</p>
+      <nav aria-label="04 / BILANS &amp; FINANCES">
+        <a href="#progression"><span class="nav-symbol" aria-hidden="true">◉</span><span>Progression</span></a>
+        <a href="#bilan"><span class="nav-symbol" aria-hidden="true">▥</span><span>Mon bilan mensuel</span></a>
+        <a href="#finance"><span class="nav-symbol" aria-hidden="true">€</span><span>Mon budget</span></a>
+      </nav>
+
+      <p class="nav-title">05 / MON COMPTE</p>
+      <nav aria-label="05 / MON COMPTE">
+        <a href="#parametres"><span class="nav-symbol" aria-hidden="true">⚙</span><span>Paramètres</span></a>
       </nav>
 
       <a class="sidebar-profile" href="#parametres">
@@ -375,6 +461,14 @@
               <span>Concentration</span>
             </div>
           </div>
+        </div>
+
+        <div class="studio-heading"><h2>Mon espace, en un clic.</h2><small>ACCÈS RAPIDE</small></div>
+        <div class="studio-shortcuts" aria-label="Accès rapides">
+          <a class="studio-shortcut" href="#planning"><span class="studio-shortcut-top"><span aria-hidden="true">◷</span><small aria-hidden="true">↗</small></span><span><strong>Planning</strong><span class="studio-caption">Organiser ma journée</span></span></a>
+          <a class="studio-shortcut" href="#journal"><span class="studio-shortcut-top"><span aria-hidden="true">◇</span><small aria-hidden="true">↗</small></span><span><strong>Journal</strong><span class="studio-caption">Prendre du recul</span></span></a>
+          <a class="studio-shortcut" href="#routines"><span class="studio-shortcut-top"><span aria-hidden="true">☼</span><small aria-hidden="true">↗</small></span><span><strong>Routines</strong><span class="studio-caption">Cultiver ma discipline</span></span></a>
+          <a class="studio-shortcut" href="#finance"><span class="studio-shortcut-top"><span aria-hidden="true">€</span><small aria-hidden="true">↗</small></span><span><strong>Budget</strong><span class="studio-caption">Suivre mes finances</span></span></a>
         </div>
 
         <div class="home-heading">
