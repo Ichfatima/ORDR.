@@ -320,6 +320,63 @@
       }
       @media(max-width:350px) {.studio-shortcuts {grid-template-columns:1fr;}.studio-shortcut {min-height:85px;}}
       @media(prefers-reduced-motion:reduce) {.studio-shortcut,.stat-card {transition:none;}}
+      /* ORDR. 3.2 — Customization */
+      body[data-accent="mono"], .appearance-preview[data-accent="mono"] { --background:#f5f5f3; --surface:#ffffff; --text:#171717; --muted:#666666; --border:#e4e4e0; --accent:#171717; --button-text:#ffffff; --custom-hero:#171717; }
+      body.dark-mode[data-accent="mono"], .appearance-preview.dark-mode[data-accent="mono"] { --background:#111111; --surface:#1c1c1c; --text:#f2f2f2; --muted:#aaaaaa; --border:#333333; --accent:#eeeeee; --button-text:#111111; --custom-hero:#171717; }
+      body[data-accent="green"], .appearance-preview[data-accent="green"] { --background:#eef1eb; --surface:#fbfcf8; --text:#25342b; --muted:#53665a; --border:#d5ded3; --accent:#496d56; --button-text:#ffffff; --custom-hero:#273e31; }
+      body.dark-mode[data-accent="green"], .appearance-preview.dark-mode[data-accent="green"] { --background:#151e19; --surface:#202c24; --text:#e9f1ea; --muted:#b2c2b6; --border:#39493e; --accent:#a6c8af; --button-text:#14221a; --custom-hero:#273e31; }
+      body[data-accent="wine"], .appearance-preview[data-accent="wine"] { --background:#f6eff0; --surface:#fffbfc; --text:#39232a; --muted:#78545f; --border:#ead9dd; --accent:#782f46; --button-text:#ffffff; --custom-hero:#512334; }
+      body.dark-mode[data-accent="wine"], .appearance-preview.dark-mode[data-accent="wine"] { --background:#23191d; --surface:#302228; --text:#faedf1; --muted:#d2b1bd; --border:#503641; --accent:#e6a9bc; --button-text:#301520; --custom-hero:#512334; }
+      body[data-accent="blue"], .appearance-preview[data-accent="blue"] { --background:#edf1f6; --surface:#fafcff; --text:#25344b; --muted:#52647b; --border:#d5deea; --accent:#49658e; --button-text:#ffffff; --custom-hero:#293e5b; }
+      body.dark-mode[data-accent="blue"], .appearance-preview.dark-mode[data-accent="blue"] { --background:#151c28; --surface:#202b3b; --text:#edf3fb; --muted:#aebed4; --border:#35465d; --accent:#adc5e6; --button-text:#182437; --custom-hero:#293e5b; }
+      body[data-accent="purple"], .appearance-preview[data-accent="purple"] { --background:#f2eff7; --surface:#fdfbff; --text:#382e49; --muted:#6c5a80; --border:#e3daee; --accent:#71588f; --button-text:#ffffff; --custom-hero:#47365c; }
+      body.dark-mode[data-accent="purple"], .appearance-preview.dark-mode[data-accent="purple"] { --background:#1f1929; --surface:#2b2337; --text:#f4eefa; --muted:#c5b5d8; --border:#473b59; --accent:#c5afe6; --button-text:#291d3a; --custom-hero:#47365c; }
+      body[data-accent] :is(.home-summary,.progress-section,.journal-hero,.vision-hero,.plan-hero,.routine-hero,.finance-hero) {background:var(--custom-hero,#171717);}
+      .appearance-preview {background:var(--background);color:var(--text);border:1px solid var(--border);padding:16px;border-radius:12px;display:grid;gap:12px;min-width:0;}
+      .appearance-preview .preview-kicker {color:var(--muted);font-size:10px;letter-spacing:1.6px;}
+      .appearance-preview .preview-title {font-family:Georgia,serif;font-size:26px;line-height:1.1;font-weight:400;}
+      .appearance-preview .preview-hero {background:var(--custom-hero,#171717);color:white;padding:16px;border-radius:9px;display:grid;gap:8px;}
+      .appearance-preview .preview-hero span {font-size:12px;color:#e4e4e4;}
+      .appearance-preview .preview-row {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+      .appearance-preview .preview-card {background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px;flex:1;min-width:0;font-size:13px;}
+      .appearance-preview .preview-chip {background:var(--accent);color:var(--button-text);border-radius:7px;padding:10px 14px;font-size:12px;}
+      .appearance-preview .preview-swatches {display:flex;gap:6px;}
+      .appearance-preview .preview-swatches span {width:23px;height:23px;border:1px solid var(--border);border-radius:50%;}
+      .appearance-preview[data-density="compact"] {padding:10px;gap:7px;}
+      .appearance-preview[data-density="compact"] :is(.preview-card,.preview-hero) {padding:8px;}
+      .appearance-preview[data-shape="soft"] :is(.preview-card,.preview-hero,.preview-chip) {border-radius:20px;}
+      .appearance-preview[data-shape="sharp"] :is(.preview-card,.preview-hero,.preview-chip) {border-radius:2px;}
+      body[data-density="compact"] .container header {margin-bottom:18px;}
+      body[data-density="compact"] :is(.home-summary,.journal-hero,.vision-hero,.plan-hero,.routine-hero,.finance-hero) {padding:20px;margin-bottom:16px;}
+      body[data-density="compact"] :is(.studio-shortcut,.stat-card,.home-widget,.home-priority) {padding:12px;}
+      body[data-density="compact"] .studio-shortcuts {gap:7px;margin-bottom:20px;}
+      body[data-density="compact"] .studio-shortcut {min-height:90px;gap:8px;}
+      body[data-density="compact"] .sidebar nav a {padding-block:6px;}
+      body[data-shape="soft"] :is(.studio-shortcut,.stat-card,.home-widget,.home-priority,.home-summary,.journal-hero,.vision-hero,.plan-hero,.routine-hero,.finance-hero,.progress-section,.settings-about,.backup-card) {border-radius:22px;}
+      body[data-shape="sharp"] :is(.studio-shortcut,.stat-card,.home-widget,.home-priority,.home-summary,.journal-hero,.vision-hero,.plan-hero,.routine-hero,.finance-hero,.progress-section,.settings-about,.backup-card) {border-radius:2px;}
+      @media(max-width:700px) {body[data-density="compact"] .sidebar nav a {min-height:44px;} .appearance-preview .preview-title {font-size:23px;}}
+      /* ORDR. 3.3 — My Dashboard */
+      .dashboard-tools {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+      .dashboard-tools #home-date {margin:0;}
+      .dashboard-tools button,.dashboard-editor button {background:var(--surface);color:var(--text);border:1px solid var(--border);padding:10px 14px;min-height:44px;font-size:12px;}
+      .dashboard-editor {background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:22px;}
+      .dashboard-editor h2 {font-size:21px;margin:0 0 7px;}
+      .dashboard-editor p {color:var(--muted);font-size:13px;line-height:1.55;}
+      .dashboard-editor ol {list-style:none;padding:0;margin:16px 0;display:grid;gap:7px;}
+      .dashboard-editor li {display:flex;align-items:center;gap:8px;justify-content:space-between;border:1px solid var(--border);border-radius:8px;padding:8px;}
+      .dashboard-editor label {display:flex;align-items:center;gap:10px;flex:1;min-width:0;font-size:13px;cursor:pointer;overflow-wrap:anywhere;}
+      .dashboard-editor input[type=checkbox] {width:20px;height:20px;min-width:20px;margin:0;accent-color:var(--accent);}
+      .dashboard-editor .dashboard-move {display:flex;gap:5px;flex:none;}
+      .dashboard-editor .dashboard-move button {padding:8px;width:44px;}
+      .dashboard-editor button:disabled {opacity:.4;cursor:not-allowed;}
+      .dashboard-editor-actions {display:flex;flex-wrap:wrap;gap:8px;}
+      .dashboard-editor #dashboard-save {background:var(--accent);color:var(--button-text);}
+      #dashboard-feedback {font-size:12px;color:var(--muted);margin:8px 0;}
+      #home-priority-widget {margin-bottom:20px;}
+      #home-habit-widget .home-widgets {margin:0 0 24px;}
+      body[data-shape="soft"] .dashboard-editor {border-radius:22px;}
+      body[data-shape="sharp"] .dashboard-editor {border-radius:2px;}
+      @media(max-width:700px) {.dashboard-editor {padding:12px;}.dashboard-editor-actions button {flex:1 1 auto;}}
     </style>
   </head>
   <body>
@@ -330,7 +387,7 @@
     </div>
     <aside class="sidebar" data-menu-open="false" hidden>
       <div class="sidebar-top">
-        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">Studio edition / 3.1</span></div>
+        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">My Dashboard / 3.3</span></div>
         <button id="mobile-menu-toggle" type="button" aria-controls="sidebar-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
       </div>
       <div class="sidebar-menu" id="sidebar-menu">
@@ -433,8 +490,17 @@
       </header>
 
       <section id="home-overview">
-        <p id="home-date"></p>
-
+        <div class="dashboard-tools"><p id="home-date"></p><button id="dashboard-customize" type="button" aria-expanded="false" aria-controls="dashboard-editor">Personnaliser mon accueil</button></div>
+        <div id="dashboard-editor" class="dashboard-editor" hidden>
+          <h2>Mon tableau de bord.</h2>
+          <p>Choisis les blocs à afficher et leur ordre. Les rubriques et leurs données restent disponibles dans le menu.</p>
+          <ol id="dashboard-widget-list" aria-label="Ordre des blocs d’accueil"></ol>
+          <div class="dashboard-editor-actions"><button id="dashboard-save" type="button">Enregistrer</button><button id="dashboard-reset" type="button">Ordre d’origine</button><button id="dashboard-cancel" type="button">Annuler</button></div>
+        </div>
+        <p id="dashboard-feedback" role="status" hidden></p>
+        <p id="dashboard-empty" hidden>Aucun bloc affiché. Personnalise ton accueil pour en réactiver.</p>
+      </section>
+      <section id="home-summary-widget" data-home-widget="summary" aria-label="Résumé du jour">
         <div class="home-summary">
           <p>TA JOURNÉE EN UN COUP D'ŒIL</p>
 
@@ -463,6 +529,8 @@
           </div>
         </div>
 
+      </section>
+      <section id="home-shortcut-widget" data-home-widget="shortcuts" aria-label="Accès rapides">
         <div class="studio-heading"><h2>Mon espace, en un clic.</h2><small>ACCÈS RAPIDE</small></div>
         <div class="studio-shortcuts" aria-label="Accès rapides">
           <a class="studio-shortcut" href="#planning"><span class="studio-shortcut-top"><span aria-hidden="true">◷</span><small aria-hidden="true">↗</small></span><span><strong>Planning</strong><span class="studio-caption">Organiser ma journée</span></span></a>
@@ -471,12 +539,16 @@
           <a class="studio-shortcut" href="#finance"><span class="studio-shortcut-top"><span aria-hidden="true">€</span><small aria-hidden="true">↗</small></span><span><strong>Budget</strong><span class="studio-caption">Suivre mes finances</span></span></a>
         </div>
 
+      </section>
+      <section id="home-priority-widget" data-home-widget="priorities" aria-label="Priorités du jour">
         <div class="home-heading">
           <h2>Priorités du jour.</h2>
         </div>
 
         <div id="home-priorities"></div>
 
+      </section>
+      <section id="home-habit-widget" data-home-widget="habits" aria-label="Habitudes et objectifs">
         <div class="home-widgets">
           <article class="home-widget">
             <span>Mes habitudes</span>
@@ -500,7 +572,7 @@
         </div>
       </section>
 
-      <section class="dashboard">
+      <section class="dashboard" data-home-widget="tasks" aria-label="Statistiques des tâches">
         <div class="stat-card">
           <span>Total des tâches</span>
           <strong id="stat-total">0</strong>
@@ -522,7 +594,7 @@
         </div>
       </section>
 
-      <section class="progress-section" id="progression">
+      <section class="progress-section" id="progression" data-home-widget="progress" aria-label="Progression générale">
         <div class="progress-header">
           <h2>Ma progression</h2>
           <span id="progress-percent">0%</span>
@@ -1004,15 +1076,33 @@
               <option value="dark">Sombre</option>
             </select>
 
-            <label for="settings-color"> Couleur de l'interface </label>
-
+            <label for="settings-color">Univers esthétique</label>
             <select id="settings-color">
-              <option value="mono">Monochrome</option>
-              <option value="green">Vert sauge</option>
-              <option value="wine">Bordeaux</option>
-              <option value="blue">Bleu ardoise</option>
-              <option value="purple">Lavande</option>
+              <option value="mono">Studio Noir — monochrome</option>
+              <option value="green">Sage Archive — vert sauge</option>
+              <option value="wine">Bordeaux Editorial — bordeaux</option>
+              <option value="blue">Blue Hour — bleu ardoise</option>
+              <option value="purple">Soft Lavender — lavande</option>
             </select>
+            <label for="settings-density">Densité de l’interface</label>
+            <select id="settings-density">
+              <option value="comfortable">Aérée — Studio</option>
+              <option value="compact">Compacte</option>
+            </select>
+            <label for="settings-shape">Forme des cartes</label>
+            <select id="settings-shape">
+              <option value="studio">Studio — arrondis discrets</option>
+              <option value="soft">Soft — arrondis généreux</option>
+              <option value="sharp">Archive — angles nets</option>
+            </select>
+            <div id="appearance-preview" class="appearance-preview" aria-label="Aperçu de l’apparence" data-accent="mono">
+              <div class="preview-kicker">APERÇU / ORDR. STUDIO</div>
+              <div class="preview-title">Mon espace.</div>
+              <div class="preview-hero"><strong>Aujourd’hui.</strong><span>Moins de chaos. Plus de maîtrise.</span></div>
+              <div class="preview-row"><div class="preview-card">Mes priorités.</div><span class="preview-chip">Continuer</span></div>
+              <div class="preview-swatches" aria-hidden="true"><span style="background:var(--background)"></span><span style="background:var(--surface)"></span><span style="background:var(--text)"></span><span style="background:var(--accent)"></span></div>
+            </div>
+            <p class="profile-hint">L’aperçu change immédiatement. Enregistre tes préférences pour appliquer les réglages à ton espace.</p>
           </div>
 
           <div class="settings-group">
@@ -1119,6 +1209,16 @@
     </template>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+  const dashboardWidgets = Object.freeze({summary:'Résumé du jour',shortcuts:'Accès rapides',priorities:'Priorités du jour',habits:'Habitudes et objectifs',tasks:'Statistiques des tâches',progress:'Progression générale'})
+  const dashboardKeys = Object.keys(dashboardWidgets)
+  const defaultDashboard = () => ({order:[...dashboardKeys],hidden:[]})
+  function validDashboard(value) {
+    return !!value && !Array.isArray(value) && typeof value === 'object' &&
+      Array.isArray(value.order) && value.order.length === dashboardKeys.length &&
+      new Set(value.order).size === dashboardKeys.length && value.order.every(key => dashboardKeys.includes(key)) &&
+      Array.isArray(value.hidden) && value.hidden.length <= dashboardKeys.length &&
+      new Set(value.hidden).size === value.hidden.length && value.hidden.every(key => dashboardKeys.includes(key))
+  }
   const backupDefaults = {
     pro_todos: [],
     ordr_projects: [],
@@ -1186,7 +1286,10 @@
       if (key === 'ordr_settings') {
         return !!value && isText(value.name) &&
           ['mono', 'green', 'wine', 'blue', 'purple'].includes(value.color) &&
-          ['25', '50'].includes(value.focus)
+          ['25', '50'].includes(value.focus) &&
+          (value.density === undefined || ['comfortable','compact'].includes(value.density)) &&
+          (value.shape === undefined || ['studio','soft','sharp'].includes(value.shape)) &&
+          (value.dashboard === undefined || validDashboard(value.dashboard))
       }
       if (!Array.isArray(value)) return false
       if (key === 'ordr_finance' && value.length > 2500) return false
@@ -3193,9 +3296,7 @@ function initOrdr(ordrStorage) {
     if (page === 'accueil') {
       document.getElementById('home-overview').hidden = false
 
-      dashboardSection.hidden = false
-
-      document.getElementById('progression').hidden = false
+      applyDashboardLayout()
     } else {
       const section = document.getElementById(page)
 
@@ -3204,6 +3305,7 @@ function initOrdr(ordrStorage) {
       }
     }
 
+    if (page !== 'accueil') closeDashboardEditor(false)
     pageTitle.textContent = pageInformation[page][0]
 
     pageDescription.textContent = pageInformation[page][1]
@@ -3419,8 +3521,73 @@ function initOrdr(ordrStorage) {
     name: '',
     color: 'mono',
     focus: '25',
+    density: 'comfortable',
+    shape: 'studio',
     ...JSON.parse(ordrStorage.getItem('ordr_settings') || '{}')
   }
+
+  // ORDR. — Personnalisation de l’accueil (aucune suppression de données)
+  const dashboardEditor = document.getElementById('dashboard-editor')
+  const dashboardToggle = document.getElementById('dashboard-customize')
+  const dashboardList = document.getElementById('dashboard-widget-list')
+  const dashboardFeedback = document.getElementById('dashboard-feedback')
+  const dashboardNodes = new Map(Array.from(document.querySelectorAll('[data-home-widget]'),node=>[node.dataset.homeWidget,node]))
+  let dashboardDraft = null
+  function currentDashboard() {
+    return validDashboard(ordrSettings.dashboard) ? structuredClone(ordrSettings.dashboard) : defaultDashboard()
+  }
+  function applyDashboardLayout() {
+    const config=currentDashboard()
+    let anchor=document.getElementById('home-overview')
+    for (const key of config.order) {
+      const node=dashboardNodes.get(key)
+      anchor.after(node)
+      node.hidden=config.hidden.includes(key)
+      anchor=node
+    }
+    document.getElementById('dashboard-empty').hidden=config.hidden.length!==dashboardKeys.length
+  }
+  function closeDashboardEditor(restoreFocus=true) {
+    dashboardDraft=null;dashboardEditor.hidden=true;dashboardToggle.setAttribute('aria-expanded','false')
+    if(restoreFocus)dashboardToggle.focus({preventScroll:true})
+  }
+  function renderDashboardEditor(focusKey=null,focusDirection=null) {
+    dashboardList.replaceChildren()
+    dashboardDraft.order.forEach((key,index)=>{
+      const row=document.createElement('li'),label=document.createElement('label'),check=document.createElement('input')
+      check.type='checkbox';check.checked=!dashboardDraft.hidden.includes(key)
+      check.addEventListener('change',()=>{
+        dashboardDraft.hidden=dashboardDraft.hidden.filter(item=>item!==key)
+        if(!check.checked)dashboardDraft.hidden.push(key)
+      })
+      label.append(check,document.createTextNode(dashboardWidgets[key]));row.append(label)
+      const controls=document.createElement('div');controls.className='dashboard-move'
+      for(const delta of [-1,1]){
+        const button=document.createElement('button');button.type='button';button.textContent=delta<0?'↑':'↓'
+        button.setAttribute('aria-label',(delta<0?'Monter ':'Descendre ')+dashboardWidgets[key]);button.disabled=index+delta<0||index+delta>=dashboardDraft.order.length
+        button.dataset.key=key;button.dataset.direction=String(delta)
+        button.addEventListener('click',()=>{
+          const next=index+delta;[dashboardDraft.order[index],dashboardDraft.order[next]]=[dashboardDraft.order[next],dashboardDraft.order[index]]
+          renderDashboardEditor(key,delta)
+        });controls.append(button)
+      }
+      row.append(controls);dashboardList.append(row)
+    })
+    if(focusKey){const buttons=Array.from(dashboardList.querySelectorAll('button')).filter(b=>b.dataset.key===focusKey&&!b.disabled);(buttons.find(b=>b.dataset.direction===String(focusDirection))||buttons[0])?.focus()}
+  }
+  dashboardToggle.addEventListener('click',()=>{
+    if(!dashboardEditor.hidden){closeDashboardEditor();return}
+    dashboardDraft=currentDashboard();dashboardFeedback.hidden=true;renderDashboardEditor();dashboardEditor.hidden=false;dashboardToggle.setAttribute('aria-expanded','true');dashboardList.querySelector('input')?.focus()
+  })
+  document.getElementById('dashboard-cancel').addEventListener('click',()=>closeDashboardEditor())
+  document.getElementById('dashboard-reset').addEventListener('click',()=>{dashboardDraft=defaultDashboard();renderDashboardEditor()})
+  document.getElementById('dashboard-save').addEventListener('click',()=>{
+    if(!validDashboard(dashboardDraft))return
+    const next={...ordrSettings,dashboard:structuredClone(dashboardDraft)}
+    try{ordrStorage.setItem('ordr_settings',JSON.stringify(next));ordrSettings=next;applyDashboardLayout();closeDashboardEditor();dashboardFeedback.textContent='✓ Tableau de bord enregistré.'}
+    catch(_){dashboardFeedback.textContent='Impossible d’enregistrer. Tes préférences précédentes sont conservées.'}
+    dashboardFeedback.hidden=false
+  })
 
   function renderProfile () {
     const name = ordrSettings.name.trim()
@@ -3441,17 +3608,37 @@ function initOrdr(ordrStorage) {
     const settingsTheme = document.getElementById('settings-theme')
 
     const settingsFocus = document.getElementById('settings-focus')
+    const settingsDensity = document.getElementById('settings-density')
+    const settingsShape = document.getElementById('settings-shape')
+    const preview = document.getElementById('appearance-preview')
+    function applyAppearance () {
+      document.body.dataset.accent = ordrSettings.color
+      document.body.dataset.density = ordrSettings.density
+      document.body.dataset.shape = ordrSettings.shape
+    }
+    function updateAppearancePreview () {
+      preview.dataset.accent = settingsColor.value
+      preview.dataset.density = settingsDensity.value
+      preview.dataset.shape = settingsShape.value
+      preview.classList.toggle('dark-mode', settingsTheme.value === 'dark')
+    }
+    for (const control of [settingsColor, settingsTheme, settingsDensity, settingsShape]) {
+      control.addEventListener('change', updateAppearancePreview)
+    }
 
     settingsName.value = ordrSettings.name
     renderProfile()
     settingsColor.value = ordrSettings.color
     settingsFocus.value = ordrSettings.focus
-
-    document.body.dataset.accent = ordrSettings.color
+    settingsDensity.value = ordrSettings.density
+    settingsShape.value = ordrSettings.shape
+    applyAppearance()
 
     settingsTheme.value = document.body.classList.contains('dark-mode')
       ? 'dark'
       : 'light'
+
+    updateAppearancePreview()
 
     const defaultFocus = document.querySelector(
       `.focus-mode[data-minutes="${ordrSettings.focus}"]`
@@ -3465,6 +3652,7 @@ function initOrdr(ordrStorage) {
       settingsTheme.value = document.body.classList.contains('dark-mode')
         ? 'dark'
         : 'light'
+      updateAppearancePreview()
     })
 
     settingsForm.addEventListener('submit', event => {
@@ -3479,15 +3667,19 @@ function initOrdr(ordrStorage) {
       }
 
       ordrSettings = {
+        ...ordrSettings,
         name: settingsName.value.trim(),
         color: settingsColor.value,
-        focus: settingsFocus.value
+        focus: settingsFocus.value,
+        density: settingsDensity.value,
+        shape: settingsShape.value
       }
 
       ordrStorage.setItem('ordr_settings', JSON.stringify(ordrSettings))
       renderProfile()
 
-      document.body.dataset.accent = ordrSettings.color
+      applyAppearance()
+      updateAppearancePreview()
 
       document.getElementById('settings-message').textContent =
         '✓ Préférences enregistrées.'
