@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f5f3">
-  <title>ORDR. — Connexion</title>
+  <title>VYRH. — Connexion</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -49,7 +49,7 @@
 </head>
 <body>
   <main>
-    <header><div class="logo">ORDR.</div><p class="signature">Moins de chaos. Plus de maîtrise.</p></header>
+    <header><div class="logo">VYRH.</div><p class="signature">Moins de chaos. Plus de maîtrise.</p></header>
     <section class="panel" aria-labelledby="heading">
       <h1 id="heading">Bienvenue.</h1>
       <p class="muted" id="intro">Retrouve ton espace personnel.</p>
@@ -76,7 +76,7 @@
     </section>
     <footer>
       <p class="legal-links"><a href="confidentialite.html">Confidentialité</a> · <a href="conditions.html">CGU et mentions légales</a></p>
-      ORDR. © 2026 — Version 2.0 — bêta
+      VYRH. © 2026 — Version 3.7 — bêta
     </footer>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -84,7 +84,7 @@
     // Configuration publique du projet Supabase.
     const SUPABASE_URL = 'https://asbxkuyhwcfpkqozviyw.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_zytVwPb2tsSzXXY5_OocEw_-QpBZ50X';
-    const REDIRECT_URL = 'https://ichfatima.github.io/ORDR./login.html';
+    const REDIRECT_URL = new URL('./login.html', window.location.href).href;
 
     const byId = id => document.getElementById(id);
     const form = byId('auth-form');
