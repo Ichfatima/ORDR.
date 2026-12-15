@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>ORDR. — Mon espace</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -405,6 +405,27 @@
       #intelligence input,#intelligence select {min-width:0;width:100%;font-size:16px;}
       #intelligence .intel-links {display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;}
       #intelligence .intel-links a {color:var(--text);text-decoration:underline;}
+
+      /* ORDR. 3.6 — Mobile Edition */
+      #ordr-mobile-nav {display:none;}
+      @media(max-width:700px) {
+        html {scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom, 0px));}
+        .sidebar {padding-top:calc(12px + env(safe-area-inset-top, 0px));padding-left:max(16px,env(safe-area-inset-left, 0px));padding-right:max(16px,env(safe-area-inset-right, 0px));}
+        .container {padding-left:max(16px,env(safe-area-inset-left, 0px));padding-right:max(16px,env(safe-area-inset-right, 0px));padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px));}
+        .header-top {flex-wrap:wrap;}
+        .header-actions {margin-left:auto;max-width:100%;}
+        #ordr-mobile-nav {position:fixed;z-index:90;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;box-sizing:border-box;padding:6px max(6px,env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px,env(safe-area-inset-left, 0px));background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -6px 24px #0000000c;}
+        #ordr-mobile-nav :is(a,button) {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:54px;margin:0;padding:5px 1px;border:0;border-radius:8px;background:transparent;color:var(--text);text-decoration:none;font:inherit;font-size:10px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:none;}
+        #ordr-mobile-nav svg {display:block;width:21px;height:21px;flex:none;}
+        #ordr-mobile-nav :is(a[aria-current="page"],button[aria-expanded="true"],button[data-current="true"]) {background:var(--accent);color:var(--button-text);}
+        #ordr-mobile-nav :is(a,button):focus-visible {outline:2px solid var(--text);outline-offset:1px;}
+        .container :is(input,textarea,select) {scroll-margin-bottom:96px;}
+        .container :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]),textarea,select) {font-size:16px;max-width:100%;}
+        .container :is(button,input[type=submit],input[type=button]) {min-height:44px;}
+        /* Le clavier ne doit pas être recouvert par la barre. */
+        body:has(.container :is(textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file])):focus) #ordr-mobile-nav {visibility:hidden;pointer-events:none;}
+        @media(max-width:350px) {#ordr-mobile-nav :is(a,button) {font-size:9px;} #ordr-mobile-nav svg {width:19px;height:19px;}}
+      }
 </style>
   </head>
   <body>
@@ -415,7 +436,7 @@
     </div>
     <aside class="sidebar" data-menu-open="false" hidden>
       <div class="sidebar-top">
-        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">Intelligence / 3.5</span></div>
+        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">Mobile Edition / 3.6</span></div>
         <button id="mobile-menu-toggle" type="button" aria-controls="sidebar-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
       </div>
       <div class="sidebar-menu" id="sidebar-menu">
@@ -1236,6 +1257,13 @@
           </div>
         </section>
       </section>
+    <nav id="ordr-mobile-nav" aria-label="Navigation rapide mobile">
+      <a href="#accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-6h6v6"/></svg><span>Accueil</span></a>
+      <a href="#taches"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m6 11 2 2 4-4M14 10h4M14 15h4"/></svg><span>Tâches</span></a>
+      <a href="#planning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M7 14h3M14 14h3M7 17h3"/></svg><span>Planning</span></a>
+      <a href="#intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg><span>Assistant</span></a>
+      <button id="ordr-mobile-more" type="button" aria-controls="sidebar-menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button>
+    </nav>
     </main>
 
     <template id="todo-item-template">
@@ -3243,12 +3271,33 @@ function initOrdr(ordrStorage) {
 
   const mobileMenuToggle = document.getElementById('mobile-menu-toggle')
   const menuSidebar = document.querySelector('.sidebar')
+  const mobileNav = document.getElementById('ordr-mobile-nav')
+  const mobileMore = document.getElementById('ordr-mobile-more')
   function setMobileMenu(open) {
     menuSidebar.dataset.menuOpen = String(open)
     mobileMenuToggle.setAttribute('aria-expanded', String(open))
+    mobileMore.setAttribute('aria-expanded', String(open))
   }
   mobileMenuToggle.addEventListener('click', () => {
     setMobileMenu(menuSidebar.dataset.menuOpen !== 'true')
+  })
+  mobileMore.addEventListener('click', () => {
+    const open = menuSidebar.dataset.menuOpen !== 'true'
+    setMobileMenu(open)
+    if (open) {
+      window.scrollTo({top:0,behavior:'instant'})
+      mobileMenuToggle.focus({preventScroll:true})
+    }
+  })
+  mobileNav.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      setMobileMenu(false)
+      const page = link.hash.slice(1)
+      if (window.location.hash === link.hash) navigateTo(page)
+      else window.location.hash = page
+    })
   })
   menuSidebar.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menuSidebar.dataset.menuOpen === 'true') {
@@ -3374,6 +3423,13 @@ function initOrdr(ordrStorage) {
       }
     })
 
+    let hasMobileTab = false
+    mobileNav.querySelectorAll('a').forEach(link => {
+      const active = link.hash === '#' + page
+      if (active) { link.setAttribute('aria-current','page'); hasMobileTab = true }
+      else link.removeAttribute('aria-current')
+    })
+    mobileMore.dataset.current = String(!hasMobileTab)
     document.title = 'ORDR. — ' + pageInformation[page][0]
     updateStats()
     if (page === 'journal') renderJournal()
