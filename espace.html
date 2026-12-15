@@ -436,7 +436,7 @@
     </div>
     <aside class="sidebar" data-menu-open="false" hidden>
       <div class="sidebar-top">
-        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">Mobile Edition / 3.6</span></div>
+        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">Release Candidate / 3.7</span></div>
         <button id="mobile-menu-toggle" type="button" aria-controls="sidebar-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
       </div>
       <div class="sidebar-menu" id="sidebar-menu">
@@ -3873,34 +3873,13 @@ function initOrdr(ordrStorage) {
 
       if (!confirmed) return
 
-      const previous = {}
+      // Une seule écriture locale : aucune restauration partielle en cas de quota dépassé.
+      const restored = Object.fromEntries(Object.keys(backupDefaults).map(key => [
+        key, optionalBackupKeys.includes(key) && !Object.hasOwn(backup.data,key) ? [] : backup.data[key]
+      ]))
+      ordrStorage.replaceAll(restored)
 
-      Object.keys(backupDefaults).forEach(key => {
-        previous[key] = ordrStorage.getItem(key)
-      })
-
-      try {
-        Object.keys(backupDefaults).forEach(key => {
-          const value = optionalBackupKeys.includes(key) && !Object.hasOwn(backup.data,key) ? [] : backup.data[key]
-
-          ordrStorage.setItem(
-            key,
-            key === 'theme' ? value : JSON.stringify(value)
-          )
-        })
-      } catch (error) {
-        Object.keys(previous).forEach(key => {
-          if (previous[key] === null) {
-            ordrStorage.removeItem(key)
-          } else {
-            ordrStorage.setItem(key, previous[key])
-          }
-        })
-
-        throw error
-      }
-
-      alert('Tes données ont été restaurées.')
+      alert('Tes données ont été restaurées sur cet appareil. Vérifie ensuite le statut de synchronisation cloud.')
 
       window.location.reload()
     } catch (error) {
@@ -4480,12 +4459,21 @@ function initOrdr(ordrStorage) {
       return {
         getItem(name) { check(); if (!Object.hasOwn(defaults,name)) return null; const value = Object.hasOwn(state.data,name) ? state.data[name] : defaults[name]; return name === 'theme' ? value : JSON.stringify(value); },
         setItem(name,value) {
-          check(); if (!(name in defaults)) throw new Error('Clé inconnue.');
+          check(); if (!Object.hasOwn(defaults,name)) throw new Error('Clé inconnue.');
           const data = {...state.data, [name]:name === 'theme' ? value : JSON.parse(value)};
           if (!valid(data)) throw new Error('Données invalides.');
           if (same(data,state.data)) return;
           persist({data, revision:state.revision, dirty:true});
           if (!conflict) { show('Modifications enregistrées localement.'); schedule(); }
+        },
+        replaceAll(data) {
+          check();
+          if (!valid(data)) throw new Error('Sauvegarde invalide.');
+          // Préserver les éventuelles clés d'une version plus récente du compte.
+          const next = {...state.data, ...data};
+          if (same(next,state.data)) return;
+          persist({data:next, revision:state.revision, dirty:true});
+          if (!conflict) { show('Restauration enregistrée localement.'); schedule(); }
         },
         removeItem(name) { this.setItem(name,name === 'theme' ? defaults[name] : JSON.stringify(defaults[name])); },
         async flush() { clearTimeout(timer); await sync(); return !state.dirty && !busy; },
