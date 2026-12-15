@@ -396,6 +396,15 @@
       .global-search-result small {color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
       .global-search-result span {font-weight:400;color:var(--muted);font-size:12px;margin-top:4px;}
       @media(max-width:700px){#global-search-open {padding:10px;min-width:44px;justify-content:center;} #global-search-open .global-search-label,#global-search-open kbd {display:none;} #global-search-dialog {padding:15px;} }
+      /* ORDR. Intelligence */
+      #intelligence .intel-list {display:grid;gap:8px;margin:12px 0;}
+      #intelligence .intel-item {border:1px solid var(--border);border-radius:8px;padding:13px;overflow-wrap:anywhere;}
+      #intelligence .intel-item strong,#intelligence .intel-item small {display:block;line-height:1.5;}
+      #intelligence .intel-item small {color:var(--muted);margin-top:4px;}
+      #intelligence .intel-alert {font-weight:600;color:var(--text);}
+      #intelligence input,#intelligence select {min-width:0;width:100%;font-size:16px;}
+      #intelligence .intel-links {display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;}
+      #intelligence .intel-links a {color:var(--text);text-decoration:underline;}
 </style>
   </head>
   <body>
@@ -406,13 +415,14 @@
     </div>
     <aside class="sidebar" data-menu-open="false" hidden>
       <div class="sidebar-top">
-        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">My Dashboard / 3.3</span></div>
+        <div><a href="#accueil" class="logo">ORDR.</a><span class="edition-label">Intelligence / 3.5</span></div>
         <button id="mobile-menu-toggle" type="button" aria-controls="sidebar-menu" aria-expanded="false"><span aria-hidden="true">☰</span> Menu</button>
       </div>
       <div class="sidebar-menu" id="sidebar-menu">
       <p class="nav-title">01 / ORGANISATION</p>
       <nav aria-label="01 / ORGANISATION">
         <a href="#accueil"><span class="nav-symbol" aria-hidden="true">◈</span><span>Vue d'ensemble</span></a>
+        <a href="#intelligence"><span class="nav-symbol" aria-hidden="true">✦</span><span>Mon assistant</span></a>
         <a href="#taches"><span class="nav-symbol" aria-hidden="true">☷</span><span>Mes tâches</span></a>
         <a href="#planning"><span class="nav-symbol" aria-hidden="true">◷</span><span>Mon planning</span></a>
         <a href="#calendrier"><span class="nav-symbol" aria-hidden="true">▦</span><span>Calendrier</span></a>
@@ -977,6 +987,16 @@
         <article class="finance-card"><h2>Ma bibliothèque.</h2><div class="plan-pair"><div><label for="manifest-filter">Afficher</label><select id="manifest-filter"><option value="all">Toutes les affirmations</option><option value="favorites">Favorites</option></select></div><div><label for="manifest-search">Rechercher</label><input id="manifest-search" type="search" placeholder="Une phrase, un univers…"/></div></div><div id="manifest-affirm-list" class="manifest-list"></div></article>
         <article class="finance-card"><h2>Mon historique.</h2><label for="manifest-page-search">Rechercher dans mes pages</label><input id="manifest-page-search" type="search" placeholder="Une intention, une date…"/><div id="manifest-page-list" class="manifest-list"></div></article>
         <p class="plan-hint">Tes textes utilisent le stockage et la synchronisation habituels d’ORDR. Ils ne sont pas chiffrés de bout en bout.</p>
+      </section>
+      <section id="intelligence" hidden>
+        <div class="finance-hero"><span class="journal-kicker">ORDR. — INTELLIGENCE / 3.5</span><h2>Moins de décisions. Plus d’action.</h2><p>Un programme réaliste, construit à partir de tes priorités et du temps disponible.</p><div class="finance-metrics"><div><strong id="intel-late">0</strong><span>En retard</span></div><div><strong id="intel-due">0</strong><span>À faire aujourd’hui</span></div><div><strong id="intel-free">0 min</strong><span>Temps libre dans la plage</span></div></div></div>
+        <article class="finance-card"><span class="journal-kicker">01 / FOCUS</span><h2>Mes trois priorités.</h2><div id="intel-priorities" class="intel-list"></div><div class="intel-links"><a href="#taches">Voir mes tâches →</a></div></article>
+        <article class="finance-card"><span class="journal-kicker">02 / PLAN D’ACTION</span><h2>Ma journée, intelligemment.</h2><p class="plan-hint">Choisis la plage à organiser aujourd’hui. Les créneaux passés et déjà occupés sont exclus.</p>
+          <form id="intel-form"><div class="plan-pair"><div><label for="intel-start">Début</label><input id="intel-start" type="time" value="09:00" required/></div><div><label for="intel-end">Fin</label><input id="intel-end" type="time" value="18:00" required/></div></div><label for="intel-duration">Durée estimée par tâche</label><select id="intel-duration"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option><option value="60">60 min</option></select><button type="submit" class="btn-add">Générer mes suggestions</button></form>
+          <p id="intel-status" role="status" aria-live="polite"></p><div id="intel-plan" class="intel-list"></div><div class="intel-links"><a href="#planning">Ouvrir mon planning →</a><a href="#concentration">Lancer une session →</a></div>
+        </article>
+        <article class="finance-card"><span class="journal-kicker">03 / ALIGNEMENT</span><h2>Les petits pas qui comptent.</h2><div id="intel-actions" class="intel-list"></div></article>
+        <p class="plan-hint">Assistant à règles locales, sans IA générative ni API externe. Les suggestions sont indicatives : aucune tâche, aucun créneau et aucune donnée ne sont modifiés automatiquement. Le temps est estimé, pas déduit du contenu de tes tâches.</p>
       </section>
       <section id="bilan" hidden>
         <div class="finance-hero"><span class="journal-kicker">ORDR. — MONTHLY REVIEW</span><h2>Le chemin parcouru.</h2><p>Observe tes actions, pas seulement tes intentions.</p><div class="finance-metrics"><div><strong id="review-task-hero">0/0</strong><span>Tâches à échéance terminées</span></div><div><strong id="review-focus-hero">0 min</strong><span>Concentration</span></div><div><strong id="review-journal-hero">0</strong><span>Jours de journal</span></div></div></div>
@@ -3288,6 +3308,7 @@ function initOrdr(ordrStorage) {
   const pageInformation = {
     parametres: ['Paramètres.', 'Un espace qui te ressemble.'],
     accueil: ['Mon espace.', 'Construire. Avancer. Accomplir.'],
+    intelligence: ['Mon assistant.', 'Tes priorités, une action à la fois.'],
 
     taches: ['Mes tâches.', 'Transforme tes intentions en actions.'],
 
@@ -3362,6 +3383,7 @@ function initOrdr(ordrStorage) {
     if (page === 'finance') renderFinance()
     if (page === 'challenges') renderChallenges()
     if (page === 'bilan') renderReview()
+    if (page === 'intelligence') renderIntelligence()
     if (page === 'manifestation') renderManifest()
     if (page === 'life-reset') renderLifeReset()
     if (page === 'habitudes') renderHabits()
@@ -4091,7 +4113,7 @@ function initOrdr(ordrStorage) {
   const globalResults=document.getElementById('global-search-results')
   const globalStatus=document.getElementById('global-search-status')
   const globalMain=document.querySelector('main.container')
-  const searchModules={taches:'Tâches',projets:'Projets',habitudes:'Habitudes',objectifs:'Objectifs',notes:'Notes',journal:'Journal',vision:'Vision Board',planning:'Planning',routines:'Routines',finance:'Budget',challenges:'Challenges',manifestation:'Manifestation','life-reset':'Life Reset'}
+  const searchModules={intelligence:'Assistant',taches:'Tâches',projets:'Projets',habitudes:'Habitudes',objectifs:'Objectifs',notes:'Notes',journal:'Journal',vision:'Vision Board',planning:'Planning',routines:'Routines',finance:'Budget',challenges:'Challenges',manifestation:'Manifestation','life-reset':'Life Reset'}
   Object.entries(searchModules).forEach(([page,label])=>{const option=document.createElement('option');option.value=page;option.textContent=label;globalCategory.append(option)})
   const searchNormalize=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').replace(/\s+/g,' ').trim()
   function collectGlobalSearch(){
@@ -4164,6 +4186,61 @@ function initOrdr(ordrStorage) {
   });
   new MutationObserver(()=>{if(globalMain.hidden||globalMain.inert)closeGlobalSearch()}).observe(globalMain,{attributes:true,attributeFilter:['hidden','inert']});
 
+  // ORDR. — Intelligence (lecture seule)
+  const intel = name => document.getElementById('intel-'+name);
+  function intelRank(items,today){
+    const priority={haute:0,moyenne:1,basse:2};
+    const group=x=>x.dueDate&&x.dueDate<today?0:x.dueDate===today?1:2;
+    return items.filter(x=>!x.completed).slice().sort((a,b)=>group(a)-group(b)||(priority[a.priority]??1)-(priority[b.priority]??1)||(a.dueDate||'9999-12-31').localeCompare(b.dueDate||'9999-12-31')||String(a.text).localeCompare(String(b.text),'fr'));
+  }
+  function intelMinutes(time){return /^([01]\d|2[0-3]):[0-5]\d$/.test(time)?Number(time.slice(0,2))*60+Number(time.slice(3)):NaN;}
+  function intelClock(n){return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
+  function intelSchedule(ranked,occupied,start,end,duration){
+    if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||![15,25,45,60].includes(duration))return {free:0,slots:[]};
+    const busy=occupied.map(x=>[intelMinutes(x.start),intelMinutes(x.end)]).filter(x=>Number.isFinite(x[0])&&x[1]>x[0]&&x[1]>start&&x[0]<end).sort((a,b)=>a[0]-b[0]);
+    const gaps=[];let cursor=start;
+    for(const [a,b] of busy){if(a>cursor)gaps.push([cursor,Math.min(a,end)]);cursor=Math.max(cursor,Math.min(b,end));}
+    if(cursor<end)gaps.push([cursor,end]);
+    const free=gaps.reduce((sum,[a,b])=>sum+b-a,0),slots=[];let index=0;
+    for(const [a,b] of gaps){for(let minute=a;minute+duration<=b&&index<ranked.length&&slots.length<8;minute+=duration+5){slots.push({start:minute,end:minute+duration,task:ranked[index++]});}}
+    return {free,slots};
+  }
+  function intelItem(parent,title,detail,link,label){
+    const card=document.createElement('div');card.className='intel-item';const strong=document.createElement('strong');strong.textContent=title;card.append(strong);
+    if(detail){const small=document.createElement('small');small.textContent=detail;card.append(small);}
+    if(link){const a=document.createElement('a');a.href='#'+link;a.textContent=label||'Ouvrir →';card.append(a);}
+    parent.append(card);
+  }
+  function renderIntelligence(){
+    const now=new Date(),today=getDateKey(now),ranked=intelRank(tasks,today);
+    intel('late').textContent=ranked.filter(x=>x.dueDate&&x.dueDate<today).length;
+    intel('due').textContent=ranked.filter(x=>x.dueDate===today).length;
+    const priorityList=intel('priorities');priorityList.replaceChildren();
+    ranked.slice(0,3).forEach(x=>intelItem(priorityList,x.text,[x.dueDate&&x.dueDate<today?'En retard : '+formatDate(x.dueDate):x.dueDate===today?'Échéance aujourd’hui':x.dueDate?'Échéance : '+formatDate(x.dueDate):'Sans échéance','Priorité '+(priorityLabels[x.priority]||'non définie').toLowerCase()].join(' · ')));
+    if(!ranked.length)intelItem(priorityList,'Tout est à jour.','Tu peux ajouter une tâche ou profiter d’un temps de repos.');
+    const start=intelMinutes(intel('start').value),end=intelMinutes(intel('end').value),duration=Number(intel('duration').value),from=Math.max(start,Math.ceil((now.getHours()*60+now.getMinutes()+now.getSeconds()/60)/5)*5);
+    const list=intel('plan');list.replaceChildren();
+    const result=intelSchedule(ranked,planItems.filter(x=>x.date===today),from,end,duration);
+    intel('free').textContent=planFormat(result.free);
+    if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start){intel('status').textContent='Choisis une heure de fin après le début.';}
+    else if(from>=end){intel('status').textContent='Cette plage est déjà passée. Choisis une heure de fin plus tardive.';}
+    else if(!ranked.length){intel('status').textContent='Aucune tâche restante à planifier.';}
+    else if(!result.slots.length){intel('status').textContent='Aucun créneau libre assez long. Essaie une durée plus courte ou une plage différente.';}
+    else {intel('status').textContent=result.slots.length+' suggestion(s) · '+(ranked.length-result.slots.length)+' tâche(s) non placée(s). Pause de 5 min entre deux suggestions dans une même plage.';}
+    result.slots.forEach(x=>intelItem(list,intelClock(x.start)+' – '+intelClock(x.end),x.task.text+' · '+duration+' min estimées'));
+    const actions=intel('actions');actions.replaceChildren();
+    const goal=goals.filter(x=>x.progress<100).slice().sort((a,b)=>(a.date||'9999-12-31').localeCompare(b.date||'9999-12-31'))[0];
+    if(goal)intelItem(actions,'Avancer sur : '+goal.name,'Choisis une petite action concrète. Progression : '+goal.progress+' %.','objectifs','Voir mes objectifs →');
+    const pending=routineItems.filter(x=>x.created<=today&&!x.completedDates.includes(today));
+    if(pending.length)intelItem(actions,'Reprendre mes rituels',pending.length+' rituel(s) restant(s) aujourd’hui.','routines','Voir mes routines →');
+    const remainingHabits=habits.filter(x=>!x.completedDates.includes(today));
+    if(remainingHabits.length)intelItem(actions,'Cultiver ma régularité',remainingHabits.length+' habitude(s) non validée(s) aujourd’hui.','habitudes','Voir mes habitudes →');
+    if(!journalEntries.some(x=>x.date===today))intelItem(actions,'Prendre quelques minutes pour écrire','Une page de journal si tu en as envie.','journal','Ouvrir mon journal →');
+    if(!actions.children.length)intelItem(actions,'Un moment pour souffler.','Aucune suggestion supplémentaire pour le moment.');
+  }
+  intel('form').addEventListener('submit',event=>{event.preventDefault();renderIntelligence();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('intelligence').hidden)renderIntelligence();});
+
   renderTasks()
   renderHabits()
   renderGoals()
@@ -4191,6 +4268,7 @@ function initOrdr(ordrStorage) {
       if(resetProgram)lr('weeks').querySelectorAll('button[aria-pressed]').forEach((b,i)=>{b.disabled=!resetProgram.weeks[i].action.trim()||i*7>resetElapsed();});
     }
     if (!document.getElementById('home-overview').hidden) renderHome()
+    if (!document.getElementById('intelligence').hidden) renderIntelligence()
     renderNotifications()
   }, 60000)
 }
