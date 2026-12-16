@@ -1144,6 +1144,8 @@
             <p id="membership-state" role="status" aria-live="polite">Vérification en cours…</p>
             <p class="profile-hint">Aucun paiement réel. Toutes les fonctionnalités de la bêta restent accessibles.</p>
             <button type="button" id="membership-refresh">Actualiser mon statut</button>
+            <button type="button" id="membership-portal" disabled>Gérer mon abonnement test</button>
+            <p class="profile-hint" id="membership-portal-message" role="status" aria-live="polite">Disponible après association d’un client Stripe à ton compte.</p>
             <p><a href="tarifs.html">Voir les offres Essential et Signature →</a></p>
           </div>
 
@@ -4506,22 +4508,59 @@ function initOrdr(ordrStorage) {
   return 'Abonnement test non confirmé actif (' + row.status + ').';
 }
     let membershipBusy = false;
+    let portalBusy = false;
+    let portalAvailable = false;
+    function updatePortalButton() {
+      document.getElementById('membership-portal').disabled = !portalAvailable || portalBusy || membershipBusy || leaving;
+    }
+    async function openMembershipPortal() {
+      if (!client || !activeUser || leaving || portalBusy || membershipBusy || !portalAvailable) return;
+      const uid = activeUser;
+      const message = document.getElementById('membership-portal-message');
+      portalBusy = true; updatePortalButton();
+      message.textContent = 'Ouverture du portail Stripe…';
+      try {
+        const current = await client.auth.getSession();
+        const session = current.data?.session;
+        if (current.error || !session?.access_token || session.user?.id !== uid) throw new Error('Reconnecte-toi puis réessaie.');
+        if (leaving || activeUser !== uid) return;
+        const response = await fetch(SUPABASE_URL + '/functions/v1/create-portal', {
+          method: 'POST',
+          headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+          body: '{}'
+        });
+        if (leaving || activeUser !== uid) return;
+        if (!response.ok) {
+          const errors = {401:'Session refusée (401). Reconnecte-toi.',403:'Portail réservé au compte de test (403).',409:'Aucun client Stripe associé (409).',500:'Configuration du portail à vérifier (500).',502:'Portail Stripe indisponible (502).'};
+          throw new Error(errors[response.status] || 'Portail indisponible. Réessaie plus tard.');
+        }
+        const data = await response.json();
+        if (leaving || activeUser !== uid) return;
+        const url = new URL(data.url);
+        if (url.origin !== 'https://billing.stripe.com' || url.username || url.password) throw new Error('Adresse du portail invalide.');
+        location.assign(url.href);
+      } catch (error) {
+        if (!leaving && activeUser === uid) message.textContent = error instanceof Error ? error.message : 'Portail indisponible.';
+      } finally { portalBusy = false; updatePortalButton(); }
+    }
     async function refreshMembership() {
       if (!client || !activeUser || leaving || membershipBusy) return;
       const uid = activeUser;
       const el = document.getElementById('membership-state');
       const btn = document.getElementById('membership-refresh');
-      membershipBusy = true; btn.disabled = true;
+      membershipBusy = true; btn.disabled = true; portalAvailable = false; updatePortalButton();
       el.textContent = 'Vérification en cours…';
       try {
         const result = await client.from('vyrh_subscriptions')
-          .select('status,current_period_end,cancel_at_period_end').eq('user_id',uid).maybeSingle();
+          .select('status,current_period_end,cancel_at_period_end,stripe_customer_id').eq('user_id',uid).maybeSingle();
         if (leaving || activeUser !== uid) return;
         if (result.error) throw result.error;
         el.textContent = membershipLabel(result.data);
+        portalAvailable = typeof result.data?.stripe_customer_id === 'string' && result.data.stripe_customer_id.startsWith('cus_');
+        document.getElementById('membership-portal-message').textContent = portalAvailable ? 'Consulte tes factures ou gère ton abonnement fictif dans Stripe.' : 'Disponible après association d’un client Stripe à ton compte.';
       } catch (_) {
         if (!leaving && activeUser === uid) el.textContent = 'Statut indisponible. Réessaie dans quelques instants.';
-      } finally { membershipBusy = false; btn.disabled = false; }
+      } finally { membershipBusy = false; btn.disabled = false; updatePortalButton(); }
     }
     async function startAccount() {
       if (location.protocol !== 'https:') {
@@ -4623,6 +4662,7 @@ function initOrdr(ordrStorage) {
         dashboard.hidden = false;
         statusBox.hidden = true;
         document.getElementById('membership-refresh').addEventListener('click', refreshMembership);
+        document.getElementById('membership-portal').addEventListener('click', openMembershipPortal);
         if (new URLSearchParams(location.search).get('checkout') === 'success') {
           location.hash = 'parametres';
           const clean = new URL(location.href); clean.searchParams.delete('checkout');
