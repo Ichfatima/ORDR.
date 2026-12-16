@@ -1139,6 +1139,15 @@
           </div>
 
           <div class="settings-group">
+            <h2>Mon abonnement.</h2>
+            <p class="profile-hint">MEMBERSHIP / ENVIRONNEMENT DE TEST</p>
+            <p id="membership-state" role="status" aria-live="polite">Vérification en cours…</p>
+            <p class="profile-hint">Aucun paiement réel. Toutes les fonctionnalités de la bêta restent accessibles.</p>
+            <button type="button" id="membership-refresh">Actualiser mon statut</button>
+            <p><a href="tarifs.html">Voir les offres Essential et Signature →</a></p>
+          </div>
+
+          <div class="settings-group">
             <h2>Apparence.</h2>
 
             <label for="settings-theme">Thème</label>
@@ -4486,6 +4495,34 @@ function initOrdr(ordrStorage) {
         }
       };
     }
+    function membershipLabel(row) {
+  if (!row || row.status === 'none') return 'Essential — aucun abonnement test confirmé.';
+  const end = Date.parse(row.current_period_end || '');
+  if (['active','trialing'].includes(row.status) && Number.isFinite(end) && end > Date.now()) {
+    const date = new Date(end).toLocaleDateString('fr-FR');
+    return 'Signature — abonnement test ' + (row.status === 'trialing' ? 'en essai' : 'actif') + (row.cancel_at_period_end ? ' ; fin prévue le ' : ' ; période en cours jusqu’au ') + date + '.';
+  }
+  if (row.status === 'canceled' || row.status === 'incomplete_expired') return 'Essential — abonnement test terminé.';
+  return 'Abonnement test non confirmé actif (' + row.status + ').';
+}
+    let membershipBusy = false;
+    async function refreshMembership() {
+      if (!client || !activeUser || leaving || membershipBusy) return;
+      const uid = activeUser;
+      const el = document.getElementById('membership-state');
+      const btn = document.getElementById('membership-refresh');
+      membershipBusy = true; btn.disabled = true;
+      el.textContent = 'Vérification en cours…';
+      try {
+        const result = await client.from('vyrh_subscriptions')
+          .select('status,current_period_end,cancel_at_period_end').eq('user_id',uid).maybeSingle();
+        if (leaving || activeUser !== uid) return;
+        if (result.error) throw result.error;
+        el.textContent = membershipLabel(result.data);
+      } catch (_) {
+        if (!leaving && activeUser === uid) el.textContent = 'Statut indisponible. Réessaie dans quelques instants.';
+      } finally { membershipBusy = false; btn.disabled = false; }
+    }
     async function startAccount() {
       if (location.protocol !== 'https:') {
         statusText.textContent = 'Ouvre cet espace sur GitHub Pages en HTTPS.'; return;
@@ -4585,6 +4622,13 @@ function initOrdr(ordrStorage) {
         sidebar.hidden = false;
         dashboard.hidden = false;
         statusBox.hidden = true;
+        document.getElementById('membership-refresh').addEventListener('click', refreshMembership);
+        if (new URLSearchParams(location.search).get('checkout') === 'success') {
+          location.hash = 'parametres';
+          const clean = new URL(location.href); clean.searchParams.delete('checkout');
+          history.replaceState(null, '', clean.href);
+        }
+        void refreshMembership();
       } catch (_) {
         hideApp();
         if (!leaving) statusText.textContent = 'Impossible de vérifier ou charger ton espace cloud. Vérifie Internet et la colonne revision dans Supabase, puis actualise.';
