@@ -1047,6 +1047,15 @@
           <article class="finance-card"><h2>Mon budget mensuel.</h2><p id="finance-budget-summary">Aucun plafond défini.</p><progress id="finance-budget-progress" max="100" value="0" aria-label="Part du budget dépensée"></progress><p id="finance-budget-remaining"></p><form id="finance-budget-form"><label for="finance-budget-amount">Plafond de dépenses (€)</label><input id="finance-budget-amount" type="number" min="0.01" max="100000000" step="0.01" required placeholder="800,00"/><button type="submit" class="btn-add">Enregistrer le budget</button><button type="button" class="finance-secondary" id="finance-budget-clear">Retirer le plafond</button></form></article>
           <article class="finance-card"><h2>Répartition des dépenses.</h2><div id="finance-breakdown"></div></article>
         </div>
+        <article class="finance-card" id="premium-insights">
+          <span class="journal-kicker">SIGNATURE / FINANCIAL INSIGHTS — TEST</span>
+          <h2>Mon évolution financière.</h2>
+          <p>Compare le mois sélectionné et les deux mois précédents. Calcul sur les données déjà synchronisées avec Supabase.</p>
+          <button type="button" class="btn-add" id="premium-insights-run">Calculer mon bilan sur 3 mois</button>
+          <p id="premium-insights-status" role="status" aria-live="polite">Réservé aux abonnements Signature de test confirmés.</p>
+          <div id="premium-insights-result" aria-label="Bilan financier sur trois mois"></div>
+          <a href="./tarifs.html">Découvrir les offres</a>
+        </article>
         <form id="finance-entry-form"><h2 id="finance-entry-heading">Nouvelle opération.</h2><label for="finance-entry-type">Type</label><select id="finance-entry-type"><option value="expense">Dépense</option><option value="income">Revenu</option></select><label for="finance-entry-title">Libellé</label><input id="finance-entry-title" maxlength="120" required placeholder="Ex. Courses"/><div class="plan-pair"><div><label for="finance-entry-amount">Montant (€)</label><input type="number" min="0.01" max="100000000" step="0.01" id="finance-entry-amount" required/></div><div><label for="finance-entry-date">Date</label><input type="date" id="finance-entry-date" required/></div></div><label for="finance-entry-category">Catégorie</label><select id="finance-entry-category"></select><div class="journal-actions"><button type="submit" id="finance-entry-submit" class="btn-add">Ajouter l’opération</button><button type="button" id="finance-entry-cancel" hidden>Annuler</button></div></form>
         <article class="finance-card"><h2>Mes opérations.</h2><div class="plan-pair"><div><label for="finance-filter">Afficher</label><select id="finance-filter"><option value="all">Toutes</option><option value="expense">Dépenses</option><option value="income">Revenus</option></select></div><div><label for="finance-search">Rechercher</label><input id="finance-search" type="search" placeholder="Un libellé, une catégorie…"/></div></div><div id="finance-list"></div></article>
         <article class="finance-card"><h2>Mes objectifs d’épargne.</h2><p>Le montant déjà épargné est saisi manuellement. Il ne modifie pas le solde de tes opérations.</p><div id="finance-goals"></div></article>
@@ -4595,6 +4604,57 @@ function initOrdr(ordrStorage) {
         }
       } finally { membershipBusy = false; btn.disabled = false; updatePortalButton(); }
     }
+    async function runPremiumInsights() {
+      if (!client || !activeUser || leaving) return;
+      const uid = activeUser;
+      const month = document.getElementById('finance-month').value;
+      const button = document.getElementById('premium-insights-run');
+      const status = document.getElementById('premium-insights-status');
+      const result = document.getElementById('premium-insights-result');
+      if (button.disabled) return;
+      result.replaceChildren();
+      if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || month < '1900-03') {
+        status.textContent = 'Sélectionne un mois valide.'; return;
+      }
+      button.disabled = true;
+      status.textContent = 'Vérification et calcul côté serveur…';
+      try {
+        const response = await client.rpc('vyrh_finance_insights_test', {p_month: month + '-01'});
+        if (leaving || activeUser !== uid) return;
+        if (response.error) {
+          status.textContent = response.error.code === '42501'
+            ? 'Signature test requis, ou autorisation serveur manquante.'
+            : 'Calcul indisponible. Vérifie la fonction SQL et réessaie.';
+          return;
+        }
+        if (document.getElementById('finance-month').value !== month) {
+          status.textContent = 'Le mois a changé. Relance le calcul.'; return;
+        }
+        const rows = response.data;
+        if (!Array.isArray(rows) || rows.length !== 3 || rows.some(r => !r ||
+            !/^\d{4}-(0[1-9]|1[0-2])$/.test(r.month_key) ||
+            ![r.income_cents,r.expense_cents,r.balance_cents,r.operation_count].every(Number.isSafeInteger) ||
+            r.income_cents < 0 || r.expense_cents < 0 || r.operation_count < 0 ||
+            r.balance_cents !== r.income_cents-r.expense_cents)) throw new Error('Résultat invalide');
+        const euro = n => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n/100);
+        const total = document.createElement('h3');
+        total.textContent = 'Solde cumulé : ' + euro(rows.reduce((n,r)=>n+r.balance_cents,0));
+        result.append(total);
+        for (const r of rows) {
+          const card = document.createElement('div'); card.className = 'finance-row';
+          const heading = document.createElement('strong');
+          heading.textContent = r.month_key + ' · ' + r.operation_count + ' opération(s)';
+          const details = document.createElement('p');
+          details.textContent = 'Revenus : ' + euro(r.income_cents) + ' · Dépenses : ' + euro(r.expense_cents) + ' · Solde : ' + euro(r.balance_cents);
+          card.append(heading, details); result.append(card);
+        }
+        status.textContent = rows.every(r=>r.operation_count===0)
+          ? 'Aucune opération synchronisée pour cette période.'
+          : 'Bilan calculé sur les données cloud. Les modifications non synchronisées ne sont pas incluses.';
+      } catch (_) {
+        if (!leaving && activeUser === uid) {result.replaceChildren(); status.textContent = 'Impossible de calculer le bilan. Réessaie.';}
+      } finally { button.disabled = false; }
+    }
     async function startAccount() {
       if (location.protocol !== 'https:') {
         statusText.textContent = 'Ouvre cet espace sur GitHub Pages en HTTPS.'; return;
@@ -4695,6 +4755,7 @@ function initOrdr(ordrStorage) {
         dashboard.hidden = false;
         statusBox.hidden = true;
         document.getElementById('membership-refresh').addEventListener('click', refreshMembership);
+        document.getElementById('premium-insights-run').addEventListener('click', runPremiumInsights);
         document.getElementById('membership-portal').addEventListener('click', openMembershipPortal);
         if (new URLSearchParams(location.search).get('checkout') === 'success') {
           location.hash = 'parametres';
