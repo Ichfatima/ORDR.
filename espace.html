@@ -426,6 +426,9 @@
         body:has(.container :is(textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=file])):focus) #ordr-mobile-nav {visibility:hidden;pointer-events:none;}
         @media(max-width:350px) {#ordr-mobile-nav :is(a,button) {font-size:9px;} #ordr-mobile-nav svg {width:19px;height:19px;}}
       }
+      .signature-badge {display:inline-block;margin:4px 0 4px 7px;padding:4px 8px;border:1px solid var(--border);border-radius:5px;font-size:10px;letter-spacing:.04em;color:var(--text);background:var(--surface);vertical-align:middle;}
+      .signature-badge[data-access="signature"] {background:var(--accent);color:var(--button-text);}
+      #signature-access-state {font-weight:600;}
 </style>
   </head>
   <body>
@@ -494,7 +497,7 @@
     <main class="container" id="accueil" hidden>
       <header>
         <div class="header-top">
-          <span>ESPACE PERSONNEL</span>
+          <span>ESPACE PERSONNEL <span id="signature-header" aria-live="polite" class="signature-badge">Vérification…</span></span>
 
           <div class="header-actions">
             <button type="button" id="global-search-open" aria-label="Recherche globale" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" aria-controls="global-search-dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="global-search-label">Rechercher</span><kbd aria-hidden="true">⌘ K</kbd></button>
@@ -1142,7 +1145,8 @@
             <h2>Mon abonnement.</h2>
             <p class="profile-hint">MEMBERSHIP / ENVIRONNEMENT DE TEST</p>
             <p id="membership-state" role="status" aria-live="polite">Vérification en cours…</p>
-            <p class="profile-hint">Aucun paiement réel. Toutes les fonctionnalités de la bêta restent accessibles.</p>
+            <p id="signature-access-state" role="status" aria-live="polite">Droits Signature : vérification serveur en cours…</p>
+            <p class="profile-hint">Aucun paiement réel. Toutes les fonctionnalités de la bêta restent accessibles. Le statut ci-dessus est informatif ; les données personnelles ne sont pas verrouillées.</p>
             <button type="button" id="membership-refresh">Actualiser mon statut</button>
             <button type="button" id="membership-portal" disabled>Gérer mon abonnement test</button>
             <p class="profile-hint" id="membership-portal-message" role="status" aria-live="polite">Disponible après association d’un client Stripe à ton compte.</p>
@@ -4507,6 +4511,22 @@ function initOrdr(ordrStorage) {
   if (row.status === 'canceled' || row.status === 'incomplete_expired') return 'Essential — abonnement test terminé.';
   return 'Abonnement test non confirmé actif (' + row.status + ').';
 }
+    function signatureAccess(result) {
+      if (!result || result.error || typeof result.data !== 'boolean') return 'unknown';
+      return result.data ? 'signature' : 'essential';
+    }
+    function renderSignatureAccess(state) {
+      const labels = {
+        loading: ['Vérification…', 'Droits Signature : vérification serveur en cours…'],
+        signature: ['Signature · test', 'Droits Signature : confirmés par Supabase (mode test).'],
+        essential: ['Essential', 'Droits Signature : aucun accès actif confirmé par Supabase.'],
+        unknown: ['Statut indisponible', 'Droits Signature : vérification indisponible. Actualise ton statut.']
+      };
+      const label = labels[state] || labels.unknown;
+      const badge = document.getElementById('signature-header');
+      badge.textContent = label[0]; badge.dataset.access = state;
+      document.getElementById('signature-access-state').textContent = label[1];
+    }
     let membershipBusy = false;
     let portalBusy = false;
     let portalAvailable = false;
@@ -4550,16 +4570,29 @@ function initOrdr(ordrStorage) {
       const btn = document.getElementById('membership-refresh');
       membershipBusy = true; btn.disabled = true; portalAvailable = false; updatePortalButton();
       el.textContent = 'Vérification en cours…';
+      renderSignatureAccess('loading');
       try {
-        const result = await client.from('vyrh_subscriptions')
-          .select('status,current_period_end,cancel_at_period_end,stripe_customer_id').eq('user_id',uid).maybeSingle();
+        const [membershipResult, accessResult] = await Promise.allSettled([
+          client.from('vyrh_subscriptions').select('status,current_period_end,cancel_at_period_end,stripe_customer_id').eq('user_id',uid).maybeSingle(),
+          client.rpc('vyrh_has_signature_test')
+        ]);
         if (leaving || activeUser !== uid) return;
+        const access = signatureAccess(accessResult.status === 'fulfilled' ? accessResult.value : null);
+        renderSignatureAccess(access);
+        if (membershipResult.status !== 'fulfilled') throw membershipResult.reason;
+        const result = membershipResult.value;
         if (result.error) throw result.error;
-        el.textContent = membershipLabel(result.data);
+        const label = membershipLabel(result.data);
+        el.textContent = access !== 'signature' && label.startsWith('Signature')
+          ? 'Abonnement déclaré actif ; droits Signature non confirmés par le serveur.' : label;
         portalAvailable = typeof result.data?.stripe_customer_id === 'string' && result.data.stripe_customer_id.startsWith('cus_');
         document.getElementById('membership-portal-message').textContent = portalAvailable ? 'Consulte tes factures ou gère ton abonnement fictif dans Stripe.' : 'Disponible après association d’un client Stripe à ton compte.';
       } catch (_) {
-        if (!leaving && activeUser === uid) el.textContent = 'Statut indisponible. Réessaie dans quelques instants.';
+        if (!leaving && activeUser === uid) {
+          el.textContent = 'Statut de facturation indisponible. Réessaie dans quelques instants.';
+          document.getElementById('membership-portal-message').textContent = 'Impossible de vérifier le client Stripe.';
+          if (document.getElementById('signature-header').dataset.access === 'loading') renderSignatureAccess('unknown');
+        }
       } finally { membershipBusy = false; btn.disabled = false; updatePortalButton(); }
     }
     async function startAccount() {
@@ -4669,6 +4702,9 @@ function initOrdr(ordrStorage) {
           history.replaceState(null, '', clean.href);
         }
         void refreshMembership();
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && !leaving) void refreshMembership();
+        });
       } catch (_) {
         hideApp();
         if (!leaving) statusText.textContent = 'Impossible de vérifier ou charger ton espace cloud. Vérifie Internet et la colonne revision dans Supabase, puis actualise.';
